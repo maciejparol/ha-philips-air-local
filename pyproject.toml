@@ -1,0 +1,101 @@
+[project]
+name = "ha-philips-air-local"
+version = "0.0.0"
+description = "Home Assistant integration for Philips air purifiers and humidifiers over the local network"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14.2"
+dependencies = ["aiophilipsair"]
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest-homeassistant-custom-component==0.13.375",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["lib"]
+
+[tool.uv.sources]
+aiophilipsair = { workspace = true }
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+extend-exclude = ["**/fixtures"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ARG001",  # Home Assistant dictates callback signatures
+    "ARG002",
+    "ARG004",
+    "COM812",  # conflicts with the formatter
+    "CPY001",
+    "D203",
+    "D213",
+    "EM101",
+    "EM102",
+    "TRY003",
+    "TC001",   # annotations are lazy since Python 3.14 (PEP 649)
+    "TC002",
+    "TC003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = [
+    "D",
+    "INP001",
+    "PLR0913",
+    "PLR0917",
+    "PLR2004",
+    "S101",
+    "SLF001",
+]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["aiophilipsair", "custom_components.philips_air_local"]
+combine-as-imports = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-self", "truthy-bool"]
+explicit_package_bases = true
+mypy_path = ["lib/src"]
+files = ["custom_components", "tests", "lib/src", "lib/tests"]
+
+[[tool.mypy.overrides]]
+module = ["pytest_homeassistant_custom_component.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Home Assistant re-exports its public API without "as" aliases.
+module = ["homeassistant.*"]
+implicit_reexport = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["lib/tests", "tests"]
+pythonpath = ["."]
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.coverage.run]
+source = ["aiophilipsair", "custom_components.philips_air_local"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:"]

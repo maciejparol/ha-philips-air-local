@@ -1,0 +1,67 @@
+# Synced to GitHub by .github/workflows/labels.yml; labels missing here are deleted.
+
+- name: breaking-change
+  color: b60205
+  description: Users need to act after updating; bumps the major version
+- name: enhancement
+  color: a2eeef
+  description: A new feature or an improvement; bumps the minor version
+- name: bug
+  color: d73a4a
+  description: Something does not work as expected
+- name: documentation
+  color: 0075ca
+  description: README, guides and other documentation
+- name: maintenance
+  color: fef2c0
+  description: Tooling, CI, tests and refactoring that users do not notice
+- name: dependencies
+  color: 0366d6
+  description: Dependency updates
+- name: ignore-for-release
+  color: eeeeee
+  description: Left out of the release notes
+
+- name: "area: integration"
+  color: 1d76db
+  description: The Home Assistant integration
+- name: "area: library"
+  color: 006b75
+  description: The aiophilipsair protocol library
+- name: "area: dashboard"
+  color: 5319e7
+  description: The dashboard strategy
+- name: "area: blueprint"
+  color: 0e8a16
+  description: The problems blueprint
+- name: "area: translations"
+  color: c2e0c6
+  description: Texts in any of the 41 languages
+
+- name: needs triage
+  color: fbca04
+  description: Not looked at yet
+- name: new device
+  color: bfd4f2
+  description: A model to support, with its diagnostics
+- name: question
+  color: d876e3
+  description: A question rather than a problem
+- name: duplicate
+  color: cfd3d7
+  description: Already reported
+- name: invalid
+  color: e4e669
+  description: Not a problem with this project
+- name: wontfix
+  color: ffffff
+  description: Will not be changed
+- name: good first issue
+  color: 7057ff
+  description: A good start for a new contributor
+- name: help wanted
+  color: "008672"
+  description: Contributions welcome
+- name: accessibility
+  color: f143ab
+  description: Use with assistive technologies

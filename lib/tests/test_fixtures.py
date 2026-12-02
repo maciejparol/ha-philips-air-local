@@ -1,0 +1,19 @@
+"""The recorded statuses are what the protocol work starts from."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+FIXTURES = Path(__file__).parent / "fixtures" / "status"
+
+
+@pytest.mark.parametrize(
+    ("fixture", "model"),
+    [("ac4220_12.json", "AC4220/12"), ("hu5710_00.json", "HU5710/00")],
+)
+def test_recorded_status_names_its_model(fixture: str, model: str) -> None:
+    status = json.loads((FIXTURES / fixture).read_text())
+
+    assert status["D01S05"] == model
+    assert status["WifiVersion"].startswith("AWS_Philips_AIR")

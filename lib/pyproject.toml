@@ -1,0 +1,30 @@
+[project]
+name = "aiophilipsair"
+version = "0.0.0"
+description = "Asyncio client for Philips air purifiers and humidifiers over the local, encrypted CoAP protocol"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Maciej Parol" }]
+requires-python = ">=3.14"
+# A wide range: Home Assistant pins its own version of cryptography.
+dependencies = ["cryptography>=44"]
+keywords = ["philips", "air purifier", "humidifier", "coap", "asyncio", "home assistant"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Home Automation",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/maciejparol/ha-philips-air-local/tree/main/lib"
+Issues = "https://github.com/maciejparol/ha-philips-air-local/issues"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14"]
+build-backend = "uv_build"

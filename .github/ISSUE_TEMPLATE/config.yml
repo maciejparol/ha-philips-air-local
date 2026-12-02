@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help with setup
+    url: https://github.com/maciejparol/ha-philips-air-local/discussions/categories/q-a
+    about: Ask in Discussions; issues are for bugs and devices.
+  - name: Security vulnerability
+    url: https://github.com/maciejparol/ha-philips-air-local/security/advisories/new
+    about: Report it privately, as SECURITY.md explains.

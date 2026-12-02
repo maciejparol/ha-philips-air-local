@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+.DS_Store
+
+# Local Home Assistant used to try the integration
+.devhome/
+
+# Raw status dumps from real devices: anonymize before committing them as fixtures
+.dumps/

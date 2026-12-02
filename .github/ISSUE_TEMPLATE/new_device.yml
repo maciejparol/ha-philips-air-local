@@ -1,0 +1,36 @@
+name: New device
+description: A Philips purifier, humidifier or fan that is not supported yet, or only partly.
+labels: [new device]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every feature of a device is described by the keys in its status.
+        The status your device reports, together with what you changed on
+        it at the time, is all it takes to add it.
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      description: As printed under the device, with its suffix.
+      placeholder: "AC3420/10"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Download diagnostics of the device (Settings → Devices & services →
+        Philips Air Local → your device → ⋮ → Download diagnostics) and drag
+        the file here. It includes the raw status, with identifiers redacted.
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: What the device can do
+      description: >-
+        Modes, fan speeds, lights, timers, filters, anything in the official
+        app that is missing here. When you change a setting and download
+        diagnostics again, say what you changed: that is how keys get names.

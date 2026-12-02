@@ -1,0 +1,11 @@
+name: Feature request
+description: Something the integration could do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What do you want to achieve, and how do you do it today?
+    validations:
+      required: true

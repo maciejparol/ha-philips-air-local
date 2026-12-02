@@ -1,0 +1,64 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    labels: [dependencies]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    # Give a compromised release time to be caught before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /
+    labels: [dependencies]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    # Give a compromised release time to be caught before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      # The test harness pins Home Assistant: they move together.
+      home-assistant:
+        patterns: ["homeassistant", "pytest-homeassistant-custom-component"]
+      python-tools:
+        patterns: ["*"]
+
+  - package-ecosystem: pre-commit
+    directory: /
+    labels: [dependencies]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    # Give a compromised release time to be caught before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    labels: [dependencies]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Warsaw
+    # Give a compromised release time to be caught before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]

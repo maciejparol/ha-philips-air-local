@@ -1,0 +1,22 @@
+name: Pull request labels
+
+on:
+  # Needed to label pull requests from forks. Safe here: the job only reads
+  # the base branch's configuration and never checks out the pull request.
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  label:
+    name: Label by changed files and branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - uses: release-drafter/release-drafter/autolabeler@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0

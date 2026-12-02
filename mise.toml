@@ -1,0 +1,36 @@
+# Development tools and tasks. Install mise (https://mise.jdx.dev), then:
+#   mise install          # the tools below
+#   mise run setup        # dependencies and git hooks
+#   mise tasks            # everything else
+
+[settings]
+# The Python version lives in .python-version, which uv and the CI actions
+# read too, so it is set in one place.
+idiomatic_version_file_enable_tools = ["python"]
+
+[tools]
+uv = "0.13"
+
+[tasks.setup]
+description = "Install the dependencies and the git hooks"
+run = ["uv sync", "uv run pre-commit install"]
+
+[tasks.lint]
+description = "Run every pre-commit check on the whole repository"
+run = "uv run pre-commit run --all-files"
+
+[tasks.test]
+description = "Run the library's and the integration's tests with coverage"
+run = "uv run pytest --cov"
+
+[tasks.check]
+description = "Lint and test, as CI does"
+depends = ["lint", "test"]
+
+[tasks.dev]
+description = "Start a local Home Assistant with the integration at http://localhost:8123"
+run = "docker compose up homeassistant"
+
+[tasks."test:docker"]
+description = "Run the tests in a container, nothing installed locally"
+run = "docker compose run --rm tests"

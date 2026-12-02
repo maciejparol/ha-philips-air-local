@@ -1,0 +1,13 @@
+{
+  "domain": "philips_air_local",
+  "name": "Philips Air Local",
+  "codeowners": ["@maciejparol"],
+  "config_flow": false,
+  "documentation": "https://github.com/maciejparol/ha-philips-air-local",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/maciejparol/ha-philips-air-local/issues",
+  "loggers": ["aiophilipsair"],
+  "requirements": [],
+  "version": "0.0.0-dev"
+}
