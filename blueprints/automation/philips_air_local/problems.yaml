@@ -1,0 +1,136 @@
+blueprint:
+  name: Philips Air Local – tell me about problems
+  author: Philips Air Local
+  description: >-
+    Tells you when a Philips air purifier or humidifier needs you: a filter
+    to clean or replace, an empty water tank, a device not fully assembled,
+    or an error the integration does not know yet. Each message is the
+    problem sensor's own name and state, so it comes in the language of
+    your Home Assistant, for example "Water tank: Empty".
+
+
+    A problem stays among Home Assistant's notifications until it is
+    solved. Add your own actions to hear about it anywhere else, such as on
+    your phone.
+  domain: automation
+  homeassistant:
+    min_version: "2026.11.0"
+  source_url: https://github.com/maciejparol/ha-philips-air-local/blob/main/blueprints/automation/philips_air_local/problems.yaml
+  input:
+    problems:
+      name: Problems
+      description: >-
+        The problem sensors to watch. Leave out any you do not want to hear
+        about.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: philips_air_local
+              domain: binary_sensor
+              device_class: problem
+    delay:
+      name: Lasting at least
+      description: >-
+        How long a problem must last before you are told, so a water tank
+        lifted out for a moment says nothing.
+      default:
+        minutes: 1
+      selector:
+        duration: {}
+    in_home_assistant:
+      name: Notify in Home Assistant
+      description: >-
+        Show each problem among Home Assistant's notifications, and remove it
+        once the problem is solved.
+      default: true
+      selector:
+        boolean: {}
+    actions:
+      name: Also do
+      description: >-
+        Actions to run when a problem starts, for example a notification to
+        your phone. They can use `title` (the device's name), `message`
+        (the problem and its state), `entity_id` and `solved` (false now,
+        true when run again for a solved problem).
+      default: []
+      selector:
+        action: {}
+    when_solved:
+      name: Also when solved
+      description: >-
+        Run the actions above once more when a problem you were told about
+        is gone; the message then says so, for example "Water tank: OK".
+      default: false
+      selector:
+        boolean: {}
+
+mode: queued
+max: 20
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input problems
+    to: "on"
+    # Not from unavailable: a problem that lasts through a restart or a
+    # lost connection was told about already.
+    not_from:
+      - unavailable
+      - unknown
+    for: !input delay
+    id: started
+  - trigger: state
+    entity_id: !input problems
+    from: "on"
+    to: "off"
+    id: solved
+
+variables:
+  lasting: !input delay
+  in_home_assistant: !input in_home_assistant
+  when_solved: !input when_solved
+  entity_id: "{{ trigger.entity_id }}"
+  solved: "{{ trigger.id == 'solved' }}"
+  device: "{{ device_id(trigger.entity_id) }}"
+  title: >-
+    {{ device_attr(device, 'name_by_user') or device_attr(device, 'name')
+       or 'Philips' }}
+  message: >-
+    {% set full = state_attr(trigger.entity_id, 'friendly_name')
+       or trigger.entity_id %}
+    {% set name = full[title | length + 1:] if full.startswith(title ~ ' ')
+       else full %}
+    {{ name }}: {{ state_translated(trigger.entity_id) }}
+  notification_id: "philips_air_local_{{ trigger.entity_id }}"
+  # Whether the problem lasted long enough to have been told about.
+  was_told: >-
+    {% if lasting is mapping %}
+      {% set limit = lasting.get('days', 0) * 86400 + lasting.get('hours', 0) * 3600
+         + lasting.get('minutes', 0) * 60 + lasting.get('seconds', 0) %}
+    {% elif lasting is number %}
+      {% set limit = lasting %}
+    {% else %}
+      {% set limit = as_timedelta(lasting | string).total_seconds() %}
+    {% endif %}
+    {{ trigger.from_state is not none
+       and (now() - trigger.from_state.last_changed).total_seconds() >= limit }}
+
+actions:
+  - if: "{{ not solved }}"
+    then:
+      - if: "{{ in_home_assistant }}"
+        then:
+          - action: persistent_notification.create
+            data:
+              notification_id: "{{ notification_id }}"
+              title: "{{ title }}"
+              message: "{{ message }}"
+      - sequence: !input actions
+    else:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: "{{ notification_id }}"
+      - if: "{{ when_solved and was_told }}"
+        then:
+          - sequence: !input actions

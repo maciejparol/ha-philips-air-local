@@ -37,6 +37,18 @@ not only its modes, but its filters, its errors and its firmware.
 - **Languages:** English and 40 other European languages, from Albanian
   to Welsh.
 
+## Notifications
+
+[![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmaciejparol%2Fha-philips-air-local%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fphilips_air_local%2Fproblems.yaml)
+
+The [problems blueprint](blueprints/automation/philips_air_local/problems.yaml)
+tells you when a filter needs cleaning or replacing, the water tank is
+empty, the device is not fully assembled or it reports an error not known
+yet. Each problem waits among Home Assistant's notifications until it is
+solved; add actions of your own to hear about it on your phone too. The
+message is the sensor's name and state in your Home Assistant's language,
+such as "Water tank: Empty".
+
 ## Devices
 
 Tested on real hardware:

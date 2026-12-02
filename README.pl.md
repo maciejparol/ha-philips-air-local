@@ -39,6 +39,18 @@ zgłasza: nie tylko tryby, ale też filtry, błędy i firmware.
 - **Języki:** angielski i 40 innych języków europejskich, od albańskiego
   po włoski.
 
+## Powiadomienia
+
+[![Zaimportuj blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmaciejparol%2Fha-philips-air-local%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fphilips_air_local%2Fproblems.yaml)
+
+[Blueprint problemów](blueprints/automation/philips_air_local/problems.yaml)
+daje znać, gdy filtr trzeba wyczyścić lub wymienić, zbiornik jest pusty,
+urządzenie nie jest w pełni zmontowane albo zgłasza nieznany jeszcze błąd.
+Każdy problem czeka wśród powiadomień Home Assistanta, aż zniknie; własne
+akcje dodasz, żeby dowiedzieć się o nim także na telefonie. Treścią jest
+nazwa czujnika i jego stan w języku Twojego Home Assistanta, np.
+„Zbiornik na wodę: Pusty”.
+
 ## Urządzenia
 
 Sprawdzone na prawdziwym sprzęcie:
