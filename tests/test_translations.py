@@ -49,6 +49,15 @@ def test_translation_is_complete(path: Path) -> None:
         ), key
 
 
+def test_the_dashboard_speaks_every_language_too() -> None:
+    dashboard = json.loads(
+        (INTEGRATION.parent.parent / "frontend/src/translations.json").read_text()
+    )
+    assert sorted(dashboard) == sorted(path.stem for path in FILES)
+    for language, texts in dashboard.items():
+        assert texts.keys() == dashboard["en"].keys(), language
+
+
 async def test_entity_names_follow_the_language(
     hass: HomeAssistant, purifier: FakeDevice, unload_all: None
 ) -> None:

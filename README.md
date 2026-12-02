@@ -37,6 +37,45 @@ not only its modes, but its filters, its errors and its firmware.
 - **Languages:** English and 40 other European languages, from Albanian
   to Welsh.
 
+## Dashboard
+
+**Settings → Dashboards → Add dashboard → Philips Air Local** adds a
+dashboard that builds itself from your devices. With two or more, an
+**Overview** comes first: each device with its controls, gauges and
+filters, its heading leading to its page. Then each device has a page of
+its own, headed by its name, area and model:
+
+- **Controls:** a purifier's fan speeds and presets, or a humidifier's
+  target humidity and modes, with the speed the fan really runs at, the
+  timer and the problems that stop the device.
+- **Air:** what the device is for on a gauge, then each measurement with
+  its trend and the last day in a graph. A purifier's PM2.5 and allergen
+  index are coloured like its light ring, from blue to red (PM2.5 on the
+  12/35/55 µg/m³ scale of Philips' European manuals); a humidifier's
+  humidity goes from too dry to too damp, green from 40 to 60 %.
+- **Filters:** how much of each filter is left, whether one is due, and
+  a button to reset its counter once you clean or replace it. It asks
+  first: the count it replaces is gone.
+- **Settings** and **Diagnostics:** every setting the device has, and its
+  signal, restarts, error code, model and firmware. The Diagnostics heading
+  opens the device's page, with its diagnostics file.
+
+A problem shows on top of the page while it lasts. A device added later
+gets its page by itself. Identical devices that share a name are told
+apart by their area, as in "Purifier · Bedroom", and where they share
+that too, by a number in the order they were added; renaming one in
+Home Assistant renames its page. In the dashboard's raw configuration
+you can choose the devices and their order, or leave the overview or the
+diagnostics out:
+
+```yaml
+strategy:
+  type: custom:philips-air-local
+  devices: [<device id>, <device id>]
+  overview: false
+  diagnostics: false
+```
+
 ## Notifications
 
 [![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmaciejparol%2Fha-philips-air-local%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fphilips_air_local%2Fproblems.yaml)
@@ -78,6 +117,8 @@ local network, such as an older Philips integration.
   is the integration.
 - [`lib`](lib) is [aiophilipsair](lib/README.md), the asyncio library that
   speaks the protocol. It is published to PyPI on its own.
+- [`frontend`](frontend) is the dashboard, in TypeScript; the integration
+  serves its bundle.
 
 ## Trademarks
 

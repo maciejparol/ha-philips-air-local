@@ -43,3 +43,25 @@ repos:
         language: system
         types_or: [python, pyi]
         pass_filenames: false
+
+  # The dashboard: the tools run from frontend/node_modules (pnpm install first).
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: pnpm --dir frontend run format:check
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: eslint
+        name: eslint
+        entry: pnpm --dir frontend run lint
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: tsc
+        name: tsc
+        entry: pnpm --dir frontend run typecheck
+        language: system
+        files: ^frontend/
+        pass_filenames: false

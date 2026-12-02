@@ -7,11 +7,14 @@ through the aiophilipsair library.
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
 from aiophilipsair import PhilipsAirDevice, PhilipsAirError
 
 from .const import CONF_REQUEST_STATUS, DEFAULT_REQUEST_STATUS, DOMAIN
 from .coordinator import PhilipsAirConfigEntry, PhilipsAirCoordinator
+from .frontend import async_register_frontend
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,
@@ -22,6 +25,14 @@ PLATFORMS = [
     Platform.SENSOR,
     Platform.SWITCH,
 ]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Offer the dashboard, which shows every device."""
+    await async_register_frontend(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PhilipsAirConfigEntry) -> bool:

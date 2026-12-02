@@ -1,10 +1,16 @@
 {
   "domain": "philips_air_local",
   "name": "Philips Air Local",
+  "after_dependencies": [
+    "frontend"
+  ],
   "codeowners": [
     "@maciejparol"
   ],
   "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
   "dhcp": [
     {
       "macaddress": "C89346*"

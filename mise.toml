@@ -4,28 +4,50 @@
 #   mise tasks            # everything else
 
 [settings]
-# The Python version lives in .python-version, which uv and the CI actions
-# read too, so it is set in one place.
-idiomatic_version_file_enable_tools = ["python"]
+# Node and Python versions live in .nvmrc and .python-version, which nvm,
+# fnm, uv and the CI actions read too, so each version is set in one place.
+idiomatic_version_file_enable_tools = ["node", "python"]
 
 [tools]
 uv = "0.13"
+pnpm = "12.23"
 
 [tasks.setup]
-description = "Install the dependencies and the git hooks"
-run = ["uv sync", "uv run pre-commit install"]
+description = "Install the Python and dashboard dependencies and the git hooks"
+run = [
+  "uv sync",
+  "pnpm --dir frontend install",
+  "pnpm --dir frontend run build",
+  "uv run pre-commit install",
+]
 
 [tasks.lint]
 description = "Run every pre-commit check on the whole repository"
 run = "uv run pre-commit run --all-files"
 
-[tasks.test]
+[tasks."test:python"]
 description = "Run the library's and the integration's tests with coverage"
 run = "uv run pytest --cov"
+
+[tasks."test:frontend"]
+description = "Run the dashboard's tests"
+run = "pnpm --dir frontend test"
+
+[tasks.test]
+description = "Run all tests"
+depends = ["test:python", "test:frontend"]
 
 [tasks.check]
 description = "Lint and test, as CI does"
 depends = ["lint", "test"]
+
+[tasks.build]
+description = "Bundle the dashboard into the integration"
+run = "pnpm --dir frontend run build"
+
+[tasks.watch]
+description = "Rebuild the dashboard on every change"
+run = "pnpm --dir frontend run watch"
 
 [tasks.dev]
 description = "Start a local Home Assistant with the integration at http://localhost:8123"

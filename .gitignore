@@ -14,5 +14,10 @@ dist/
 # Local Home Assistant used to try the integration
 .devhome/
 
+# The dashboard: its dependencies, and its bundle, built for each release
+frontend/node_modules/
+frontend/coverage/
+custom_components/philips_air_local/www/
+
 # Raw status dumps from real devices: anonymize before committing them as fixtures
 .dumps/

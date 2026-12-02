@@ -8,12 +8,13 @@ pull requests against `main`.
 Install [mise](https://mise.jdx.dev), then:
 
 ```sh
-mise install       # uv, at the version this repository uses
-mise run setup     # dependencies and git hooks
+mise install       # uv, pnpm and Node, at the versions this repository uses
+mise run setup     # dependencies, the dashboard's bundle and git hooks
 mise run check     # lint and tests, as CI runs them
 ```
 
-`mise tasks` lists everything else. Without mise, `uv sync` and
+`mise tasks` lists everything else. Without mise, `uv sync`,
+`pnpm --dir frontend install`, `pnpm --dir frontend run build` and
 `uv run pre-commit install` do the same.
 
 ## Layout
@@ -24,6 +25,7 @@ mise run check     # lint and tests, as CI runs them
 | `lib/tests/fixtures/status` | Statuses recorded from real devices, one per model |
 | `custom_components/philips_air_local` | The Home Assistant integration |
 | `tests` | The integration's tests |
+| `frontend` | The dashboard strategy, in TypeScript, bundled into the integration's `www/` |
 
 The library knows nothing about Home Assistant; the integration talks to
 devices only through it.
@@ -44,11 +46,16 @@ checks it. A new or changed text is changed in every language in the same
 pull request; if you cannot translate it, say so in the pull request rather
 than leaving English in another language's file.
 
+The dashboard's texts live in `frontend/src/translations.json`, in the same
+languages; the integration's test and the dashboard's own check that none
+is missing.
+
 ## Trying it in Home Assistant
 
 `mise run dev` starts Home Assistant at <http://localhost:8123> with the
 integration and the library from this repository. Its configuration lives
-in `.devhome/`, which git ignores.
+in `.devhome/`, which git ignores. `mise run watch` rebuilds the dashboard
+on every change; reload the page to see it.
 
 ## Commits and pull requests
 

@@ -39,6 +39,46 @@ zgłasza: nie tylko tryby, ale też filtry, błędy i firmware.
 - **Języki:** angielski i 40 innych języków europejskich, od albańskiego
   po włoski.
 
+## Dashboard
+
+**Ustawienia → Dashboardy → Dodaj dashboard → Philips Air Local** dodaje
+dashboard, który sam buduje się z Twoich urządzeń. Gdy jest ich co
+najmniej dwa, na początku jest **Przegląd**: każde urządzenie ze
+sterowaniem, wskaźnikami i filtrami, a jego nagłówek prowadzi do jego
+strony. Potem każde urządzenie ma osobną stronę z nazwą, pomieszczeniem
+i modelem w nagłówku:
+
+- **Sterowanie:** biegi i tryby oczyszczacza albo docelowa wilgotność
+  i tryby nawilżacza, a do tego bieg, na którym wentylator naprawdę
+  pracuje, wyłącznik czasowy i problemy, które zatrzymują urządzenie.
+- **Powietrze:** to, czemu urządzenie służy, na wskaźniku, potem każdy
+  pomiar z trendem i wykres z ostatniej doby. PM2.5 i indeks alergenów
+  oczyszczacza mają kolory jego pierścienia, od niebieskiego do
+  czerwonego (PM2.5 w skali 12/35/55 µg/m³ z europejskich instrukcji
+  Philipsa); wilgotność nawilżacza idzie od za suchej do za wilgotnej,
+  zielona od 40 do 60 %.
+- **Filtry:** ile zostało z każdego filtra, czy któryś wymaga uwagi,
+  i przycisk do wyzerowania licznika po wyczyszczeniu lub wymianie. Pyta
+  najpierw, bo zastępowanego licznika nie da się odzyskać.
+- **Ustawienia** i **Diagnostyka:** każde ustawienie urządzenia oraz
+  sygnał, restarty, kod błędu, model i firmware. Nagłówek Diagnostyka
+  otwiera stronę urządzenia z plikiem diagnostyki.
+
+Problem widać na górze strony, dopóki trwa. Urządzenie dodane później samo
+dostaje swoją stronę. Identyczne urządzenia o tej samej nazwie rozróżnia
+pomieszczenie, np. „Oczyszczacz · Sypialnia”, a gdy i ono się powtarza,
+numer w kolejności dodania; zmiana nazwy w Home Assistant zmienia nazwę
+strony. W surowej konfiguracji dashboardu wybierzesz urządzenia i ich
+kolejność albo pominiesz przegląd lub diagnostykę:
+
+```yaml
+strategy:
+  type: custom:philips-air-local
+  devices: [<id urządzenia>, <id urządzenia>]
+  overview: false
+  diagnostics: false
+```
+
 ## Powiadomienia
 
 [![Zaimportuj blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmaciejparol%2Fha-philips-air-local%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fphilips_air_local%2Fproblems.yaml)
