@@ -32,6 +32,9 @@ updates:
         patterns: ["homeassistant", "pytest-homeassistant-custom-component"]
       python-tools:
         patterns: ["*"]
+    ignore:
+      # Home Assistant pins its own version: it moves with homeassistant.
+      - dependency-name: cryptography
 
   - package-ecosystem: pre-commit
     directory: /

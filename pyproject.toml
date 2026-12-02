@@ -16,6 +16,8 @@ dev = [
 
 [tool.uv]
 package = false
+# Home Assistant pins a Pillow with known vulnerabilities; tests use the fixed one.
+override-dependencies = ["pillow>=13.0.0"]
 
 [tool.uv.workspace]
 members = ["lib"]
