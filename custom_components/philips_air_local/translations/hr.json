@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Dodaj Philips uređaj za zrak",
+        "description": "Unesite adresu pročišćivača ili ovlaživača zraka u svojoj mreži. Dodijelite mu fiksnu adresu u usmjerivaču kako bi se uvijek mogao pronaći.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP adresa ili naziv hosta uređaja."
+        }
+      },
+      "confirm": {
+        "description": "Dodati {name} ({model}) na adresi {host}?"
+      },
+      "reconfigure": {
+        "title": "Promijeni adresu",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP adresa ili naziv hosta uređaja."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Na ovoj adresi ne odgovara nijedan Philips uređaj za zrak. Provjerite je li uključen i povezan s Wi-Fi mrežom."
+    },
+    "abort": {
+      "already_configured": "Ovaj je uređaj već dodan.",
+      "not_philips_air": "Pronađeni uređaj nije Philips uređaj za zrak s kojim ova integracija može komunicirati.",
+      "other_device": "Na ovoj adresi odgovara drugi uređaj.",
+      "reconfigure_successful": "Adresa je promijenjena."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcije",
+        "data": {
+          "request_status": "Traži stanje od tihog uređaja"
+        },
+        "data_description": {
+          "request_status": "Uređaj šalje svoje stanje samo kad se nešto promijeni. Ako nijedno ne stigne ubrzo nakon što se Home Assistant poveže, ono se zatraži. Jedini način da se zatraži jest da uređaj na poslužiteljima tvrtke Philips potraži novi firmver; nikad nije primijećeno da se ažuriranje instaliralo samo."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Spremnik za vodu",
+        "state": {
+          "off": "U redu",
+          "on": "Prazan"
+        }
+      },
+      "assembly": {
+        "name": "Sklapanje",
+        "state": {
+          "off": "U redu",
+          "on": "Nepotpuno"
+        }
+      },
+      "filter": {
+        "name": "Filtar",
+        "state": {
+          "off": "U redu",
+          "on": "Zamijeniti"
+        }
+      },
+      "prefilter": {
+        "name": "Predfiltar",
+        "state": {
+          "off": "U redu",
+          "on": "Očistiti"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Čišćenje filtra",
+        "state": {
+          "off": "U redu",
+          "on": "Potrebno"
+        }
+      },
+      "unknown_error": {
+        "name": "Nepoznata pogreška",
+        "state_attributes": {
+          "error_code": {
+            "name": "Kod pogreške"
+          },
+          "bits": {
+            "name": "Bitovi"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Zatraži stanje"
+      },
+      "reset_filter": {
+        "name": "Resetiraj filtar"
+      },
+      "reset_prefilter": {
+        "name": "Resetiraj predfiltar"
+      },
+      "reset_filter_cleaning": {
+        "name": "Resetiraj čišćenje filtra"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Automatski",
+              "sleep": "Spavanje",
+              "medium": "Srednje",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Vlaženje",
+              "idle": "Neaktivan",
+              "off": "Isključeno"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Automatski",
+              "sleep": "Spavanje",
+              "medium": "Srednje",
+              "high": "Visoko"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Mjerač vremena",
+        "state": {
+          "off": "Isključeno",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Svjetlina zaslona",
+        "state": {
+          "off": "Isključeno",
+          "auto": "Automatski",
+          "dim": "Prigušeno",
+          "bright": "Svijetlo"
+        }
+      },
+      "lamp_mode": {
+        "name": "Svjetlo",
+        "state": {
+          "off": "Isključeno",
+          "air_quality": "Kvaliteta zraka",
+          "humidity": "Vlažnost",
+          "ambient": "Ambijentalno svjetlo"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Ambijentalno svjetlo",
+        "state": {
+          "off": "Isključeno",
+          "warm": "Toplo",
+          "dawn": "Zora",
+          "calm": "Mir",
+          "breath": "Dah"
+        }
+      },
+      "preferred_index": {
+        "name": "Zaslon prikazuje",
+        "state": {
+          "allergen_index": "Indeks alergena",
+          "pm25": "PM2.5",
+          "gas": "Razina plinova"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Indeks alergena"
+      },
+      "air_quality": {
+        "name": "Kvaliteta zraka",
+        "state": {
+          "good": "Dobra",
+          "fair": "Umjerena",
+          "poor": "Loša",
+          "very_poor": "Vrlo loša"
+        }
+      },
+      "gas_level": {
+        "name": "Razina plinova"
+      },
+      "fan_speed": {
+        "name": "Brzina ventilatora"
+      },
+      "timer_remaining": {
+        "name": "Preostalo vrijeme mjerača"
+      },
+      "filter_hours_left": {
+        "name": "Zamjena filtra za"
+      },
+      "filter_life": {
+        "name": "Vijek trajanja filtra"
+      },
+      "prefilter_hours_left": {
+        "name": "Čišćenje predfiltra za"
+      },
+      "prefilter_cleaning": {
+        "name": "Čišćenje predfiltra"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Čišćenje filtra za"
+      },
+      "filter_cleaning": {
+        "name": "Čišćenje filtra"
+      },
+      "last_restart": {
+        "name": "Posljednje ponovno pokretanje"
+      },
+      "error_code": {
+        "name": "Kod pogreške"
+      },
+      "free_memory": {
+        "name": "Slobodna memorija"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Zaključavanje za djecu"
+      },
+      "beep": {
+        "name": "Zvučni signal"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Senzori u stanju pripravnosti"
+      },
+      "auto_quickdry": {
+        "name": "Automatski QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} ne šalje stanje",
+      "description": "Uređaj {name} ({host}) odgovara, ali već nekoliko minuta nije poslao stanje, pa su njegovi entiteti nedostupni ili zastarjeli. Uređaj istodobno poslužuje samo nekoliko veza (AC4220 tri). Zatvorite druge integracije, aplikacije ili instance Home Assistanta koje mu pristupaju u lokalnoj mreži; mjesto se oslobađa nekoliko minuta kasnije. Ova poruka nestaje čim stanje stigne."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Uređaj na adresi {host} ne odgovara: {error}"
+    },
+    "other_device": {
+      "message": "Na adresi {host} odgovara drugi uređaj ({model}). Promijenite adresu ovog uređaja."
+    },
+    "command_failed": {
+      "message": "Uređaj nije prihvatio naredbu: {error}"
+    }
+  }
+}

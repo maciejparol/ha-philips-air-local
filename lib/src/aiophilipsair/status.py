@@ -126,7 +126,7 @@ class DeviceStatus(Mapping[str, Any]):
         """Wrap a raw status as the device sent it."""
         self._raw = dict(raw)
 
-    def __getitem__(self, key: str) -> Any:  # noqa: ANN401 - the device decides
+    def __getitem__(self, key: str) -> Any:
         """Return a raw value."""
         return self._raw[key]
 

@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Philips-Loftapparat derbäisetzen",
+        "description": "Gitt d'Adress vum Loftreiniger oder Loftbefeuchter an Ärem Netzwierk an. Gitt him am Router eng fix Adress, fir datt en ëmmer fonnt ka ginn.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-Adress oder Hostnumm vum Apparat."
+        }
+      },
+      "confirm": {
+        "description": "{name} ({model}) op {host} derbäisetzen?"
+      },
+      "reconfigure": {
+        "title": "Adress änneren",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-Adress oder Hostnumm vum Apparat."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Op dëser Adress äntwert keen Philips-Loftapparat. Kuckt, ob en ugeschalt a mam WLAN verbonnen ass."
+    },
+    "abort": {
+      "already_configured": "Dësen Apparat ass schonn derbäigesat.",
+      "not_philips_air": "De fonnten Apparat ass keen Philips-Loftapparat, mat deem dës Integratioun schwätze kann.",
+      "other_device": "Op dëser Adress äntwert en aneren Apparat.",
+      "reconfigure_successful": "D'Adress gouf geännert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optiounen",
+        "data": {
+          "request_status": "E stillen Apparat no sengem Status froen"
+        },
+        "data_description": {
+          "request_status": "Den Apparat schéckt säi Status nëmmen, wann sech eppes ännert. Kënnt kuerz nodeems Home Assistant sech verbonnen huet keen, gëtt en ugefrot. Dat geet nëmmen, andeems den Apparat op de Servere vu Philips no neier Firmware sicht; datt en Update sech selwer installéiert, gouf nach ni gesinn."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Waassertank",
+        "state": {
+          "off": "OK",
+          "on": "Eidel"
+        }
+      },
+      "assembly": {
+        "name": "Montage",
+        "state": {
+          "off": "OK",
+          "on": "Onvollstänneg"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Wiesselen"
+        }
+      },
+      "prefilter": {
+        "name": "Virfilter",
+        "state": {
+          "off": "OK",
+          "on": "Botzen"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Filter botzen",
+        "state": {
+          "off": "OK",
+          "on": "Néideg"
+        }
+      },
+      "unknown_error": {
+        "name": "Onbekannte Feeler",
+        "state_attributes": {
+          "error_code": {
+            "name": "Feelercode"
+          },
+          "bits": {
+            "name": "Bits"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Status ufroen"
+      },
+      "reset_filter": {
+        "name": "Filter zrécksetzen"
+      },
+      "reset_prefilter": {
+        "name": "Virfilter zrécksetzen"
+      },
+      "reset_filter_cleaning": {
+        "name": "Filter botzen zrécksetzen"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Schlof",
+              "medium": "Mëttel",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Befiichtung",
+              "idle": "Inaktiv",
+              "off": "Aus"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Schlof",
+              "medium": "Mëttel",
+              "high": "Héich"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Timer",
+        "state": {
+          "off": "Aus",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Hellegkeet vum Display",
+        "state": {
+          "off": "Aus",
+          "auto": "Auto",
+          "dim": "Gedimmt",
+          "bright": "Hell"
+        }
+      },
+      "lamp_mode": {
+        "name": "Liicht",
+        "state": {
+          "off": "Aus",
+          "air_quality": "Loftqualitéit",
+          "humidity": "Loftfiichtegkeet",
+          "ambient": "Stëmmungsliicht"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Stëmmungsliicht",
+        "state": {
+          "off": "Aus",
+          "warm": "Waarm",
+          "dawn": "Moiesdämmerung",
+          "calm": "Rou",
+          "breath": "Otmen"
+        }
+      },
+      "preferred_index": {
+        "name": "Den Display weist",
+        "state": {
+          "allergen_index": "Allergenindex",
+          "pm25": "PM2.5",
+          "gas": "Gaswäert"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergenindex"
+      },
+      "air_quality": {
+        "name": "Loftqualitéit",
+        "state": {
+          "good": "Gutt",
+          "fair": "Mëttelméisseg",
+          "poor": "Schlecht",
+          "very_poor": "Ganz schlecht"
+        }
+      },
+      "gas_level": {
+        "name": "Gaswäert"
+      },
+      "fan_speed": {
+        "name": "Ventilatorstuf"
+      },
+      "timer_remaining": {
+        "name": "Timer-Reschtzäit"
+      },
+      "filter_hours_left": {
+        "name": "Filterwiessel an"
+      },
+      "filter_life": {
+        "name": "Liewensdauer vum Filter"
+      },
+      "prefilter_hours_left": {
+        "name": "Virfilter botzen an"
+      },
+      "prefilter_cleaning": {
+        "name": "Virfilter botzen"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Filter botzen an"
+      },
+      "filter_cleaning": {
+        "name": "Filter botzen"
+      },
+      "last_restart": {
+        "name": "Leschten Neistart"
+      },
+      "error_code": {
+        "name": "Feelercode"
+      },
+      "free_memory": {
+        "name": "Fräie Späicher"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Kannersécherung"
+      },
+      "beep": {
+        "name": "Signaltoun"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sensoren am Standby"
+      },
+      "auto_quickdry": {
+        "name": "Automatescht QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} schéckt kee Status",
+      "description": "Den Apparat {name} ({host}) äntwert, huet awer zënter e puer Minutte kee Status geschéckt, dofir sinn seng Entitéiten net disponibel oder net aktuell. En Apparat bedéngt nëmmen e puer Verbindungen gläichzäiteg (en AC4220 dräi). Maach aner Integratiounen, Appen oder Home-Assistant-Instanzen zou, déi en am lokale Netz erreechen; eng Plaz gëtt e puer Minutte méi spéit fräi. Dëse Message verschwënnt, soubal de Status ukënnt."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Den Apparat op {host} äntwert net: {error}"
+    },
+    "other_device": {
+      "message": "Op {host} äntwert en aneren Apparat ({model}). Ännert d'Adress vun dësem Apparat."
+    },
+    "command_failed": {
+      "message": "Den Apparat huet de Befehl net ugeholl: {error}"
+    }
+  }
+}

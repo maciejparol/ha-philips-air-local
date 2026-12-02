@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Philips légtechnikai eszköz hozzáadása",
+        "description": "Add meg a légtisztító vagy párásító címét a hálózatodon. Adj neki fix címet a routerben, hogy mindig megtalálható legyen.",
+        "data": {
+          "host": "Gazdagép"
+        },
+        "data_description": {
+          "host": "Az eszköz IP-címe vagy gazdagépneve."
+        }
+      },
+      "confirm": {
+        "description": "Hozzáadod a(z) {name} ({model}) eszközt a(z) {host} címen?"
+      },
+      "reconfigure": {
+        "title": "Cím módosítása",
+        "data": {
+          "host": "Gazdagép"
+        },
+        "data_description": {
+          "host": "Az eszköz IP-címe vagy gazdagépneve."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ezen a címen nem válaszol Philips légtechnikai eszköz. Ellenőrizd, hogy be van-e kapcsolva, és csatlakozik-e a Wi-Fi-hez."
+    },
+    "abort": {
+      "already_configured": "Ez az eszköz már hozzá van adva.",
+      "not_philips_air": "A talált eszköz nem olyan Philips légtechnikai eszköz, amellyel ez az integráció kommunikálni tud.",
+      "other_device": "Ezen a címen egy másik eszköz válaszol.",
+      "reconfigure_successful": "A cím megváltozott."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások",
+        "data": {
+          "request_status": "Állapot kérése a hallgatag eszköztől"
+        },
+        "data_description": {
+          "request_status": "Az eszköz csak akkor küldi el az állapotát, ha valami változik. Ha nem sokkal a Home Assistant csatlakozása után sem érkezik, a rendszer lekéri. Ennek egyetlen módja, hogy az eszköz új firmware-t keressen a Philips szerverein; még sosem láttuk, hogy egy frissítés magától települt volna."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Víztartály",
+        "state": {
+          "off": "OK",
+          "on": "Üres"
+        }
+      },
+      "assembly": {
+        "name": "Összeszerelés",
+        "state": {
+          "off": "OK",
+          "on": "Hiányos"
+        }
+      },
+      "filter": {
+        "name": "Szűrő",
+        "state": {
+          "off": "OK",
+          "on": "Cserélendő"
+        }
+      },
+      "prefilter": {
+        "name": "Előszűrő",
+        "state": {
+          "off": "OK",
+          "on": "Tisztítandó"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Szűrőtisztítás",
+        "state": {
+          "off": "OK",
+          "on": "Esedékes"
+        }
+      },
+      "unknown_error": {
+        "name": "Ismeretlen hiba",
+        "state_attributes": {
+          "error_code": {
+            "name": "Hibakód"
+          },
+          "bits": {
+            "name": "Bitek"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Állapot lekérése"
+      },
+      "reset_filter": {
+        "name": "Szűrő nullázása"
+      },
+      "reset_prefilter": {
+        "name": "Előszűrő nullázása"
+      },
+      "reset_filter_cleaning": {
+        "name": "Szűrőtisztítás nullázása"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Alvás",
+              "medium": "Közepes",
+              "turbo": "Turbó"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Párásítás",
+              "idle": "Tétlen",
+              "off": "Ki"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Alvás",
+              "medium": "Közepes",
+              "high": "Magas"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Időzítő",
+        "state": {
+          "off": "Ki",
+          "1h": "1 ó",
+          "2h": "2 ó",
+          "3h": "3 ó",
+          "4h": "4 ó",
+          "5h": "5 ó",
+          "6h": "6 ó",
+          "7h": "7 ó",
+          "8h": "8 ó",
+          "9h": "9 ó",
+          "10h": "10 ó",
+          "11h": "11 ó",
+          "12h": "12 ó"
+        }
+      },
+      "display_backlight": {
+        "name": "Kijelző fényereje",
+        "state": {
+          "off": "Ki",
+          "auto": "Auto",
+          "dim": "Halvány",
+          "bright": "Fényes"
+        }
+      },
+      "lamp_mode": {
+        "name": "Fény",
+        "state": {
+          "off": "Ki",
+          "air_quality": "Levegőminőség",
+          "humidity": "Páratartalom",
+          "ambient": "Hangulatfény"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Hangulatfény",
+        "state": {
+          "off": "Ki",
+          "warm": "Meleg",
+          "dawn": "Hajnal",
+          "calm": "Nyugalom",
+          "breath": "Lélegzés"
+        }
+      },
+      "preferred_index": {
+        "name": "A kijelző mutatja",
+        "state": {
+          "allergen_index": "Allergénindex",
+          "pm25": "PM2.5",
+          "gas": "Gázszint"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergénindex"
+      },
+      "air_quality": {
+        "name": "Levegőminőség",
+        "state": {
+          "good": "Jó",
+          "fair": "Közepes",
+          "poor": "Rossz",
+          "very_poor": "Nagyon rossz"
+        }
+      },
+      "gas_level": {
+        "name": "Gázszint"
+      },
+      "fan_speed": {
+        "name": "Ventilátorfokozat"
+      },
+      "timer_remaining": {
+        "name": "Időzítőből hátralévő idő"
+      },
+      "filter_hours_left": {
+        "name": "Szűrőcsere ennyi idő múlva"
+      },
+      "filter_life": {
+        "name": "Szűrő élettartama"
+      },
+      "prefilter_hours_left": {
+        "name": "Előszűrő tisztítása ennyi idő múlva"
+      },
+      "prefilter_cleaning": {
+        "name": "Előszűrő tisztítása"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Szűrőtisztítás ennyi idő múlva"
+      },
+      "filter_cleaning": {
+        "name": "Szűrőtisztítás"
+      },
+      "last_restart": {
+        "name": "Utolsó újraindítás"
+      },
+      "error_code": {
+        "name": "Hibakód"
+      },
+      "free_memory": {
+        "name": "Szabad memória"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Gyerekzár"
+      },
+      "beep": {
+        "name": "Hangjelzés"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Érzékelők készenlétben"
+      },
+      "auto_quickdry": {
+        "name": "Automatikus QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} nem küld állapotot",
+      "description": "A(z) {name} eszköz ({host}) válaszol, de percek óta nem küldött állapotot, ezért az entitásai nem érhetők el vagy elavultak. Egy eszköz egyszerre csak néhány kapcsolatot szolgál ki (egy AC4220 hármat). Zárja be a többi integrációt, alkalmazást vagy Home Assistant-példányt, amely a helyi hálózaton éri el; egy hely néhány perccel később felszabadul. Ez az üzenet eltűnik, amint megérkezik az állapot."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "A(z) {host} címen lévő eszköz nem válaszol: {error}"
+    },
+    "other_device": {
+      "message": "A(z) {host} címen egy másik eszköz ({model}) válaszol. Módosítsd ennek az eszköznek a címét."
+    },
+    "command_failed": {
+      "message": "Az eszköz nem fogadta el a parancsot: {error}"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "water_tank": { "default": "mdi:water", "state": { "on": "mdi:water-off" } },
+      "filter": { "default": "mdi:air-filter", "state": { "on": "mdi:alert-circle-outline" } },
+      "prefilter": { "default": "mdi:dots-grid", "state": { "on": "mdi:spray-bottle" } },
+      "filter_cleaning": { "default": "mdi:air-filter", "state": { "on": "mdi:spray-bottle" } },
+      "assembly": { "default": "mdi:puzzle-check-outline", "state": { "on": "mdi:puzzle-remove-outline" } },
+      "unknown_error": { "default": "mdi:alert-outline" }
+    },
+    "button": {
+      "request_status": { "default": "mdi:refresh" },
+      "reset_filter": { "default": "mdi:air-filter" },
+      "reset_prefilter": { "default": "mdi:dots-grid" },
+      "reset_filter_cleaning": { "default": "mdi:spray-bottle" }
+    },
+    "fan": {
+      "purifier": {
+        "default": "mdi:air-purifier",
+        "state_attributes": {
+          "preset_mode": {
+            "default": "mdi:fan",
+            "state": {
+              "auto": "mdi:fan-auto",
+              "sleep": "mdi:power-sleep",
+              "medium": "mdi:fan-speed-2",
+              "turbo": "mdi:fan-speed-3"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "default": "mdi:air-humidifier",
+        "state": { "off": "mdi:air-humidifier-off" },
+        "state_attributes": {
+          "mode": {
+            "default": "mdi:air-humidifier",
+            "state": {
+              "auto": "mdi:refresh-auto",
+              "sleep": "mdi:power-sleep",
+              "medium": "mdi:fan-speed-2",
+              "high": "mdi:fan-speed-3"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": { "default": "mdi:timer-outline" },
+      "display_backlight": { "default": "mdi:brightness-6" },
+      "lamp_mode": { "default": "mdi:circle-outline" },
+      "ambient_light_mode": {
+        "default": "mdi:lightbulb-night-outline",
+        "state": { "off": "mdi:lightbulb-off-outline" }
+      },
+      "preferred_index": { "default": "mdi:gauge" }
+    },
+    "sensor": {
+      "allergen_index": { "default": "mdi:flower-pollen" },
+      "air_quality": {
+        "default": "mdi:air-filter",
+        "state": {
+          "good": "mdi:emoticon-happy-outline",
+          "fair": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "very_poor": "mdi:emoticon-cry-outline"
+        }
+      },
+      "fan_speed": { "default": "mdi:fan", "state": { "0": "mdi:fan-off" } },
+      "gas_level": { "default": "mdi:molecule" },
+      "timer_remaining": { "default": "mdi:timer-sand" },
+      "filter_hours_left": { "default": "mdi:air-filter" },
+      "filter_life": { "default": "mdi:air-filter" },
+      "prefilter_hours_left": { "default": "mdi:dots-grid" },
+      "prefilter_cleaning": { "default": "mdi:dots-grid" },
+      "filter_cleaning_hours_left": { "default": "mdi:spray-bottle" },
+      "filter_cleaning": { "default": "mdi:spray-bottle" },
+      "last_restart": { "default": "mdi:restart" },
+      "error_code": { "default": "mdi:alert-circle-outline" },
+      "free_memory": { "default": "mdi:memory" }
+    },
+    "switch": {
+      "child_lock": { "default": "mdi:lock-open-variant", "state": { "on": "mdi:lock" } },
+      "beep": { "default": "mdi:volume-high", "state": { "off": "mdi:volume-off" } },
+      "auto_plus": { "default": "mdi:creation" },
+      "standby_sensors": { "default": "mdi:eye-outline", "state": { "off": "mdi:eye-off-outline" } },
+      "auto_quickdry": { "default": "mdi:weather-windy" },
+      "quickdry": { "default": "mdi:weather-windy" }
+    }
+  }
+}

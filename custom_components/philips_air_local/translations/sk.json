@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Pridať vzduchové zariadenie Philips",
+        "description": "Zadajte adresu čističky alebo zvlhčovača vzduchu vo svojej sieti. Prideľte zariadeniu v smerovači pevnú adresu, aby sa dalo vždy nájsť.",
+        "data": {
+          "host": "Hostiteľ"
+        },
+        "data_description": {
+          "host": "IP adresa alebo názov hostiteľa zariadenia."
+        }
+      },
+      "confirm": {
+        "description": "Pridať {name} ({model}) na adrese {host}?"
+      },
+      "reconfigure": {
+        "title": "Zmeniť adresu",
+        "data": {
+          "host": "Hostiteľ"
+        },
+        "data_description": {
+          "host": "IP adresa alebo názov hostiteľa zariadenia."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Na tejto adrese neodpovedá žiadne vzduchové zariadenie Philips. Skontrolujte, či je zapnuté a pripojené k Wi-Fi."
+    },
+    "abort": {
+      "already_configured": "Toto zariadenie je už pridané.",
+      "not_philips_air": "Nájdené zariadenie nie je vzduchové zariadenie Philips, s ktorým táto integrácia vie komunikovať.",
+      "other_device": "Na tejto adrese odpovedá iné zariadenie.",
+      "reconfigure_successful": "Adresa bola zmenená."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti",
+        "data": {
+          "request_status": "Žiadať tiché zariadenie o stav"
+        },
+        "data_description": {
+          "request_status": "Zariadenie posiela svoj stav, len keď sa niečo zmení. Ak žiadny nepríde krátko po pripojení Home Assistantu, vyžiada sa. Jediný spôsob, ako oň požiadať, je nechať zariadenie vyhľadať nový firmvér na serveroch Philips; nikdy sa nepozorovalo, že by sa aktualizácia nainštalovala sama."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Nádržka na vodu",
+        "state": {
+          "off": "OK",
+          "on": "Prázdna"
+        }
+      },
+      "assembly": {
+        "name": "Zostavenie",
+        "state": {
+          "off": "OK",
+          "on": "Neúplné"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Vymeniť"
+        }
+      },
+      "prefilter": {
+        "name": "Predfilter",
+        "state": {
+          "off": "OK",
+          "on": "Vyčistiť"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Čistenie filtra",
+        "state": {
+          "off": "OK",
+          "on": "Potrebné"
+        }
+      },
+      "unknown_error": {
+        "name": "Neznáma chyba",
+        "state_attributes": {
+          "error_code": {
+            "name": "Kód chyby"
+          },
+          "bits": {
+            "name": "Bity"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Vyžiadať stav"
+      },
+      "reset_filter": {
+        "name": "Resetovať filter"
+      },
+      "reset_prefilter": {
+        "name": "Resetovať predfilter"
+      },
+      "reset_filter_cleaning": {
+        "name": "Resetovať čistenie filtra"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Nočný",
+              "medium": "Stredný",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Zvlhčovanie",
+              "idle": "Nečinný",
+              "off": "Neaktívny"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Nočný",
+              "medium": "Stredný",
+              "high": "Vysoký"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Časovač",
+        "state": {
+          "off": "Vypnuté",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Jas displeja",
+        "state": {
+          "off": "Vypnuté",
+          "auto": "Auto",
+          "dim": "Tlmený",
+          "bright": "Jasný"
+        }
+      },
+      "lamp_mode": {
+        "name": "Svetlo",
+        "state": {
+          "off": "Vypnuté",
+          "air_quality": "Kvalita vzduchu",
+          "humidity": "Vlhkosť",
+          "ambient": "Náladové svetlo"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Náladové svetlo",
+        "state": {
+          "off": "Vypnuté",
+          "warm": "Teplé",
+          "dawn": "Úsvit",
+          "calm": "Pokoj",
+          "breath": "Dych"
+        }
+      },
+      "preferred_index": {
+        "name": "Displej zobrazuje",
+        "state": {
+          "allergen_index": "Index alergénov",
+          "pm25": "PM2.5",
+          "gas": "Úroveň plynov"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Index alergénov"
+      },
+      "air_quality": {
+        "name": "Kvalita vzduchu",
+        "state": {
+          "good": "Dobrá",
+          "fair": "Prijateľná",
+          "poor": "Zlá",
+          "very_poor": "Veľmi zlá"
+        }
+      },
+      "gas_level": {
+        "name": "Úroveň plynov"
+      },
+      "fan_speed": {
+        "name": "Rýchlosť ventilátora"
+      },
+      "timer_remaining": {
+        "name": "Zostáva do vypnutia"
+      },
+      "filter_hours_left": {
+        "name": "Výmena filtra o"
+      },
+      "filter_life": {
+        "name": "Životnosť filtra"
+      },
+      "prefilter_hours_left": {
+        "name": "Čistenie predfiltra o"
+      },
+      "prefilter_cleaning": {
+        "name": "Čistenie predfiltra"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Čistenie filtra o"
+      },
+      "filter_cleaning": {
+        "name": "Čistenie filtra"
+      },
+      "last_restart": {
+        "name": "Posledný reštart"
+      },
+      "error_code": {
+        "name": "Kód chyby"
+      },
+      "free_memory": {
+        "name": "Voľná pamäť"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Detská zámka"
+      },
+      "beep": {
+        "name": "Zvukový signál"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Senzory v pohotovosti"
+      },
+      "auto_quickdry": {
+        "name": "Automatické QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} neposiela stav",
+      "description": "Zariadenie {name} ({host}) odpovedá, ale už niekoľko minút neposlalo stav, takže jeho entity sú nedostupné alebo zastarané. Zariadenie obsluhuje naraz len niekoľko spojení (AC4220 tri). Zatvorte iné integrácie, aplikácie alebo inštancie Home Assistant, ktoré sa k nemu pripájajú v miestnej sieti; miesto sa uvoľní o niekoľko minút neskôr. Táto správa zmizne, keď stav príde."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Zariadenie na adrese {host} neodpovedá: {error}"
+    },
+    "other_device": {
+      "message": "Na adrese {host} odpovedá iné zariadenie ({model}). Zmeňte adresu tohto zariadenia."
+    },
+    "command_failed": {
+      "message": "Zariadenie neprijalo príkaz: {error}"
+    }
+  }
+}

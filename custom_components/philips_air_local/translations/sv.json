@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Lägg till en Philips-luftenhet",
+        "description": "Ange adressen till luftrenaren eller luftfuktaren i ditt nätverk. Ge den en fast adress i routern så att den alltid kan hittas.",
+        "data": {
+          "host": "Värd"
+        },
+        "data_description": {
+          "host": "Enhetens IP-adress eller värdnamn."
+        }
+      },
+      "confirm": {
+        "description": "Lägg till {name} ({model}) på {host}?"
+      },
+      "reconfigure": {
+        "title": "Ändra adressen",
+        "data": {
+          "host": "Värd"
+        },
+        "data_description": {
+          "host": "Enhetens IP-adress eller värdnamn."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Ingen Philips-luftenhet svarar på den här adressen. Kontrollera att den är påslagen och ansluten till wifi."
+    },
+    "abort": {
+      "already_configured": "Den här enheten är redan tillagd.",
+      "not_philips_air": "Den hittade enheten är inte en Philips-luftenhet som den här integrationen kan prata med.",
+      "other_device": "En annan enhet svarar på den här adressen.",
+      "reconfigure_successful": "Adressen har ändrats."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ",
+        "data": {
+          "request_status": "Be en tyst enhet om dess status"
+        },
+        "data_description": {
+          "request_status": "Enheten skickar sin status bara när något ändras. Om ingen kommer strax efter att Home Assistant anslutit begärs den. Det enda sättet att be om den är att låta enheten söka efter ny firmware på Philips servrar; ingen uppdatering har någonsin setts installera sig själv."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Vattentank",
+        "state": {
+          "off": "OK",
+          "on": "Tom"
+        }
+      },
+      "assembly": {
+        "name": "Montering",
+        "state": {
+          "off": "OK",
+          "on": "Ofullständig"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Byt"
+        }
+      },
+      "prefilter": {
+        "name": "Förfilter",
+        "state": {
+          "off": "OK",
+          "on": "Rengör"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Rengöring av filter",
+        "state": {
+          "off": "OK",
+          "on": "Dags"
+        }
+      },
+      "unknown_error": {
+        "name": "Okänt fel",
+        "state_attributes": {
+          "error_code": {
+            "name": "Felkod"
+          },
+          "bits": {
+            "name": "Bitar"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Begär status"
+      },
+      "reset_filter": {
+        "name": "Återställ filter"
+      },
+      "reset_prefilter": {
+        "name": "Återställ förfilter"
+      },
+      "reset_filter_cleaning": {
+        "name": "Återställ rengöring av filter"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sömn",
+              "medium": "Medel",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Befuktar",
+              "idle": "Inaktiv",
+              "off": "Av"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sömn",
+              "medium": "Medel",
+              "high": "Hög"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Timer",
+        "state": {
+          "off": "Av",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Skärmens ljusstyrka",
+        "state": {
+          "off": "Av",
+          "auto": "Auto",
+          "dim": "Dämpad",
+          "bright": "Ljus"
+        }
+      },
+      "lamp_mode": {
+        "name": "Ljus",
+        "state": {
+          "off": "Av",
+          "air_quality": "Luftkvalitet",
+          "humidity": "Luftfuktighet",
+          "ambient": "Stämningsljus"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Stämningsljus",
+        "state": {
+          "off": "Av",
+          "warm": "Varm",
+          "dawn": "Gryning",
+          "calm": "Lugn",
+          "breath": "Andning"
+        }
+      },
+      "preferred_index": {
+        "name": "Skärmen visar",
+        "state": {
+          "allergen_index": "Allergenindex",
+          "pm25": "PM2.5",
+          "gas": "Gasnivå"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergenindex"
+      },
+      "air_quality": {
+        "name": "Luftkvalitet",
+        "state": {
+          "good": "Bra",
+          "fair": "Godtagbar",
+          "poor": "Dålig",
+          "very_poor": "Mycket dålig"
+        }
+      },
+      "gas_level": {
+        "name": "Gasnivå"
+      },
+      "fan_speed": {
+        "name": "Fläkthastighet"
+      },
+      "timer_remaining": {
+        "name": "Återstående timertid"
+      },
+      "filter_hours_left": {
+        "name": "Filterbyte om"
+      },
+      "filter_life": {
+        "name": "Filtrets livslängd"
+      },
+      "prefilter_hours_left": {
+        "name": "Rengöring av förfilter om"
+      },
+      "prefilter_cleaning": {
+        "name": "Rengöring av förfilter"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Rengöring av filter om"
+      },
+      "filter_cleaning": {
+        "name": "Rengöring av filter"
+      },
+      "last_restart": {
+        "name": "Senaste omstart"
+      },
+      "error_code": {
+        "name": "Felkod"
+      },
+      "free_memory": {
+        "name": "Ledigt minne"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Barnlås"
+      },
+      "beep": {
+        "name": "Pip"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sensorer i viloläge"
+      },
+      "auto_quickdry": {
+        "name": "Automatisk QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} skickar ingen status",
+      "description": "Enheten {name} ({host}) svarar men har inte skickat någon status på flera minuter, så dess entiteter är otillgängliga eller inaktuella. En enhet betjänar bara några få anslutningar åt gången (en AC4220 tre). Stäng andra integrationer, appar eller Home Assistant-instanser som når den i det lokala nätverket; en plats blir ledig några minuter senare. Meddelandet försvinner så fort statusen kommer."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Enheten på {host} svarar inte: {error}"
+    },
+    "other_device": {
+      "message": "En annan enhet ({model}) svarar på {host}. Ändra adressen för den här enheten."
+    },
+    "command_failed": {
+      "message": "Enheten tog inte emot kommandot: {error}"
+    }
+  }
+}

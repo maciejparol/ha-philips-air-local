@@ -35,6 +35,15 @@ status, put it in `lib/tests/fixtures/status/<model>.json` (for example
 `ac3420_10.json`) and **anonymize it first**: `DeviceId`, the serial
 number `D01S0D` and the device name `D01S03` must not be the real ones.
 
+## Texts and translations
+
+The English texts live in `custom_components/philips_air_local/strings.json`,
+and `translations/en.json` is an exact copy of it. Every other file in
+`translations/` has the same keys and placeholders: `tests/test_translations.py`
+checks it. A new or changed text is changed in every language in the same
+pull request; if you cannot translate it, say so in the pull request rather
+than leaving English in another language's file.
+
 ## Trying it in Home Assistant
 
 `mise run dev` starts Home Assistant at <http://localhost:8123> with the

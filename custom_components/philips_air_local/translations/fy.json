@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Philips-luchtapparaat tafoegje",
+        "description": "Fier it adres fan de luchtreiniger of luchtbefochtiger yn dyn netwurk yn. Jou it in fêst adres yn dyn router, sadat it altyd fûn wurde kin.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnamme fan it apparaat."
+        }
+      },
+      "confirm": {
+        "description": "{name} ({model}) op {host} tafoegje?"
+      },
+      "reconfigure": {
+        "title": "Adres wizigje",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnamme fan it apparaat."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Op dit adres antwurdet gjin Philips-luchtapparaat. Kontrolearje oft it oan stiet en mei wifi ferbûn is."
+    },
+    "abort": {
+      "already_configured": "Dit apparaat is al tafoege.",
+      "not_philips_air": "It fûne apparaat is gjin Philips-luchtapparaat dêr't dizze yntegraasje mei prate kin.",
+      "other_device": "Op dit adres antwurdet in oar apparaat.",
+      "reconfigure_successful": "It adres is wizige."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opsjes",
+        "data": {
+          "request_status": "In stil apparaat om syn status freegje"
+        },
+        "data_description": {
+          "request_status": "It apparaat stjoert syn status allinnich as der wat feroaret. Komt der koart nei't Home Assistant ferbining makke hat gjin, dan wurdt der om frege. Dat kin allinnich troch it apparaat op de servers fan Philips nei nije firmware sykje te litten; in update dy't himsels ynstallearre is nea sjoen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Wetterreservoir",
+        "state": {
+          "off": "OK",
+          "on": "Leech"
+        }
+      },
+      "assembly": {
+        "name": "Montaazje",
+        "state": {
+          "off": "OK",
+          "on": "Net folslein"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Ferfange"
+        }
+      },
+      "prefilter": {
+        "name": "Foarfilter",
+        "state": {
+          "off": "OK",
+          "on": "Skjinmeitsje"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Filter skjinmeitsje",
+        "state": {
+          "off": "OK",
+          "on": "Nedich"
+        }
+      },
+      "unknown_error": {
+        "name": "Ûnbekende flater",
+        "state_attributes": {
+          "error_code": {
+            "name": "Flaterkoade"
+          },
+          "bits": {
+            "name": "Bits"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Status opfreegje"
+      },
+      "reset_filter": {
+        "name": "Filter weromsette"
+      },
+      "reset_prefilter": {
+        "name": "Foarfilter weromsette"
+      },
+      "reset_filter_cleaning": {
+        "name": "Filter skjinmeitsjen weromsette"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sliep",
+              "medium": "Middel",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Befochtigje",
+              "idle": "Net aktyf",
+              "off": "Út"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sliep",
+              "medium": "Middel",
+              "high": "Heech"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Timer",
+        "state": {
+          "off": "Út",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Helderheid display",
+        "state": {
+          "off": "Út",
+          "auto": "Auto",
+          "dim": "Dimme",
+          "bright": "Helder"
+        }
+      },
+      "lamp_mode": {
+        "name": "Ljocht",
+        "state": {
+          "off": "Út",
+          "air_quality": "Luchtkwaliteit",
+          "humidity": "Luchtfochtigens",
+          "ambient": "Sfearljocht"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Sfearljocht",
+        "state": {
+          "off": "Út",
+          "warm": "Waarm",
+          "dawn": "Moarnsdimmen",
+          "calm": "Kalm",
+          "breath": "Sykheljen"
+        }
+      },
+      "preferred_index": {
+        "name": "Display toant",
+        "state": {
+          "allergen_index": "Allergenenyndeks",
+          "pm25": "PM2.5",
+          "gas": "Gasnivo"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergenenyndeks"
+      },
+      "air_quality": {
+        "name": "Luchtkwaliteit",
+        "state": {
+          "good": "Goed",
+          "fair": "Redelik",
+          "poor": "Min",
+          "very_poor": "Hiel min"
+        }
+      },
+      "gas_level": {
+        "name": "Gasnivo"
+      },
+      "fan_speed": {
+        "name": "Fentilatorstân"
+      },
+      "timer_remaining": {
+        "name": "Oerbleaune timertiid"
+      },
+      "filter_hours_left": {
+        "name": "Filter ferfange oer"
+      },
+      "filter_life": {
+        "name": "Libbensdoer filter"
+      },
+      "prefilter_hours_left": {
+        "name": "Foarfilter skjinmeitsje oer"
+      },
+      "prefilter_cleaning": {
+        "name": "Foarfilter skjinmeitsje"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Filter skjinmeitsje oer"
+      },
+      "filter_cleaning": {
+        "name": "Filter skjinmeitsje"
+      },
+      "last_restart": {
+        "name": "Lêste werstart"
+      },
+      "error_code": {
+        "name": "Flaterkoade"
+      },
+      "free_memory": {
+        "name": "Frij ûnthâld"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Bernebefeiliging"
+      },
+      "beep": {
+        "name": "Piep"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sensors yn stand-by"
+      },
+      "auto_quickdry": {
+        "name": "Automatysk QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} stjoert gjin status",
+      "description": "It apparaat {name} ({host}) antwurdet, mar hat al in pear minuten gjin status stjoerd, dus syn entiteiten binne net beskikber of ferâldere. In apparaat betsjinnet mar in pear ferbinings tagelyk (in AC4220 trije). Slút oare yntegraasjes, apps of Home Assistant-eksimplaren dy't it fia it lokale netwurk berikke; in plak komt in pear minuten letter frij. Dit berjocht ferdwynt sa gau't de status ynkomt."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "It apparaat op {host} antwurdet net: {error}"
+    },
+    "other_device": {
+      "message": "Op {host} antwurdet in oar apparaat ({model}). Wizigje it adres fan dit apparaat."
+    },
+    "command_failed": {
+      "message": "It apparaat hat it kommando net oannommen: {error}"
+    }
+  }
+}

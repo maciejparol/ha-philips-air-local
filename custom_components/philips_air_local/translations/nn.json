@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Legg til ei Philips-lufteining",
+        "description": "Skriv inn adressa til luftreinsaren eller luftfuktaren på nettverket ditt. Gi eininga ei fast adresse i ruteren, så ho alltid kan bli funnen.",
+        "data": {
+          "host": "Vert"
+        },
+        "data_description": {
+          "host": "IP-adressa eller vertsnamnet til eininga."
+        }
+      },
+      "confirm": {
+        "description": "Leggje til {name} ({model}) på {host}?"
+      },
+      "reconfigure": {
+        "title": "Endre adressa",
+        "data": {
+          "host": "Vert"
+        },
+        "data_description": {
+          "host": "IP-adressa eller vertsnamnet til eininga."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Inga Philips-lufteining svarar på denne adressa. Sjekk at ho er slått på og kopla til wifi."
+    },
+    "abort": {
+      "already_configured": "Denne eininga er allereie lagd til.",
+      "not_philips_air": "Eininga som vart funnen, er ikkje ei Philips-lufteining som denne integrasjonen kan snakke med.",
+      "other_device": "Ei anna eining svarar på denne adressa.",
+      "reconfigure_successful": "Adressa er endra."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ",
+        "data": {
+          "request_status": "Be ei stille eining om statusen"
+        },
+        "data_description": {
+          "request_status": "Eininga sender statusen sin berre når noko endrar seg. Kjem ingen kort tid etter at Home Assistant har kopla til, blir han etterspurd. Den einaste måten å be om han på er å få eininga til å sjå etter ny fastvare på serverane til Philips; ingen oppdatering er nokon gong sett å installere seg sjølv."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Vasstank",
+        "state": {
+          "off": "OK",
+          "on": "Tom"
+        }
+      },
+      "assembly": {
+        "name": "Montering",
+        "state": {
+          "off": "OK",
+          "on": "Ufullstendig"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "OK",
+          "on": "Byt"
+        }
+      },
+      "prefilter": {
+        "name": "Forfilter",
+        "state": {
+          "off": "OK",
+          "on": "Reingjer"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Reingjering av filter",
+        "state": {
+          "off": "OK",
+          "on": "Naudsynt"
+        }
+      },
+      "unknown_error": {
+        "name": "Ukjend feil",
+        "state_attributes": {
+          "error_code": {
+            "name": "Feilkode"
+          },
+          "bits": {
+            "name": "Bitar"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Be om status"
+      },
+      "reset_filter": {
+        "name": "Tilbakestill filter"
+      },
+      "reset_prefilter": {
+        "name": "Tilbakestill forfilter"
+      },
+      "reset_filter_cleaning": {
+        "name": "Tilbakestill reingjering av filter"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Søvn",
+              "medium": "Middels",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Fuktar",
+              "idle": "Inaktiv",
+              "off": "Av"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Søvn",
+              "medium": "Middels",
+              "high": "Høg"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Tidsur",
+        "state": {
+          "off": "Av",
+          "1h": "1 t",
+          "2h": "2 t",
+          "3h": "3 t",
+          "4h": "4 t",
+          "5h": "5 t",
+          "6h": "6 t",
+          "7h": "7 t",
+          "8h": "8 t",
+          "9h": "9 t",
+          "10h": "10 t",
+          "11h": "11 t",
+          "12h": "12 t"
+        }
+      },
+      "display_backlight": {
+        "name": "Lysstyrke på skjermen",
+        "state": {
+          "off": "Av",
+          "auto": "Auto",
+          "dim": "Dempa",
+          "bright": "Lys"
+        }
+      },
+      "lamp_mode": {
+        "name": "Lys",
+        "state": {
+          "off": "Av",
+          "air_quality": "Luftkvalitet",
+          "humidity": "Luftfukt",
+          "ambient": "Stemningslys"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Stemningslys",
+        "state": {
+          "off": "Av",
+          "warm": "Varm",
+          "dawn": "Morgongry",
+          "calm": "Roleg",
+          "breath": "Pust"
+        }
+      },
+      "preferred_index": {
+        "name": "Skjermen viser",
+        "state": {
+          "allergen_index": "Allergenindeks",
+          "pm25": "PM2.5",
+          "gas": "Gassnivå"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergenindeks"
+      },
+      "air_quality": {
+        "name": "Luftkvalitet",
+        "state": {
+          "good": "God",
+          "fair": "Middels",
+          "poor": "Dårleg",
+          "very_poor": "Svært dårleg"
+        }
+      },
+      "gas_level": {
+        "name": "Gassnivå"
+      },
+      "fan_speed": {
+        "name": "Viftefart"
+      },
+      "timer_remaining": {
+        "name": "Tid att på tidsuret"
+      },
+      "filter_hours_left": {
+        "name": "Filterbyte om"
+      },
+      "filter_life": {
+        "name": "Levetid for filteret"
+      },
+      "prefilter_hours_left": {
+        "name": "Reingjering av forfilter om"
+      },
+      "prefilter_cleaning": {
+        "name": "Reingjering av forfilter"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Reingjering av filter om"
+      },
+      "filter_cleaning": {
+        "name": "Reingjering av filter"
+      },
+      "last_restart": {
+        "name": "Siste omstart"
+      },
+      "error_code": {
+        "name": "Feilkode"
+      },
+      "free_memory": {
+        "name": "Ledig minne"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Barnesikring"
+      },
+      "beep": {
+        "name": "Pip"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sensorar i kvilemodus"
+      },
+      "auto_quickdry": {
+        "name": "Automatisk QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} sender ingen status",
+      "description": "Eininga {name} ({host}) svarar, men har ikkje sendt nokon status på fleire minutt, så entitetane er utilgjengelege eller utdaterte. Ei eining tener berre nokre få tilkoplingar om gongen (ein AC4220 tre). Lukk andre integrasjonar, appar eller Home Assistant-instansar som når henne i det lokale nettverket; ein plass blir ledig nokre minutt seinare. Denne meldinga forsvinn så snart statusen kjem."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Eininga på {host} svarar ikkje: {error}"
+    },
+    "other_device": {
+      "message": "Ei anna eining ({model}) svarar på {host}. Endre adressa til denne eininga."
+    },
+    "command_failed": {
+      "message": "Eininga tok ikkje imot kommandoen: {error}"
+    }
+  }
+}

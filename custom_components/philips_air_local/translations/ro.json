@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Adaugă un dispozitiv de aer Philips",
+        "description": "Introdu adresa purificatorului sau a umidificatorului din rețeaua ta. Atribuie-i o adresă fixă în router, ca să poată fi găsit mereu.",
+        "data": {
+          "host": "Gazdă"
+        },
+        "data_description": {
+          "host": "Adresa IP sau numele gazdei dispozitivului."
+        }
+      },
+      "confirm": {
+        "description": "Adaugi {name} ({model}) la {host}?"
+      },
+      "reconfigure": {
+        "title": "Schimbă adresa",
+        "data": {
+          "host": "Gazdă"
+        },
+        "data_description": {
+          "host": "Adresa IP sau numele gazdei dispozitivului."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Niciun dispozitiv de aer Philips nu răspunde la această adresă. Verifică dacă este pornit și conectat la Wi-Fi."
+    },
+    "abort": {
+      "already_configured": "Acest dispozitiv este deja adăugat.",
+      "not_philips_air": "Dispozitivul găsit nu este un dispozitiv de aer Philips cu care această integrare poate comunica.",
+      "other_device": "La această adresă răspunde alt dispozitiv.",
+      "reconfigure_successful": "Adresa a fost schimbată."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opțiuni",
+        "data": {
+          "request_status": "Cere starea unui dispozitiv tăcut"
+        },
+        "data_description": {
+          "request_status": "Dispozitivul își trimite starea doar când se schimbă ceva. Dacă nu sosește niciuna la scurt timp după conectarea Home Assistant, aceasta este cerută. Singura modalitate de a o cere este ca dispozitivul să caute firmware nou pe serverele Philips; nu s-a văzut niciodată o actualizare instalându-se singură."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Rezervor de apă",
+        "state": {
+          "off": "OK",
+          "on": "Gol"
+        }
+      },
+      "assembly": {
+        "name": "Asamblare",
+        "state": {
+          "off": "OK",
+          "on": "Incompletă"
+        }
+      },
+      "filter": {
+        "name": "Filtru",
+        "state": {
+          "off": "OK",
+          "on": "De înlocuit"
+        }
+      },
+      "prefilter": {
+        "name": "Prefiltru",
+        "state": {
+          "off": "OK",
+          "on": "De curățat"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Curățarea filtrului",
+        "state": {
+          "off": "OK",
+          "on": "Necesară"
+        }
+      },
+      "unknown_error": {
+        "name": "Eroare necunoscută",
+        "state_attributes": {
+          "error_code": {
+            "name": "Cod de eroare"
+          },
+          "bits": {
+            "name": "Biți"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Cere starea"
+      },
+      "reset_filter": {
+        "name": "Resetează filtrul"
+      },
+      "reset_prefilter": {
+        "name": "Resetează prefiltrul"
+      },
+      "reset_filter_cleaning": {
+        "name": "Resetează curățarea filtrului"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Somn",
+              "medium": "Mediu",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Umidificare",
+              "idle": "Inactiv",
+              "off": "Oprit"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Somn",
+              "medium": "Mediu",
+              "high": "Ridicat"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Temporizator",
+        "state": {
+          "off": "Oprit",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Luminozitatea ecranului",
+        "state": {
+          "off": "Oprită",
+          "auto": "Auto",
+          "dim": "Redusă",
+          "bright": "Ridicată"
+        }
+      },
+      "lamp_mode": {
+        "name": "Lumină",
+        "state": {
+          "off": "Oprită",
+          "air_quality": "Calitatea aerului",
+          "humidity": "Umiditate",
+          "ambient": "Lumină ambientală"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Lumină ambientală",
+        "state": {
+          "off": "Oprită",
+          "warm": "Caldă",
+          "dawn": "Zori",
+          "calm": "Calm",
+          "breath": "Respirație"
+        }
+      },
+      "preferred_index": {
+        "name": "Ecranul afișează",
+        "state": {
+          "allergen_index": "Indice de alergeni",
+          "pm25": "PM2.5",
+          "gas": "Nivel de gaze"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Indice de alergeni"
+      },
+      "air_quality": {
+        "name": "Calitatea aerului",
+        "state": {
+          "good": "Bună",
+          "fair": "Acceptabilă",
+          "poor": "Slabă",
+          "very_poor": "Foarte slabă"
+        }
+      },
+      "gas_level": {
+        "name": "Nivel de gaze"
+      },
+      "fan_speed": {
+        "name": "Viteza ventilatorului"
+      },
+      "timer_remaining": {
+        "name": "Timp rămas din temporizator"
+      },
+      "filter_hours_left": {
+        "name": "Înlocuirea filtrului peste"
+      },
+      "filter_life": {
+        "name": "Durata de viață a filtrului"
+      },
+      "prefilter_hours_left": {
+        "name": "Curățarea prefiltrului peste"
+      },
+      "prefilter_cleaning": {
+        "name": "Curățarea prefiltrului"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Curățarea filtrului peste"
+      },
+      "filter_cleaning": {
+        "name": "Curățarea filtrului"
+      },
+      "last_restart": {
+        "name": "Ultima repornire"
+      },
+      "error_code": {
+        "name": "Cod de eroare"
+      },
+      "free_memory": {
+        "name": "Memorie liberă"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Blocare pentru copii"
+      },
+      "beep": {
+        "name": "Semnal sonor"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Senzori în standby"
+      },
+      "auto_quickdry": {
+        "name": "QuickDry automat"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} nu trimite starea",
+      "description": "Dispozitivul {name} ({host}) răspunde, dar de câteva minute nu și-a trimis starea, așa că entitățile sale sunt indisponibile sau neactualizate. Un dispozitiv deservește doar câteva conexiuni simultan (un AC4220, trei). Închide alte integrări, aplicații sau instanțe Home Assistant care îl accesează în rețeaua locală; un loc se eliberează câteva minute mai târziu. Acest mesaj dispare imediat ce sosește starea."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Dispozitivul de la {host} nu răspunde: {error}"
+    },
+    "other_device": {
+      "message": "La {host} răspunde alt dispozitiv ({model}). Schimbă adresa acestui dispozitiv."
+    },
+    "command_failed": {
+      "message": "Dispozitivul nu a acceptat comanda: {error}"
+    }
+  }
+}

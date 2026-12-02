@@ -31,6 +31,7 @@ extend-exclude = ["**/fixtures"]
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
+    "ANN401",  # Home Assistant and the fake device pass **kwargs: Any
     "ARG001",  # Home Assistant dictates callback signatures
     "ARG002",
     "ARG004",
@@ -48,7 +49,6 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = [
-    "ANN401",  # the fake device takes any status value
     "D",
     "FBT001",  # parametrized expectations
     "INP001",

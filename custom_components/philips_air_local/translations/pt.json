@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Adicionar um dispositivo de ar Philips",
+        "description": "Introduza o endereço do purificador ou humidificador na sua rede. Atribua-lhe um endereço fixo no router, para que possa ser sempre encontrado.",
+        "data": {
+          "host": "Anfitrião"
+        },
+        "data_description": {
+          "host": "Endereço IP ou nome do anfitrião do dispositivo."
+        }
+      },
+      "confirm": {
+        "description": "Adicionar {name} ({model}) em {host}?"
+      },
+      "reconfigure": {
+        "title": "Alterar o endereço",
+        "data": {
+          "host": "Anfitrião"
+        },
+        "data_description": {
+          "host": "Endereço IP ou nome do anfitrião do dispositivo."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nenhum dispositivo de ar Philips responde neste endereço. Verifique se está ligado e com ligação ao Wi-Fi."
+    },
+    "abort": {
+      "already_configured": "Este dispositivo já foi adicionado.",
+      "not_philips_air": "O dispositivo encontrado não é um dispositivo de ar Philips com o qual esta integração consiga comunicar.",
+      "other_device": "Outro dispositivo responde neste endereço.",
+      "reconfigure_successful": "O endereço foi alterado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções",
+        "data": {
+          "request_status": "Pedir o estado a um dispositivo silencioso"
+        },
+        "data_description": {
+          "request_status": "O dispositivo só envia o seu estado quando algo muda. Se nenhum chegar pouco depois de o Home Assistant se ligar, é pedido. A única forma de o pedir é fazer o dispositivo procurar novo firmware nos servidores da Philips; nunca se viu uma atualização instalar-se sozinha."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Depósito de água",
+        "state": {
+          "off": "OK",
+          "on": "Vazio"
+        }
+      },
+      "assembly": {
+        "name": "Montagem",
+        "state": {
+          "off": "OK",
+          "on": "Incompleta"
+        }
+      },
+      "filter": {
+        "name": "Filtro",
+        "state": {
+          "off": "OK",
+          "on": "Substituir"
+        }
+      },
+      "prefilter": {
+        "name": "Pré-filtro",
+        "state": {
+          "off": "OK",
+          "on": "Limpar"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Limpeza do filtro",
+        "state": {
+          "off": "OK",
+          "on": "Necessária"
+        }
+      },
+      "unknown_error": {
+        "name": "Erro desconhecido",
+        "state_attributes": {
+          "error_code": {
+            "name": "Código de erro"
+          },
+          "bits": {
+            "name": "Bits"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Pedir estado"
+      },
+      "reset_filter": {
+        "name": "Repor filtro"
+      },
+      "reset_prefilter": {
+        "name": "Repor pré-filtro"
+      },
+      "reset_filter_cleaning": {
+        "name": "Repor limpeza do filtro"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sono",
+              "medium": "Médio",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Humidificação",
+              "idle": "Inativo",
+              "off": "Desligado"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Sono",
+              "medium": "Médio",
+              "high": "Alto"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Temporizador",
+        "state": {
+          "off": "Desligado",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Brilho do ecrã",
+        "state": {
+          "off": "Desligado",
+          "auto": "Auto",
+          "dim": "Baixo",
+          "bright": "Alto"
+        }
+      },
+      "lamp_mode": {
+        "name": "Luz",
+        "state": {
+          "off": "Desligada",
+          "air_quality": "Qualidade do ar",
+          "humidity": "Humidade",
+          "ambient": "Luz ambiente"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Luz ambiente",
+        "state": {
+          "off": "Desligada",
+          "warm": "Quente",
+          "dawn": "Amanhecer",
+          "calm": "Calma",
+          "breath": "Respiração"
+        }
+      },
+      "preferred_index": {
+        "name": "O ecrã mostra",
+        "state": {
+          "allergen_index": "Índice de alergénios",
+          "pm25": "PM2.5",
+          "gas": "Nível de gases"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Índice de alergénios"
+      },
+      "air_quality": {
+        "name": "Qualidade do ar",
+        "state": {
+          "good": "Boa",
+          "fair": "Razoável",
+          "poor": "Má",
+          "very_poor": "Muito má"
+        }
+      },
+      "gas_level": {
+        "name": "Nível de gases"
+      },
+      "fan_speed": {
+        "name": "Velocidade do ventilador"
+      },
+      "timer_remaining": {
+        "name": "Tempo restante do temporizador"
+      },
+      "filter_hours_left": {
+        "name": "Substituição do filtro em"
+      },
+      "filter_life": {
+        "name": "Vida útil do filtro"
+      },
+      "prefilter_hours_left": {
+        "name": "Limpeza do pré-filtro em"
+      },
+      "prefilter_cleaning": {
+        "name": "Limpeza do pré-filtro"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Limpeza do filtro em"
+      },
+      "filter_cleaning": {
+        "name": "Limpeza do filtro"
+      },
+      "last_restart": {
+        "name": "Último reinício"
+      },
+      "error_code": {
+        "name": "Código de erro"
+      },
+      "free_memory": {
+        "name": "Memória livre"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Bloqueio para crianças"
+      },
+      "beep": {
+        "name": "Sinal sonoro"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sensores em espera"
+      },
+      "auto_quickdry": {
+        "name": "QuickDry automático"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} não envia o estado",
+      "description": "O dispositivo {name} ({host}) responde, mas há vários minutos que não envia o estado, por isso as suas entidades estão indisponíveis ou desatualizadas. Um dispositivo só atende algumas ligações de cada vez (um AC4220, três). Feche outras integrações, aplicações ou instâncias do Home Assistant que o contactem na rede local; um lugar liberta-se alguns minutos depois. Esta mensagem desaparece assim que o estado chegar."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "O dispositivo em {host} não responde: {error}"
+    },
+    "other_device": {
+      "message": "Outro dispositivo ({model}) responde em {host}. Altere o endereço deste."
+    },
+    "command_failed": {
+      "message": "O dispositivo não aceitou o comando: {error}"
+    }
+  }
+}

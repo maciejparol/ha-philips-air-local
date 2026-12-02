@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Lisa Philipsi õhuseade",
+        "description": "Sisesta õhupuhasti või õhuniisuti aadress oma võrgus. Anna sellele ruuteris püsiv aadress, et see oleks alati leitav.",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Seadme IP-aadress või hostinimi."
+        }
+      },
+      "confirm": {
+        "description": "Kas lisada {name} ({model}) aadressil {host}?"
+      },
+      "reconfigure": {
+        "title": "Muuda aadressi",
+        "data": {
+          "host": "Host"
+        },
+        "data_description": {
+          "host": "Seadme IP-aadress või hostinimi."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Sellel aadressil ei vasta ükski Philipsi õhuseade. Kontrolli, kas see on sisse lülitatud ja Wi-Fi-ga ühendatud."
+    },
+    "abort": {
+      "already_configured": "See seade on juba lisatud.",
+      "not_philips_air": "Leitud seade ei ole Philipsi õhuseade, millega see sidumine suhelda oskab.",
+      "other_device": "Sellel aadressil vastab teine seade.",
+      "reconfigure_successful": "Aadress muudeti."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Valikud",
+        "data": {
+          "request_status": "Küsi vaikivalt seadmelt olekut"
+        },
+        "data_description": {
+          "request_status": "Seade saadab oma oleku ainult siis, kui midagi muutub. Kui varsti pärast Home Assistanti ühendumist ühtegi ei saabu, küsitakse seda. Ainus viis küsida on lasta seadmel otsida Philipsi serveritest uut püsivara; kunagi pole nähtud, et värskendus ise paigalduks."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Veepaak",
+        "state": {
+          "off": "Korras",
+          "on": "Tühi"
+        }
+      },
+      "assembly": {
+        "name": "Kokkupanek",
+        "state": {
+          "off": "Korras",
+          "on": "Puudulik"
+        }
+      },
+      "filter": {
+        "name": "Filter",
+        "state": {
+          "off": "Korras",
+          "on": "Vaheta"
+        }
+      },
+      "prefilter": {
+        "name": "Eelfilter",
+        "state": {
+          "off": "Korras",
+          "on": "Puhasta"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Filtri puhastus",
+        "state": {
+          "off": "Korras",
+          "on": "Vajalik"
+        }
+      },
+      "unknown_error": {
+        "name": "Tundmatu viga",
+        "state_attributes": {
+          "error_code": {
+            "name": "Veakood"
+          },
+          "bits": {
+            "name": "Bitid"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Küsi olekut"
+      },
+      "reset_filter": {
+        "name": "Lähtesta filter"
+      },
+      "reset_prefilter": {
+        "name": "Lähtesta eelfilter"
+      },
+      "reset_filter_cleaning": {
+        "name": "Lähtesta filtri puhastus"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Uni",
+              "medium": "Keskmine",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Niisutamine",
+              "idle": "Ootel",
+              "off": "Väljas"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Uni",
+              "medium": "Keskmine",
+              "high": "Kõrge"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Taimer",
+        "state": {
+          "off": "Väljas",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Ekraani heledus",
+        "state": {
+          "off": "Väljas",
+          "auto": "Auto",
+          "dim": "Hämar",
+          "bright": "Hele"
+        }
+      },
+      "lamp_mode": {
+        "name": "Valgus",
+        "state": {
+          "off": "Väljas",
+          "air_quality": "Õhu kvaliteet",
+          "humidity": "Niiskus",
+          "ambient": "Meeleoluvalgus"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Meeleoluvalgus",
+        "state": {
+          "off": "Väljas",
+          "warm": "Soe",
+          "dawn": "Koidik",
+          "calm": "Rahu",
+          "breath": "Hingamine"
+        }
+      },
+      "preferred_index": {
+        "name": "Ekraan näitab",
+        "state": {
+          "allergen_index": "Allergeeniindeks",
+          "pm25": "PM2.5",
+          "gas": "Gaasitase"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Allergeeniindeks"
+      },
+      "air_quality": {
+        "name": "Õhu kvaliteet",
+        "state": {
+          "good": "Hea",
+          "fair": "Rahuldav",
+          "poor": "Halb",
+          "very_poor": "Väga halb"
+        }
+      },
+      "gas_level": {
+        "name": "Gaasitase"
+      },
+      "fan_speed": {
+        "name": "Ventilaatori kiirus"
+      },
+      "timer_remaining": {
+        "name": "Taimeri järelejäänud aeg"
+      },
+      "filter_hours_left": {
+        "name": "Filtri vahetuseni"
+      },
+      "filter_life": {
+        "name": "Filtri eluiga"
+      },
+      "prefilter_hours_left": {
+        "name": "Eelfiltri puhastuseni"
+      },
+      "prefilter_cleaning": {
+        "name": "Eelfiltri puhastus"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Filtri puhastuseni"
+      },
+      "filter_cleaning": {
+        "name": "Filtri puhastus"
+      },
+      "last_restart": {
+        "name": "Viimane taaskäivitus"
+      },
+      "error_code": {
+        "name": "Veakood"
+      },
+      "free_memory": {
+        "name": "Vaba mälu"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Lapselukk"
+      },
+      "beep": {
+        "name": "Helisignaal"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Andurid ooterežiimis"
+      },
+      "auto_quickdry": {
+        "name": "Automaatne QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} ei saada olekut",
+      "description": "Seade {name} ({host}) vastab, kuid pole mitu minutit olekut saatnud, seega on selle olemid kättesaamatud või aegunud. Seade teenindab korraga vaid mõnda ühendust (AC4220 kolme). Sulge muud integratsioonid, rakendused või Home Assistanti eksemplarid, mis kohtvõrgus sellega ühenduvad; koht vabaneb mõni minut hiljem. See teade kaob, kui olek saabub."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Seade aadressil {host} ei vasta: {error}"
+    },
+    "other_device": {
+      "message": "Aadressil {host} vastab teine seade ({model}). Muuda selle seadme aadressi."
+    },
+    "command_failed": {
+      "message": "Seade ei võtnud käsku vastu: {error}"
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Pridėti Philips oro įrenginį",
+        "description": "Įveskite oro valytuvo ar drėkintuvo adresą savo tinkle. Maršrutizatoriuje priskirkite jam fiksuotą adresą, kad jį visada būtų galima rasti.",
+        "data": {
+          "host": "Pagrindinis kompiuteris"
+        },
+        "data_description": {
+          "host": "Įrenginio IP adresas arba pagrindinio kompiuterio vardas."
+        }
+      },
+      "confirm": {
+        "description": "Pridėti {name} ({model}) adresu {host}?"
+      },
+      "reconfigure": {
+        "title": "Keisti adresą",
+        "data": {
+          "host": "Pagrindinis kompiuteris"
+        },
+        "data_description": {
+          "host": "Įrenginio IP adresas arba pagrindinio kompiuterio vardas."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Šiuo adresu neatsako joks Philips oro įrenginys. Patikrinkite, ar jis įjungtas ir prijungtas prie Wi-Fi."
+    },
+    "abort": {
+      "already_configured": "Šis įrenginys jau pridėtas.",
+      "not_philips_air": "Rastas įrenginys nėra Philips oro įrenginys, su kuriuo ši integracija gali susikalbėti.",
+      "other_device": "Šiuo adresu atsako kitas įrenginys.",
+      "reconfigure_successful": "Adresas pakeistas."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Parinktys",
+        "data": {
+          "request_status": "Prašyti tylaus įrenginio būsenos"
+        },
+        "data_description": {
+          "request_status": "Įrenginys siunčia savo būseną tik tada, kai kas nors pasikeičia. Jei netrukus po Home Assistant prisijungimo jos negaunama, jos paprašoma. Vienintelis būdas paprašyti – liepti įrenginiui ieškoti naujos programinės aparatinės įrangos Philips serveriuose; niekada nepastebėta, kad naujinys įsidiegtų pats."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Vandens bakelis",
+        "state": {
+          "off": "Gerai",
+          "on": "Tuščias"
+        }
+      },
+      "assembly": {
+        "name": "Surinkimas",
+        "state": {
+          "off": "Gerai",
+          "on": "Neužbaigtas"
+        }
+      },
+      "filter": {
+        "name": "Filtras",
+        "state": {
+          "off": "Gerai",
+          "on": "Pakeisti"
+        }
+      },
+      "prefilter": {
+        "name": "Pirminis filtras",
+        "state": {
+          "off": "Gerai",
+          "on": "Išvalyti"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Filtro valymas",
+        "state": {
+          "off": "Gerai",
+          "on": "Reikia"
+        }
+      },
+      "unknown_error": {
+        "name": "Nežinoma klaida",
+        "state_attributes": {
+          "error_code": {
+            "name": "Klaidos kodas"
+          },
+          "bits": {
+            "name": "Bitai"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Prašyti būsenos"
+      },
+      "reset_filter": {
+        "name": "Atstatyti filtrą"
+      },
+      "reset_prefilter": {
+        "name": "Atstatyti pirminį filtrą"
+      },
+      "reset_filter_cleaning": {
+        "name": "Atstatyti filtro valymą"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Miegas",
+              "medium": "Vidutinis",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Drėkinantis",
+              "idle": "Nedaroma nieko",
+              "off": "Išjungta"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Miegas",
+              "medium": "Vidutinis",
+              "high": "Aukštas"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Laikmatis",
+        "state": {
+          "off": "Išjungta",
+          "1h": "1 val.",
+          "2h": "2 val.",
+          "3h": "3 val.",
+          "4h": "4 val.",
+          "5h": "5 val.",
+          "6h": "6 val.",
+          "7h": "7 val.",
+          "8h": "8 val.",
+          "9h": "9 val.",
+          "10h": "10 val.",
+          "11h": "11 val.",
+          "12h": "12 val."
+        }
+      },
+      "display_backlight": {
+        "name": "Ekrano ryškumas",
+        "state": {
+          "off": "Išjungta",
+          "auto": "Auto",
+          "dim": "Blankus",
+          "bright": "Ryškus"
+        }
+      },
+      "lamp_mode": {
+        "name": "Šviesa",
+        "state": {
+          "off": "Išjungta",
+          "air_quality": "Oro kokybė",
+          "humidity": "Drėgmė",
+          "ambient": "Nuotaikos šviesa"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Nuotaikos šviesa",
+        "state": {
+          "off": "Išjungta",
+          "warm": "Šilta",
+          "dawn": "Aušra",
+          "calm": "Ramybė",
+          "breath": "Kvėpavimas"
+        }
+      },
+      "preferred_index": {
+        "name": "Ekrane rodoma",
+        "state": {
+          "allergen_index": "Alergenų indeksas",
+          "pm25": "PM2.5",
+          "gas": "Dujų lygis"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Alergenų indeksas"
+      },
+      "air_quality": {
+        "name": "Oro kokybė",
+        "state": {
+          "good": "Gera",
+          "fair": "Vidutinė",
+          "poor": "Prasta",
+          "very_poor": "Labai prasta"
+        }
+      },
+      "gas_level": {
+        "name": "Dujų lygis"
+      },
+      "fan_speed": {
+        "name": "Ventiliatoriaus greitis"
+      },
+      "timer_remaining": {
+        "name": "Laikmačio likęs laikas"
+      },
+      "filter_hours_left": {
+        "name": "Filtro keitimas po"
+      },
+      "filter_life": {
+        "name": "Filtro naudojimo laikas"
+      },
+      "prefilter_hours_left": {
+        "name": "Pirminio filtro valymas po"
+      },
+      "prefilter_cleaning": {
+        "name": "Pirminio filtro valymas"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Filtro valymas po"
+      },
+      "filter_cleaning": {
+        "name": "Filtro valymas"
+      },
+      "last_restart": {
+        "name": "Paskutinis paleidimas iš naujo"
+      },
+      "error_code": {
+        "name": "Klaidos kodas"
+      },
+      "free_memory": {
+        "name": "Laisva atmintis"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Užraktas nuo vaikų"
+      },
+      "beep": {
+        "name": "Garso signalas"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Jutikliai budėjimo režimu"
+      },
+      "auto_quickdry": {
+        "name": "Automatinis QuickDry"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} nesiunčia būsenos",
+      "description": "Prietaisas {name} ({host}) atsako, bet jau kelias minutes neatsiuntė būsenos, todėl jo objektai nepasiekiami arba pasenę. Prietaisas vienu metu aptarnauja tik kelis ryšius (AC4220 – tris). Uždarykite kitas integracijas, programėles ar Home Assistant egzempliorius, kurie jungiasi prie jo vietiniame tinkle; vieta atsilaisvina po kelių minučių. Šis pranešimas dings, kai tik ateis būsena."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Įrenginys adresu {host} neatsako: {error}"
+    },
+    "other_device": {
+      "message": "Adresu {host} atsako kitas įrenginys ({model}). Pakeiskite šio įrenginio adresą."
+    },
+    "command_failed": {
+      "message": "Įrenginys nepriėmė komandos: {error}"
+    }
+  }
+}

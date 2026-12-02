@@ -1,0 +1,293 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Gehitu Philips aire-gailu bat",
+        "description": "Idatzi aire-garbigailuaren edo hezegailuaren helbidea zure sarean. Eman helbide finko bat bideratzailean, beti aurkitu ahal izateko.",
+        "data": {
+          "host": "Ostalaria"
+        },
+        "data_description": {
+          "host": "Gailuaren IP helbidea edo ostalari-izena."
+        }
+      },
+      "confirm": {
+        "description": "{name} ({model}) gehitu {host} helbidean?"
+      },
+      "reconfigure": {
+        "title": "Aldatu helbidea",
+        "data": {
+          "host": "Ostalaria"
+        },
+        "data_description": {
+          "host": "Gailuaren IP helbidea edo ostalari-izena."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Helbide honetan ez du erantzuten Philips aire-gailurik. Egiaztatu piztuta eta Wi-Fira konektatuta dagoela."
+    },
+    "abort": {
+      "already_configured": "Gailu hau dagoeneko gehituta dago.",
+      "not_philips_air": "Aurkitutako gailua ez da integrazio honek hitz egin dezakeen Philips aire-gailu bat.",
+      "other_device": "Beste gailu batek erantzuten du helbide honetan.",
+      "reconfigure_successful": "Helbidea aldatu da."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aukerak",
+        "data": {
+          "request_status": "Eskatu egoera gailu isil bati"
+        },
+        "data_description": {
+          "request_status": "Gailuak zerbait aldatzen denean bakarrik bidaltzen du bere egoera. Home Assistant konektatu eta laster bat ere iristen ez bada, eskatu egiten zaio. Eskatzeko modu bakarra gailuari Philipsen zerbitzarietan firmware berria bilatzeko eskatzea da; ez da inoiz ikusi eguneratzerik bere kabuz instalatzen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "water_tank": {
+        "name": "Ur-ontzia",
+        "state": {
+          "off": "Ondo",
+          "on": "Hutsik"
+        }
+      },
+      "assembly": {
+        "name": "Muntaketa",
+        "state": {
+          "off": "Ondo",
+          "on": "Osatu gabea"
+        }
+      },
+      "filter": {
+        "name": "Iragazkia",
+        "state": {
+          "off": "Ondo",
+          "on": "Ordeztu"
+        }
+      },
+      "prefilter": {
+        "name": "Aurre-iragazkia",
+        "state": {
+          "off": "Ondo",
+          "on": "Garbitu"
+        }
+      },
+      "filter_cleaning": {
+        "name": "Iragazkiaren garbiketa",
+        "state": {
+          "off": "Ondo",
+          "on": "Egin behar da"
+        }
+      },
+      "unknown_error": {
+        "name": "Errore ezezaguna",
+        "state_attributes": {
+          "error_code": {
+            "name": "Errore-kodea"
+          },
+          "bits": {
+            "name": "Bitak"
+          }
+        }
+      }
+    },
+    "button": {
+      "request_status": {
+        "name": "Eskatu egoera"
+      },
+      "reset_filter": {
+        "name": "Berrezarri iragazkia"
+      },
+      "reset_prefilter": {
+        "name": "Berrezarri aurre-iragazkia"
+      },
+      "reset_filter_cleaning": {
+        "name": "Berrezarri iragazkiaren garbiketa"
+      }
+    },
+    "fan": {
+      "purifier": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Lo",
+              "medium": "Ertaina",
+              "turbo": "Turbo"
+            }
+          }
+        }
+      }
+    },
+    "humidifier": {
+      "humidifier": {
+        "state_attributes": {
+          "action": {
+            "state": {
+              "humidifying": "Hezetzen",
+              "idle": "Inaktiboa",
+              "off": "Itzalita"
+            }
+          },
+          "mode": {
+            "state": {
+              "auto": "Auto",
+              "sleep": "Lo",
+              "medium": "Ertaina",
+              "high": "Altua"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "timer": {
+        "name": "Tenporizadorea",
+        "state": {
+          "off": "Itzalita",
+          "1h": "1 h",
+          "2h": "2 h",
+          "3h": "3 h",
+          "4h": "4 h",
+          "5h": "5 h",
+          "6h": "6 h",
+          "7h": "7 h",
+          "8h": "8 h",
+          "9h": "9 h",
+          "10h": "10 h",
+          "11h": "11 h",
+          "12h": "12 h"
+        }
+      },
+      "display_backlight": {
+        "name": "Pantailaren distira",
+        "state": {
+          "off": "Itzalita",
+          "auto": "Auto",
+          "dim": "Ahula",
+          "bright": "Distiratsua"
+        }
+      },
+      "lamp_mode": {
+        "name": "Argia",
+        "state": {
+          "off": "Itzalita",
+          "air_quality": "Airearen kalitatea",
+          "humidity": "Hezetasuna",
+          "ambient": "Giro-argia"
+        }
+      },
+      "ambient_light_mode": {
+        "name": "Giro-argia",
+        "state": {
+          "off": "Itzalita",
+          "warm": "Beroa",
+          "dawn": "Egunsentia",
+          "calm": "Lasaia",
+          "breath": "Arnasa"
+        }
+      },
+      "preferred_index": {
+        "name": "Pantailak erakusten du",
+        "state": {
+          "allergen_index": "Alergeno-indizea",
+          "pm25": "PM2.5",
+          "gas": "Gas-maila"
+        }
+      }
+    },
+    "sensor": {
+      "allergen_index": {
+        "name": "Alergeno-indizea"
+      },
+      "air_quality": {
+        "name": "Airearen kalitatea",
+        "state": {
+          "good": "Ona",
+          "fair": "Onargarria",
+          "poor": "Txarra",
+          "very_poor": "Oso txarra"
+        }
+      },
+      "gas_level": {
+        "name": "Gas-maila"
+      },
+      "fan_speed": {
+        "name": "Haizagailuaren abiadura"
+      },
+      "timer_remaining": {
+        "name": "Tenporizadorean geratzen den denbora"
+      },
+      "filter_hours_left": {
+        "name": "Iragazkia ordezteko"
+      },
+      "filter_life": {
+        "name": "Iragazkiaren bizitza"
+      },
+      "prefilter_hours_left": {
+        "name": "Aurre-iragazkia garbitzeko"
+      },
+      "prefilter_cleaning": {
+        "name": "Aurre-iragazkiaren garbiketa"
+      },
+      "filter_cleaning_hours_left": {
+        "name": "Iragazkia garbitzeko"
+      },
+      "filter_cleaning": {
+        "name": "Iragazkiaren garbiketa"
+      },
+      "last_restart": {
+        "name": "Azken berrabiaraztea"
+      },
+      "error_code": {
+        "name": "Errore-kodea"
+      },
+      "free_memory": {
+        "name": "Memoria librea"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Haurrentzako blokeoa"
+      },
+      "beep": {
+        "name": "Soinua"
+      },
+      "auto_plus": {
+        "name": "Auto Plus"
+      },
+      "standby_sensors": {
+        "name": "Sentsoreak egonean"
+      },
+      "auto_quickdry": {
+        "name": "QuickDry automatikoa"
+      },
+      "quickdry": {
+        "name": "QuickDry"
+      }
+    }
+  },
+  "issues": {
+    "no_status": {
+      "title": "{name} gailuak ez du egoerarik bidaltzen",
+      "description": "{name} gailuak ({host}) erantzuten du, baina zenbait minututan ez du egoerarik bidali, beraz bere entitateak ez daude erabilgarri edo zaharkituta daude. Gailu batek konexio gutxi batzuk baino ez ditu aldi berean zerbitzatzen (AC4220 batek hiru). Itxi sare lokalean harekin konektatzen diren beste integrazio, aplikazio edo Home Assistant instantziak; leku bat minutu batzuk geroago askatzen da. Mezu hau egoera iristen denean desagertuko da."
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "{host} helbideko gailuak ez du erantzuten: {error}"
+    },
+    "other_device": {
+      "message": "Beste gailu batek ({model}) erantzuten du {host} helbidean. Aldatu gailu honen helbidea."
+    },
+    "command_failed": {
+      "message": "Gailuak ez du agindua onartu: {error}"
+    }
+  }
+}
