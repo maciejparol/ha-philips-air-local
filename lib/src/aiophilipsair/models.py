@@ -1,0 +1,126 @@
+"""What each model can do, and the values its settings take.
+
+Every value here was seen on a real device. Values that were read off the
+device but never written to it are marked as such in the comments; a
+model with ``verified=False`` was described from someone else's report.
+"""
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from enum import StrEnum
+from types import MappingProxyType
+
+from .const import Key
+
+
+class DeviceKind(StrEnum):
+    """What a device is for."""
+
+    PURIFIER = "purifier"
+    HUMIDIFIER = "humidifier"
+
+
+def _frozen(values: Mapping[str, int]) -> Mapping[str, int]:
+    return MappingProxyType(dict(values))
+
+
+# Timer: 0 is off, then one value per hour from 1 h (2) to 12 h (13).
+TIMER_HOURS: Mapping[int, int] = MappingProxyType(
+    {0: 0} | {hours: hours + 1 for hours in range(1, 13)}
+)
+
+
+@dataclass(frozen=True, kw_only=True, slots=True)
+class ModelProfile:
+    """The capabilities of one model and how its settings are written."""
+
+    kind: DeviceKind
+    # Key.MODE values of the presets, by preset name.
+    modes: Mapping[str, int]
+    # Key.MODE values of the manual fan speeds, slowest first.
+    speeds: tuple[int, ...] = ()
+    # Key.DISPLAY_BACKLIGHT values, by level name; "off" is always 0.
+    backlight: Mapping[str, int] = field(default_factory=dict)
+    # Key.LAMP_MODE values, by mode name.
+    lamp_modes: Mapping[str, int] = field(default_factory=dict)
+    # Key.AMBIENT_LIGHT_MODE values, by mode name.
+    ambient_light_modes: Mapping[str, int] = field(default_factory=dict)
+    # Key.PREFERRED_INDEX values: what the display and the auto mode follow.
+    preferred_indices: Mapping[str, int] = field(default_factory=dict)
+    # On/off settings the model has, with the value that means "on".
+    switches: Mapping[Key, int] = field(default_factory=dict)
+    # Key.FAN_STEP values the device reports, as the speed they stand for:
+    # 0 is standing still, 1 the slowest.
+    fan_steps: Mapping[int, int] = field(default_factory=dict)
+    timer: bool = True
+    humidity_range: tuple[int, int, int] | None = None  # min, max, step
+    # The mode that keeps a target humidity of its own: setting a target
+    # switches the device to it.
+    target_humidity_mode: str | None = None
+    verified: bool = True
+
+    def fan_speed(self, step: int | None) -> int | None:
+        """The speed a reported Key.FAN_STEP stands for, or None if unknown."""
+        return None if step is None else self.fan_steps.get(step)
+
+
+AC4220 = ModelProfile(
+    kind=DeviceKind.PURIFIER,
+    modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "turbo": 18}),
+    speeds=(1, 2, 3, 4, 5),
+    # Read off the device: speeds 1-4 report themselves, speed 5 and turbo
+    # both report 18; sleep runs at 1 and medium at 3.
+    fan_steps=MappingProxyType({0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 18: 5}),
+    backlight=_frozen({"off": 0, "auto": 101, "dim": 115, "bright": 123}),
+    lamp_modes=_frozen({"off": 0, "air_quality": 1, "ambient": 2}),
+    preferred_indices=_frozen({"allergen_index": 0, "pm25": 1, "gas": 2}),
+    switches=MappingProxyType(
+        {
+            Key.CHILD_LOCK: 1,
+            Key.BEEP: 100,
+            Key.AUTO_PLUS: 1,
+            Key.STANDBY_SENSORS: 1,
+        }
+    ),
+)
+
+HU5710 = ModelProfile(
+    kind=DeviceKind.HUMIDIFIER,
+    modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "high": 65}),
+    # Read off the device: sleep runs at 1, medium at 2, high at 3, auto at
+    # what it chooses (3 well below its target); 0 with the cover off.
+    fan_steps=MappingProxyType({0: 0, 1: 1, 2: 2, 3: 3}),
+    # Read off the device, not written yet.
+    backlight=_frozen({"off": 0, "dim": 115, "bright": 123}),
+    lamp_modes=_frozen({"off": 0, "humidity": 1, "ambient": 2}),
+    # 0 when no ambient light was chosen yet, as read; it is written too.
+    ambient_light_modes=_frozen(
+        {"off": 0, "warm": 1, "dawn": 2, "calm": 3, "breath": 4}
+    ),
+    switches=MappingProxyType(
+        {
+            Key.CHILD_LOCK: 1,
+            Key.BEEP: 1,
+            Key.STANDBY_SENSORS: 1,
+            Key.AUTO_QUICKDRY: 1,
+            Key.QUICKDRY: 1,
+        }
+    ),
+    humidity_range=(30, 70, 5),
+    # Measured: only auto keeps a target of its own, and setting a target in
+    # sleep, medium or high switches the device to auto. Those three report
+    # 70 %, the most it humidifies to, whatever auto's target is.
+    target_humidity_mode="auto",
+)
+
+# By model, without the regional suffix after the slash.
+PROFILES: Mapping[str, ModelProfile] = MappingProxyType(
+    {"AC4220": AC4220, "HU5710": HU5710}
+)
+
+
+def profile_for(model: str | None) -> ModelProfile | None:
+    """Return the profile of a model such as "AC4220/12", or None if unknown."""
+    if not model:
+        return None
+    return PROFILES.get(model.split("/", 1)[0].strip().upper())

@@ -48,7 +48,9 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = [
+    "ANN401",  # the fake device takes any status value
     "D",
+    "FBT001",  # parametrized expectations
     "INP001",
     "PLR0913",
     "PLR0917",
