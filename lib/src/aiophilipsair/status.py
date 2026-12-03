@@ -43,16 +43,36 @@ class ErrorFlag(IntFlag):
     while it lasted. Left without water long enough, it switched itself off
     and added bit 11 (0xC900). That bit stayed after the tank was filled
     (0xC800) and went only when the device was switched on again.
+
+    A filter that falls due sets a bit of its own, which goes once its
+    countdown is started over. A purifier and a humidifier use different
+    bits: with its counters set to 0, an AC4220 sent 0xC001 for its
+    pre-filter and 0xC004 for its filter, and kept running; an HU5710 with
+    an empty tank sent 0xC120 for cleaning and 0xC180 for replacement.
     """
 
+    PURIFIER_CLEANING_DUE = 1 << 0  # the pre-filter's
+    PURIFIER_REPLACEMENT_DUE = 1 << 2
+    HUMIDIFIER_CLEANING_DUE = 1 << 5
+    HUMIDIFIER_REPLACEMENT_DUE = 1 << 7
     WATER_TANK_EMPTY = 1 << 8
     NOT_ASSEMBLED = 1 << 10  # the Air+ app: "not fully assembled"
     # The Air+ app: "turned off to save energy because of lack of water".
     OFF_FOR_LACK_OF_WATER = 1 << 11
-    # Bits 14 and 15 came and went together with every fault seen so far;
-    # what each says on its own is not known.
+    # Bits 14 and 15 came and went together with every fault seen so far,
+    # a filter falling due included; what each says on its own is not known.
     FAULT_BIT_14 = 1 << 14
     FAULT_BIT_15 = 1 << 15
+
+
+# The faults a device was seen to stop for. A filter falling due is not
+# among them: a purifier keeps running, and whether a humidifier stops is
+# not known, as it was seen only with its tank empty.
+_STOPPING_FAULTS = (
+    ErrorFlag.WATER_TANK_EMPTY
+    | ErrorFlag.NOT_ASSEMBLED
+    | ErrorFlag.OFF_FOR_LACK_OF_WATER
+)
 
 
 class AirQuality(StrEnum):
@@ -112,7 +132,9 @@ class FilterStatus:
         """The setting that starts this countdown over, all its hours left.
 
         A device takes any number of hours left, so a countdown started over
-        by mistake can be set back to what it was.
+        by mistake can be set back to what it was. On an HU5710 set the
+        replacement back first: any hours left given for replacement start
+        its cleaning countdown over too.
         """
         return {_FILTER_KEYS[self.counter][0]: self.hours_total}
 
@@ -232,7 +254,7 @@ class DeviceStatus(Mapping[str, Any]):
     def stopped_by_fault(self) -> bool | None:
         """Whether an understood fault keeps the device from working."""
         errors = self.errors
-        return None if errors is None else bool(errors)
+        return None if errors is None else bool(errors & _STOPPING_FAULTS)
 
     @property
     def unknown_error_bits(self) -> list[int]:

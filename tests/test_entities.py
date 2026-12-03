@@ -149,12 +149,25 @@ async def test_purifier_selects_and_switches_show_the_device(
     assert state(hass, "select.test_display_brightness") == "off"
     assert state(hass, "select.test_light") == "off"
     assert state(hass, "select.test_display_shows") == "pm25"
+    assert attribute(hass, "select.test_display_shows", "options") == ["pm25", "gas"]
     assert state(hass, "switch.test_child_lock") == "off"
     assert state(hass, "switch.test_beep") == "on"
     assert state(hass, "switch.test_auto_plus") == "on"
     assert state(hass, "switch.test_sensors_in_standby") == "on"
     assert hass.states.get("select.test_ambient_light") is None
     assert hass.states.get("switch.test_quickdry") is None
+
+
+async def test_the_option_shown_is_not_written_again(
+    hass: HomeAssistant, purifier_entry: FakeDevice
+) -> None:
+    # An AC4220 switches its preferred index at every write: writing PM2.5
+    # while it shows PM2.5 would switch it to the gas level.
+    await call(
+        hass, "select", "select_option", "select.test_display_shows", option="pm25"
+    )
+
+    assert not any("D0312A" in command for command in purifier_entry.commands)
 
 
 async def test_a_refused_command_is_an_error(
@@ -321,6 +334,30 @@ async def test_humidifier_filter_reads_like_the_app(
     humidifier_entry.change(D0520D=0)
     await until(lambda: state(hass, "binary_sensor.humidifier_filter_cleaning") == "on")
     assert state(hass, "sensor.humidifier_filter_cleaning") == "0"
+
+
+async def test_a_due_filter_is_no_unknown_error(
+    hass: HomeAssistant, purifier_entry: FakeDevice, humidifier_entry: FakeDevice
+) -> None:
+    # What an AC4220 sent with its pre-filter's hours set to 0.
+    purifier_entry.change(D03240=-16383, D0520D=0)
+    await until(lambda: state(hass, "binary_sensor.test_pre_filter") == "on")
+    assert state(hass, "binary_sensor.test_unknown_error") == "off"
+
+    # What the HU5710 sent with an empty tank and its filter's replacement
+    # hours set to 0.
+    humidifier_entry.change(D03240=-16000, D0540E=0)
+    await until(lambda: state(hass, "binary_sensor.humidifier_filter") == "on")
+    assert state(hass, "binary_sensor.humidifier_unknown_error") == "off"
+    assert attribute(hass, "humidifier.humidifier", "action") == "idle"
+
+    # With water and only its filter due for cleaning, as an HU1508 sends,
+    # it is not known to stop.
+    humidifier_entry.change(D03240=-16352, D0520D=0, D0540E=207)
+    await until(lambda: state(hass, "binary_sensor.humidifier_water_tank") == "off")
+    assert state(hass, "binary_sensor.humidifier_filter_cleaning") == "on"
+    assert state(hass, "binary_sensor.humidifier_unknown_error") == "off"
+    assert attribute(hass, "humidifier.humidifier", "action") == "humidifying"
 
 
 async def test_humidifier_ambient_light_reads_off_before_one_is_chosen(
