@@ -149,12 +149,25 @@ async def test_purifier_selects_and_switches_show_the_device(
     assert state(hass, "select.test_display_brightness") == "off"
     assert state(hass, "select.test_light") == "off"
     assert state(hass, "select.test_display_shows") == "pm25"
+    assert attribute(hass, "select.test_display_shows", "options") == ["pm25", "gas"]
     assert state(hass, "switch.test_child_lock") == "off"
     assert state(hass, "switch.test_beep") == "on"
     assert state(hass, "switch.test_auto_plus") == "on"
     assert state(hass, "switch.test_sensors_in_standby") == "on"
     assert hass.states.get("select.test_ambient_light") is None
     assert hass.states.get("switch.test_quickdry") is None
+
+
+async def test_the_option_shown_is_not_written_again(
+    hass: HomeAssistant, purifier_entry: FakeDevice
+) -> None:
+    # An AC4220 switches its preferred index at every write: writing PM2.5
+    # while it shows PM2.5 would switch it to the gas level.
+    await call(
+        hass, "select", "select_option", "select.test_display_shows", option="pm25"
+    )
+
+    assert not any("D0312A" in command for command in purifier_entry.commands)
 
 
 async def test_a_refused_command_is_an_error(

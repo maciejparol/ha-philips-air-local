@@ -100,7 +100,13 @@ class PhilipsAirSelect(PhilipsAirEntity, SelectEntity):
         return next((name for name, v in self._values.items() if v == value), None)
 
     async def async_select_option(self, option: str) -> None:
-        """Write the option's value."""
+        """Write the option's value, unless the device already reports it.
+
+        An AC4220 switches its preferred index at every write, whatever the
+        value, so writing the one it shows would switch it away.
+        """
+        if option == self.current_option:
+            return
         await device_command(
             self.coordinator, {self.entity_description.status_key: self._values[option]}
         )

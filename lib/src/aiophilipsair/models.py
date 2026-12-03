@@ -73,7 +73,10 @@ AC4220 = ModelProfile(
     fan_steps=MappingProxyType({0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 18: 5}),
     backlight=_frozen({"off": 0, "auto": 101, "dim": 115, "bright": 123}),
     lamp_modes=_frozen({"off": 0, "air_quality": 1, "ambient": 2}),
-    preferred_indices=_frozen({"allergen_index": 0, "pm25": 1, "gas": 2}),
+    # Read off the device: it shows PM2.5 for 1 and the gas level for 2. Any
+    # value written switches from one to the other, as its button does, so
+    # it never shows the allergen index there and 0 is no choice.
+    preferred_indices=_frozen({"pm25": 1, "gas": 2}),
     switches=MappingProxyType(
         {
             Key.CHILD_LOCK: 1,
