@@ -123,9 +123,56 @@ HU5710 = ModelProfile(
     target_humidity_mode="auto",
 )
 
+# From an owner's status (kongo09/philips-airpurifier-coap issue 200,
+# firmware 0.3.9), and from the values homebridge-philips-airplus writes
+# to an HU1509 or HU1510: the modes, targets of 40 to 70 % in steps of 10,
+# brightness, lamp, ambient scenes, beep and sensors in standby. An HU1510
+# reports itself as HU1509/00. It has the HU5710's codename (Stargazer),
+# but no child lock, no QuickDry and only a cleaning countdown, of 180 h.
+# Which fan step each mode reports is not known, so its speed is not shown.
+HU1509 = ModelProfile(
+    kind=DeviceKind.HUMIDIFIER,
+    modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "high": 65}),
+    backlight=_frozen({"off": 0, "dim": 115, "bright": 123}),
+    lamp_modes=_frozen({"off": 0, "humidity": 1, "ambient": 2}),
+    ambient_light_modes=_frozen(
+        {"off": 0, "warm": 1, "dawn": 2, "calm": 3, "breath": 4}
+    ),
+    switches=MappingProxyType({Key.BEEP: 1, Key.STANDBY_SENSORS: 1}),
+    humidity_range=(40, 70, 10),
+    target_humidity_mode="auto",
+    verified=False,
+)
+
+# From two owners' statuses: kongo09/philips-airpurifier-coap issue 353
+# (firmware 0.7.1) and tinkerologie/ha-philips-airpurifier issue 62
+# (0.7.7), the latter with each mode and the targets 40, 50, 60 and 70 %
+# set in the Air+ app. Its codename is Marigold. It has no ambient light,
+# child lock or QuickDry, and like a purifier it beeps at 100. Brightness
+# and lamp were seen only at 123 and 1; their other values are the HU5710's.
+HU4209 = ModelProfile(
+    kind=DeviceKind.HUMIDIFIER,
+    modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "high": 65}),
+    # Sleep reported 1, medium 2 and high 3; auto 0 at its target.
+    fan_steps=MappingProxyType({0: 0, 1: 1, 2: 2, 3: 3}),
+    backlight=_frozen({"off": 0, "dim": 115, "bright": 123}),
+    lamp_modes=_frozen({"off": 0, "humidity": 1}),
+    switches=MappingProxyType({Key.BEEP: 100, Key.STANDBY_SENSORS: 1}),
+    humidity_range=(40, 70, 10),
+    target_humidity_mode="auto",
+    verified=False,
+)
+
 # By model, without the regional suffix after the slash.
 PROFILES: Mapping[str, ModelProfile] = MappingProxyType(
-    {"AC4220": AC4220, "AC4221": AC4221, "HU5710": HU5710}
+    {
+        "AC4220": AC4220,
+        "AC4221": AC4221,
+        "HU1509": HU1509,
+        "HU1510": HU1509,  # should one report itself as such
+        "HU4209": HU4209,
+        "HU5710": HU5710,
+    }
 )
 
 

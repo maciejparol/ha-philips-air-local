@@ -16,6 +16,9 @@ from aiophilipsair.models import TIMER_HOURS
         ("AC4220", DeviceKind.PURIFIER),
         ("AC4221/11", DeviceKind.PURIFIER),
         ("HU5710/00", DeviceKind.HUMIDIFIER),
+        ("HU1509/00", DeviceKind.HUMIDIFIER),
+        ("HU1510/00", DeviceKind.HUMIDIFIER),
+        ("HU4209/00", DeviceKind.HUMIDIFIER),
     ],
 )
 def test_known_models(model: str, kind: DeviceKind) -> None:
@@ -33,7 +36,13 @@ def test_unknown_models(model: str | None) -> None:
 
 @pytest.mark.parametrize(
     ("model", "verified"),
-    [("AC4220", True), ("HU5710", True), ("AC4221", False)],
+    [
+        ("AC4220", True),
+        ("HU5710", True),
+        ("AC4221", False),
+        ("HU1509", False),
+        ("HU4209", False),
+    ],
 )
 def test_verified_models(model: str, verified: bool) -> None:
     profile = profile_for(model)
@@ -76,6 +85,8 @@ def test_timer_hours() -> None:
         ("AC4220", None, None),
         ("HU5710", 3, 3),
         ("HU5710", 18, None),
+        ("HU4209", 3, 3),
+        ("HU1509", 1, None),  # which step each mode reports is not known
     ],
 )
 def test_fan_speed(model: str, step: int | None, speed: int | None) -> None:

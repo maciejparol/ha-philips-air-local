@@ -13,6 +13,8 @@ FIXTURES = Path(__file__).parent / "fixtures" / "status"
     [
         ("ac4220_12.json", "AC4220/12"),
         ("ac4221_11.json", "AC4221/11"),
+        ("hu1509_00.json", "HU1509/00"),
+        ("hu4209_00.json", "HU4209/00"),
         ("hu5710_00.json", "HU5710/00"),
     ],
 )

@@ -110,6 +110,8 @@ is welcome:
 | Model | Kind | Firmware | Same as | Source |
 | --- | --- | --- | --- | --- |
 | AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
+| HU1509/00, HU1510 | humidifier | 0.3.9 | | kongo09/philips-airpurifier-coap [#200](https://github.com/kongo09/philips-airpurifier-coap/issues/200), [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus) |
+| HU4209/00 | humidifier | 0.7.1, 0.7.7 | | kongo09/philips-airpurifier-coap [#353](https://github.com/kongo09/philips-airpurifier-coap/issues/353), tinkerologie/ha-philips-airpurifier [#62](https://github.com/tinkerologie/ha-philips-airpurifier/issues/62) |
 
 Other devices of the same generation (their Wi-Fi version starts with
 `AWS_Philips_AIR`, and their status uses keys such as `D03102`) are added

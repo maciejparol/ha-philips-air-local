@@ -10,7 +10,7 @@ import pytest
 
 from custom_components.philips_air_local.const import CONF_REQUEST_STATUS
 from lib.tests.fake_device import FakeDevice
-from lib.tests.helpers import until
+from lib.tests.helpers import load_status, until
 
 from .conftest import (
     HUMIDIFIER_HOST,
@@ -431,3 +431,78 @@ async def test_entities_go_unavailable_with_the_device(
 
     purifier_entry.silent = False
     await until(lambda: state(hass, "fan.test") == "on", seconds=5)
+
+
+async def _humidifier_from(
+    hass: HomeAssistant, network: dict[str, FakeDevice], fixture: str
+) -> FakeDevice:
+    """A humidifier described from someone else's report, set up."""
+    status = load_status(fixture)
+    fake = await FakeDevice.start(
+        status,
+        info={
+            "product_id": status["ProductId"],
+            "device_id": HUMIDIFIER_ID,
+            "name": "Test",
+            "type": status["D01S04"],
+            "modelid": status["D01S05"],
+            "swversion": "0.0.0",
+            "option": "119",
+        },
+    )
+    network[HUMIDIFIER_HOST] = fake
+    await set_up(hass, entry_for(HUMIDIFIER_HOST, HUMIDIFIER_ID))
+    await until(lambda: hass.states.get("humidifier.test") is not None)
+    return fake
+
+
+def _settings(fake: FakeDevice) -> list[dict[str, Any]]:
+    return [
+        {
+            k: v
+            for k, v in command.items()
+            if not k.endswith("Id") and k != "CommandType"
+        }
+        for command in fake.commands
+        if "otacheck" not in command and command
+    ]
+
+
+async def test_hu4209_from_its_owners_statuses(
+    hass: HomeAssistant, network: dict[str, FakeDevice], unload_all: None
+) -> None:
+    fake = await _humidifier_from(hass, network, "hu4209_00.json")
+
+    assert attribute(hass, "humidifier.test", "min_humidity") == 40
+    assert attribute(hass, "humidifier.test", "max_humidity") == 70
+    assert state(hass, "sensor.test_fan_speed") == "3"  # high
+    assert state(hass, "sensor.test_filter_life") == "100"
+    for entity_id in ("select.test_ambient_light", "switch.test_child_lock"):
+        assert hass.states.get(entity_id) is None, entity_id
+
+    await call(hass, "switch", "turn_on", "switch.test_beep")
+    await call(hass, "humidifier", "set_humidity", "humidifier.test", humidity=64)
+
+    assert _settings(fake) == [{"D03130": 100}, {"D03128": 60, "D0310C": 0}]
+
+
+async def test_hu1509_from_an_owners_status(
+    hass: HomeAssistant, network: dict[str, FakeDevice], unload_all: None
+) -> None:
+    await _humidifier_from(hass, network, "hu1509_00.json")
+
+    assert attribute(hass, "humidifier.test", "available_modes") == [
+        "auto",
+        "sleep",
+        "medium",
+        "high",
+    ]
+    assert state(hass, "sensor.test_filter_cleaning") == "87"  # 156 of 180 h
+    assert state(hass, "select.test_ambient_light") == "off"
+    for entity_id in (
+        "sensor.test_fan_speed",  # which step each mode reports is not known
+        "sensor.test_filter_life",  # it counts down to cleaning only
+        "switch.test_child_lock",
+        "switch.test_quickdry",
+    ):
+        assert hass.states.get(entity_id) is None, entity_id
