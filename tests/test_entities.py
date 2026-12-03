@@ -44,6 +44,8 @@ async def test_purifier_sensors(
     hass: HomeAssistant, purifier_entry: FakeDevice
 ) -> None:
     assert state(hass, "sensor.test_pm2_5") == "1"
+    # The unit its history was recorded in.
+    assert attribute(hass, "sensor.test_pm2_5", "unit_of_measurement") == "μg/m³"
     assert state(hass, "sensor.test_allergen_index") == "1"
     assert state(hass, "sensor.test_gas_level") == "1"
     assert state(hass, "sensor.test_temperature") == "24.4"
