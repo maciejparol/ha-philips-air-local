@@ -6,7 +6,7 @@ name: philips-air-local
 
 services:
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.11.3
+    image: ghcr.io/home-assistant/home-assistant:2026.12.0
     ports:
       - "${HA_PORT:-8123}:8123"
     environment:
