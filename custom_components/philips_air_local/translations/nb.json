@@ -78,13 +78,6 @@
           "on": "Bytt"
         }
       },
-      "prefilter": {
-        "name": "Forfilter",
-        "state": {
-          "off": "OK",
-          "on": "Rengjør"
-        }
-      },
       "filter_cleaning": {
         "name": "Rengjøring av filter",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Be om status"
       },
       "reset_filter": {
-        "name": "Tilbakestill filter"
-      },
-      "reset_prefilter": {
-        "name": "Tilbakestill forfilter"
+        "name": "Tilbakestill filterbytte"
       },
       "reset_filter_cleaning": {
         "name": "Tilbakestill rengjøring av filter"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filterets levetid"
-      },
-      "prefilter_hours_left": {
-        "name": "Rengjøring av forfilter om"
-      },
-      "prefilter_cleaning": {
-        "name": "Rengjøring av forfilter"
       },
       "filter_cleaning_hours_left": {
         "name": "Rengjøring av filter om"

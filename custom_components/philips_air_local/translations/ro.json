@@ -78,13 +78,6 @@
           "on": "De înlocuit"
         }
       },
-      "prefilter": {
-        "name": "Prefiltru",
-        "state": {
-          "off": "OK",
-          "on": "De curățat"
-        }
-      },
       "filter_cleaning": {
         "name": "Curățarea filtrului",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Cere starea"
       },
       "reset_filter": {
-        "name": "Resetează filtrul"
-      },
-      "reset_prefilter": {
-        "name": "Resetează prefiltrul"
+        "name": "Resetează înlocuirea filtrului"
       },
       "reset_filter_cleaning": {
         "name": "Resetează curățarea filtrului"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Durata de viață a filtrului"
-      },
-      "prefilter_hours_left": {
-        "name": "Curățarea prefiltrului peste"
-      },
-      "prefilter_cleaning": {
-        "name": "Curățarea prefiltrului"
       },
       "filter_cleaning_hours_left": {
         "name": "Curățarea filtrului peste"

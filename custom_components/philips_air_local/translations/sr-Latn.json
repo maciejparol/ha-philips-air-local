@@ -78,13 +78,6 @@
           "on": "Zameniti"
         }
       },
-      "prefilter": {
-        "name": "Predfilter",
-        "state": {
-          "off": "U redu",
-          "on": "Očistiti"
-        }
-      },
       "filter_cleaning": {
         "name": "Čišćenje filtera",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Zatraži stanje"
       },
       "reset_filter": {
-        "name": "Resetuj filter"
-      },
-      "reset_prefilter": {
-        "name": "Resetuj predfilter"
+        "name": "Resetuj zamenu filtera"
       },
       "reset_filter_cleaning": {
         "name": "Resetuj čišćenje filtera"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Vek trajanja filtera"
-      },
-      "prefilter_hours_left": {
-        "name": "Čišćenje predfiltera za"
-      },
-      "prefilter_cleaning": {
-        "name": "Čišćenje predfiltera"
       },
       "filter_cleaning_hours_left": {
         "name": "Čišćenje filtera za"

@@ -78,13 +78,6 @@
           "on": "Cserélendő"
         }
       },
-      "prefilter": {
-        "name": "Előszűrő",
-        "state": {
-          "off": "OK",
-          "on": "Tisztítandó"
-        }
-      },
       "filter_cleaning": {
         "name": "Szűrőtisztítás",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Állapot lekérése"
       },
       "reset_filter": {
-        "name": "Szűrő nullázása"
-      },
-      "reset_prefilter": {
-        "name": "Előszűrő nullázása"
+        "name": "Szűrőcsere nullázása"
       },
       "reset_filter_cleaning": {
         "name": "Szűrőtisztítás nullázása"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Szűrő élettartama"
-      },
-      "prefilter_hours_left": {
-        "name": "Előszűrő tisztítása ennyi idő múlva"
-      },
-      "prefilter_cleaning": {
-        "name": "Előszűrő tisztítása"
       },
       "filter_cleaning_hours_left": {
         "name": "Szűrőtisztítás ennyi idő múlva"

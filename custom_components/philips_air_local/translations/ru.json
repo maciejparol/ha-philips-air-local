@@ -78,13 +78,6 @@
           "on": "Заменить"
         }
       },
-      "prefilter": {
-        "name": "Предфильтр",
-        "state": {
-          "off": "OK",
-          "on": "Очистить"
-        }
-      },
       "filter_cleaning": {
         "name": "Очистка фильтра",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Запросить состояние"
       },
       "reset_filter": {
-        "name": "Сбросить фильтр"
-      },
-      "reset_prefilter": {
-        "name": "Сбросить предфильтр"
+        "name": "Сбросить замену фильтра"
       },
       "reset_filter_cleaning": {
         "name": "Сбросить очистку фильтра"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Ресурс фильтра"
-      },
-      "prefilter_hours_left": {
-        "name": "Очистка предфильтра через"
-      },
-      "prefilter_cleaning": {
-        "name": "Очистка предфильтра"
       },
       "filter_cleaning_hours_left": {
         "name": "Очистка фильтра через"

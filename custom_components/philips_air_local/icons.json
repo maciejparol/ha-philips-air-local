@@ -3,7 +3,6 @@
     "binary_sensor": {
       "water_tank": { "default": "mdi:water", "state": { "on": "mdi:water-off" } },
       "filter": { "default": "mdi:air-filter", "state": { "on": "mdi:alert-circle-outline" } },
-      "prefilter": { "default": "mdi:dots-grid", "state": { "on": "mdi:spray-bottle" } },
       "filter_cleaning": { "default": "mdi:air-filter", "state": { "on": "mdi:spray-bottle" } },
       "assembly": { "default": "mdi:puzzle-check-outline", "state": { "on": "mdi:puzzle-remove-outline" } },
       "water_shutdown": { "default": "mdi:power", "state": { "on": "mdi:power-sleep" } },
@@ -12,7 +11,6 @@
     "button": {
       "request_status": { "default": "mdi:refresh" },
       "reset_filter": { "default": "mdi:air-filter" },
-      "reset_prefilter": { "default": "mdi:dots-grid" },
       "reset_filter_cleaning": { "default": "mdi:spray-bottle" }
     },
     "fan": {
@@ -74,8 +72,6 @@
       "timer_remaining": { "default": "mdi:timer-sand" },
       "filter_hours_left": { "default": "mdi:air-filter" },
       "filter_life": { "default": "mdi:air-filter" },
-      "prefilter_hours_left": { "default": "mdi:dots-grid" },
-      "prefilter_cleaning": { "default": "mdi:dots-grid" },
       "filter_cleaning_hours_left": { "default": "mdi:spray-bottle" },
       "filter_cleaning": { "default": "mdi:spray-bottle" },
       "last_restart": { "default": "mdi:restart" },

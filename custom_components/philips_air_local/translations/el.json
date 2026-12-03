@@ -78,13 +78,6 @@
           "on": "Αντικατάσταση"
         }
       },
-      "prefilter": {
-        "name": "Προφίλτρο",
-        "state": {
-          "off": "OK",
-          "on": "Καθαρισμός"
-        }
-      },
       "filter_cleaning": {
         "name": "Καθαρισμός φίλτρου",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Αίτημα κατάστασης"
       },
       "reset_filter": {
-        "name": "Επαναφορά φίλτρου"
-      },
-      "reset_prefilter": {
-        "name": "Επαναφορά προφίλτρου"
+        "name": "Επαναφορά αντικατάστασης φίλτρου"
       },
       "reset_filter_cleaning": {
         "name": "Επαναφορά καθαρισμού φίλτρου"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Διάρκεια ζωής φίλτρου"
-      },
-      "prefilter_hours_left": {
-        "name": "Καθαρισμός προφίλτρου σε"
-      },
-      "prefilter_cleaning": {
-        "name": "Καθαρισμός προφίλτρου"
       },
       "filter_cleaning_hours_left": {
         "name": "Καθαρισμός φίλτρου σε"

@@ -78,13 +78,6 @@
           "on": "Byt"
         }
       },
-      "prefilter": {
-        "name": "Forfilter",
-        "state": {
-          "off": "OK",
-          "on": "Reingjer"
-        }
-      },
       "filter_cleaning": {
         "name": "Reingjering av filter",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Be om status"
       },
       "reset_filter": {
-        "name": "Tilbakestill filter"
-      },
-      "reset_prefilter": {
-        "name": "Tilbakestill forfilter"
+        "name": "Tilbakestill filterbyte"
       },
       "reset_filter_cleaning": {
         "name": "Tilbakestill reingjering av filter"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Levetid for filteret"
-      },
-      "prefilter_hours_left": {
-        "name": "Reingjering av forfilter om"
-      },
-      "prefilter_cleaning": {
-        "name": "Reingjering av forfilter"
       },
       "filter_cleaning_hours_left": {
         "name": "Reingjering av filter om"

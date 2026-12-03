@@ -78,13 +78,6 @@
           "on": "Le hathsholáthar"
         }
       },
-      "prefilter": {
-        "name": "Réamhscagaire",
-        "state": {
-          "off": "Ceart go leor",
-          "on": "Le glanadh"
-        }
-      },
       "filter_cleaning": {
         "name": "Glanadh an scagaire",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Iarr stádas"
       },
       "reset_filter": {
-        "name": "Athshocraigh an scagaire"
-      },
-      "reset_prefilter": {
-        "name": "Athshocraigh an réamhscagaire"
+        "name": "Athshocraigh athsholáthar an scagaire"
       },
       "reset_filter_cleaning": {
         "name": "Athshocraigh glanadh an scagaire"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Saolré an scagaire"
-      },
-      "prefilter_hours_left": {
-        "name": "Glanadh an réamhscagaire i gceann"
-      },
-      "prefilter_cleaning": {
-        "name": "Glanadh an réamhscagaire"
       },
       "filter_cleaning_hours_left": {
         "name": "Glanadh an scagaire i gceann"

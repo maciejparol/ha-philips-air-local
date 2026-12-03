@@ -78,13 +78,6 @@
           "on": "Vymeniť"
         }
       },
-      "prefilter": {
-        "name": "Predfilter",
-        "state": {
-          "off": "OK",
-          "on": "Vyčistiť"
-        }
-      },
       "filter_cleaning": {
         "name": "Čistenie filtra",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Vyžiadať stav"
       },
       "reset_filter": {
-        "name": "Resetovať filter"
-      },
-      "reset_prefilter": {
-        "name": "Resetovať predfilter"
+        "name": "Resetovať výmenu filtra"
       },
       "reset_filter_cleaning": {
         "name": "Resetovať čistenie filtra"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Životnosť filtra"
-      },
-      "prefilter_hours_left": {
-        "name": "Čistenie predfiltra o"
-      },
-      "prefilter_cleaning": {
-        "name": "Čistenie predfiltra"
       },
       "filter_cleaning_hours_left": {
         "name": "Čistenie filtra o"
