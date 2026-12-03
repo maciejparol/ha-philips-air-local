@@ -12,10 +12,10 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import (
-    CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
     PERCENTAGE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
+    UnitOfDensity,
     UnitOfInformation,
     UnitOfTemperature,
     UnitOfTime,
@@ -113,7 +113,7 @@ SENSORS: tuple[PhilipsAirSensorDescription, ...] = (
     PhilipsAirSensorDescription(
         key="pm25",
         device_class=SensorDeviceClass.PM25,
-        native_unit_of_measurement=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+        native_unit_of_measurement=UnitOfDensity.MICROGRAMS_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         exists_fn=has_on(Key.PM25, DeviceKind.PURIFIER),
         value_fn=lambda status, _: status.int_value(Key.PM25),
