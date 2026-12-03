@@ -6,7 +6,7 @@ model with ``verified=False`` was described from someone else's report.
 """
 
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from types import MappingProxyType
 
@@ -87,6 +87,13 @@ AC4220 = ModelProfile(
     ),
 )
 
+# The AC4220 in another colour, as its owners say. Their AC4221/11 statuses,
+# from firmware 0.1.9 and 0.2.3, have the AC4220's codename (Unicorn), keys,
+# filter hours and values: the same modes and fan steps, speed 5 and turbo
+# both 18, brightness 101, 123, 115 and 0. See
+# github.com/kongo09/philips-airpurifier-coap/issues/160 and /issues/416.
+AC4221 = replace(AC4220, verified=False)
+
 HU5710 = ModelProfile(
     kind=DeviceKind.HUMIDIFIER,
     modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "high": 65}),
@@ -118,7 +125,7 @@ HU5710 = ModelProfile(
 
 # By model, without the regional suffix after the slash.
 PROFILES: Mapping[str, ModelProfile] = MappingProxyType(
-    {"AC4220": AC4220, "HU5710": HU5710}
+    {"AC4220": AC4220, "AC4221": AC4221, "HU5710": HU5710}
 )
 
 

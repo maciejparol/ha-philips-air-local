@@ -10,7 +10,11 @@ FIXTURES = Path(__file__).parent / "fixtures" / "status"
 
 @pytest.mark.parametrize(
     ("fixture", "model"),
-    [("ac4220_12.json", "AC4220/12"), ("hu5710_00.json", "HU5710/00")],
+    [
+        ("ac4220_12.json", "AC4220/12"),
+        ("ac4221_11.json", "AC4221/11"),
+        ("hu5710_00.json", "HU5710/00"),
+    ],
 )
 def test_recorded_status_names_its_model(fixture: str, model: str) -> None:
     status = json.loads((FIXTURES / fixture).read_text())

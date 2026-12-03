@@ -107,6 +107,14 @@ Home Assistant sam znajduje je w sieci po prefiksie MAC modułu Wi-Fi
 (C8:93:46 i D0:BA:E4, oba MXCHIP) i pyta, czy je dodać; każde inne
 urządzenie dodasz po adresie.
 
+Opisane na podstawie statusów udostępnionych przez ich właścicieli, ale
+niesprawdzone tutaj; ich diagnostyka mówi `"verified": false`, a każda
+wiadomość, że działają albo nie działają, się przyda:
+
+| Model | Rodzaj | Firmware | Taki sam jak | Źródło |
+| --- | --- | --- | --- | --- |
+| AC4221/11 | oczyszczacz | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
+
 Inne urządzenia tej generacji (wersja Wi-Fi zaczyna się od
 `AWS_Philips_AIR`, a status ma klucze w rodzaju `D03102`) dodajemy na
 podstawie ich diagnostyki: załóż zgłoszenie **New device**.

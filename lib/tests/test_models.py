@@ -1,5 +1,7 @@
 """Model profiles."""
 
+from dataclasses import replace
+
 import pytest
 
 from aiophilipsair import DeviceKind, profile_for
@@ -12,6 +14,7 @@ from aiophilipsair.models import TIMER_HOURS
         ("AC4220/12", DeviceKind.PURIFIER),
         ("ac4220/10", DeviceKind.PURIFIER),
         ("AC4220", DeviceKind.PURIFIER),
+        ("AC4221/11", DeviceKind.PURIFIER),
         ("HU5710/00", DeviceKind.HUMIDIFIER),
     ],
 )
@@ -26,6 +29,25 @@ def test_known_models(model: str, kind: DeviceKind) -> None:
 @pytest.mark.parametrize("model", [None, "", "AC9999/10"])
 def test_unknown_models(model: str | None) -> None:
     assert profile_for(model) is None
+
+
+@pytest.mark.parametrize(
+    ("model", "verified"),
+    [("AC4220", True), ("HU5710", True), ("AC4221", False)],
+)
+def test_verified_models(model: str, verified: bool) -> None:
+    profile = profile_for(model)
+
+    assert profile is not None
+    assert profile.verified is verified
+
+
+def test_an_ac4221_is_an_ac4220_seen_by_others() -> None:
+    ac4220, ac4221 = profile_for("AC4220"), profile_for("AC4221")
+
+    assert ac4220 is not None
+    assert ac4221 is not None
+    assert replace(ac4221, verified=True) == ac4220
 
 
 def test_target_humidity_mode() -> None:

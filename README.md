@@ -103,6 +103,14 @@ Home Assistant finds these on your network by the MAC prefix of their
 Wi-Fi module (C8:93:46 and D0:BA:E4, both MXCHIP) and asks before adding
 them; any other device is added by its address.
 
+Described from the statuses their owners shared, not tested here; their
+diagnostics say `"verified": false`, and word that one works, or does not,
+is welcome:
+
+| Model | Kind | Firmware | Same as | Source |
+| --- | --- | --- | --- | --- |
+| AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
+
 Other devices of the same generation (their Wi-Fi version starts with
 `AWS_Philips_AIR`, and their status uses keys such as `D03102`) are added
 from their diagnostics: open a **New device** issue.
