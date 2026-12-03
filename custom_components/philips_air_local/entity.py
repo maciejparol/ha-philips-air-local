@@ -60,8 +60,17 @@ class PhilipsAirEntity(CoordinatorEntity[PhilipsAirCoordinator]):
 
     @property
     def available(self) -> bool:
-        """Available while the device answers and has sent a status."""
-        return self.coordinator.device.available and self.coordinator.data is not None
+        """Available while the device answers and sends its status.
+
+        A device that answers but keeps its status from us, though asked, has
+        values that are no longer known to be true.
+        """
+        device = self.coordinator.device
+        return (
+            device.available
+            and not device.status_overdue
+            and self.coordinator.data is not None
+        )
 
 
 type ExistsFn = Callable[[DeviceStatus, ModelProfile | None], bool]

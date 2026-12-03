@@ -43,7 +43,7 @@
           "request_status": "Biðja þögult tæki um stöðu sína"
         },
         "data_description": {
-          "request_status": "Tækið sendir stöðu sína aðeins þegar eitthvað breytist. Ef engin berst skömmu eftir að Home Assistant tengist er beðið um hana. Eina leiðin til þess er að láta tækið leita að nýjum fastbúnaði á þjónum Philips; aldrei hefur sést að uppfærsla setji sig upp sjálf."
+          "request_status": "Tækið sendir stöðu sína aðeins þegar eitthvað breytist. Ef engin berst skömmu eftir að Home Assistant tengist, eða í 10 mínútur síðar, er beðið um hana. Eina leiðin til þess er að láta tækið leita að nýjum fastbúnaði á þjónum Philips; aldrei hefur sést að uppfærsla setji sig upp sjálf."
         }
       }
     }

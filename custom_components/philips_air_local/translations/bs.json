@@ -43,7 +43,7 @@
           "request_status": "Traži stanje od tihog uređaja"
         },
         "data_description": {
-          "request_status": "Uređaj šalje svoje stanje samo kada se nešto promijeni. Ako nijedno ne stigne ubrzo nakon što se Home Assistant poveže, ono se zatraži. Jedini način da se zatraži jeste da uređaj na serverima kompanije Philips potraži novi firmver; nikada nije primijećeno da se ažuriranje instaliralo samo."
+          "request_status": "Uređaj šalje svoje stanje samo kada se nešto promijeni. Ako nijedno ne stigne ubrzo nakon što se Home Assistant poveže ili kasnije 10 minuta zaredom, ono se zatraži. Jedini način da se zatraži jeste da uređaj na serverima kompanije Philips potraži novi firmver; nikada nije primijećeno da se ažuriranje instaliralo samo."
         }
       }
     }

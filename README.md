@@ -132,6 +132,11 @@ answers but sends no status, **Settings → Repairs** says so; close the
 other integrations, apps or Home Assistant instances that reach it on the
 local network, such as an older Philips integration.
 
+A device that sent its status and then says nothing for 10 minutes is
+asked for it again: an AC4220 once stopped sending it for over an hour
+until asked. If it stays silent, its entities become unavailable rather
+than show values no longer known to be true, and Repairs says so too.
+
 ## Repository
 
 - [`custom_components/philips_air_local`](custom_components/philips_air_local)

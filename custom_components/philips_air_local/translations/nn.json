@@ -43,7 +43,7 @@
           "request_status": "Be ei stille eining om statusen"
         },
         "data_description": {
-          "request_status": "Eininga sender statusen sin berre når noko endrar seg. Kjem ingen kort tid etter at Home Assistant har kopla til, blir han etterspurd. Den einaste måten å be om han på er å få eininga til å sjå etter ny fastvare på serverane til Philips; ingen oppdatering er nokon gong sett å installere seg sjølv."
+          "request_status": "Eininga sender statusen sin berre når noko endrar seg. Kjem ingen kort tid etter at Home Assistant har kopla til, eller seinare på 10 minutt, blir han etterspurd. Den einaste måten å be om han på er å få eininga til å sjå etter ny fastvare på serverane til Philips; ingen oppdatering er nokon gong sett å installere seg sjølv."
         }
       }
     }

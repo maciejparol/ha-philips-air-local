@@ -43,7 +43,7 @@
           "request_status": "Pyydä hiljaiselta laitteelta tila"
         },
         "data_description": {
-          "request_status": "Laite lähettää tilansa vain, kun jokin muuttuu. Jos tilaa ei tule pian sen jälkeen, kun Home Assistant on yhdistänyt, sitä pyydetään. Ainoa tapa pyytää on käskeä laitetta etsimään uutta laiteohjelmistoa Philipsin palvelimilta; päivityksen ei ole koskaan havaittu asentuvan itsestään."
+          "request_status": "Laite lähettää tilansa vain, kun jokin muuttuu. Jos tilaa ei tule pian sen jälkeen, kun Home Assistant on yhdistänyt, tai myöhemmin 10 minuuttiin, sitä pyydetään. Ainoa tapa pyytää on käskeä laitetta etsimään uutta laiteohjelmistoa Philipsin palvelimilta; päivityksen ei ole koskaan havaittu asentuvan itsestään."
         }
       }
     }

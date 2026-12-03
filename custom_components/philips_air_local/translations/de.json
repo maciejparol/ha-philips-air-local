@@ -43,7 +43,7 @@
           "request_status": "Ein stilles Gerät nach seinem Status fragen"
         },
         "data_description": {
-          "request_status": "Das Gerät sendet seinen Status nur, wenn sich etwas ändert. Kommt kurz nach der Verbindung mit Home Assistant keiner, wird er angefordert. Das geht nur, indem das Gerät auf den Servern von Philips nach neuer Firmware sucht; dass sich dabei ein Update selbst installiert, wurde nie beobachtet."
+          "request_status": "Das Gerät sendet seinen Status nur, wenn sich etwas ändert. Kommt kurz nach der Verbindung mit Home Assistant oder später 10 Minuten lang keiner, wird er angefordert. Das geht nur, indem das Gerät auf den Servern von Philips nach neuer Firmware sucht; dass sich dabei ein Update selbst installiert, wurde nie beobachtet."
         }
       }
     }

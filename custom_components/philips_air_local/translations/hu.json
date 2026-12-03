@@ -43,7 +43,7 @@
           "request_status": "Állapot kérése a hallgatag eszköztől"
         },
         "data_description": {
-          "request_status": "Az eszköz csak akkor küldi el az állapotát, ha valami változik. Ha nem sokkal a Home Assistant csatlakozása után sem érkezik, a rendszer lekéri. Ennek egyetlen módja, hogy az eszköz új firmware-t keressen a Philips szerverein; még sosem láttuk, hogy egy frissítés magától települt volna."
+          "request_status": "Az eszköz csak akkor küldi el az állapotát, ha valami változik. Ha nem sokkal a Home Assistant csatlakozása után, vagy később 10 percen át sem érkezik, a rendszer lekéri. Ennek egyetlen módja, hogy az eszköz új firmware-t keressen a Philips szerverein; még sosem láttuk, hogy egy frissítés magától települt volna."
         }
       }
     }

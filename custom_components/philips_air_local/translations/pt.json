@@ -43,7 +43,7 @@
           "request_status": "Pedir o estado a um dispositivo silencioso"
         },
         "data_description": {
-          "request_status": "O dispositivo só envia o seu estado quando algo muda. Se nenhum chegar pouco depois de o Home Assistant se ligar, é pedido. A única forma de o pedir é fazer o dispositivo procurar novo firmware nos servidores da Philips; nunca se viu uma atualização instalar-se sozinha."
+          "request_status": "O dispositivo só envia o seu estado quando algo muda. Se nenhum chegar pouco depois de o Home Assistant se ligar, ou durante 10 minutos mais tarde, é pedido. A única forma de o pedir é fazer o dispositivo procurar novo firmware nos servidores da Philips; nunca se viu uma atualização instalar-se sozinha."
         }
       }
     }

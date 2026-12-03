@@ -43,7 +43,7 @@
           "request_status": "In stil apparaat om syn status freegje"
         },
         "data_description": {
-          "request_status": "It apparaat stjoert syn status allinnich as der wat feroaret. Komt der koart nei't Home Assistant ferbining makke hat gjin, dan wurdt der om frege. Dat kin allinnich troch it apparaat op de servers fan Philips nei nije firmware sykje te litten; in update dy't himsels ynstallearre is nea sjoen."
+          "request_status": "It apparaat stjoert syn status allinnich as der wat feroaret. Komt der koart nei't Home Assistant ferbining makke hat, of letter 10 minuten lang, gjin, dan wurdt der om frege. Dat kin allinnich troch it apparaat op de servers fan Philips nei nije firmware sykje te litten; in update dy't himsels ynstallearre is nea sjoen."
         }
       }
     }

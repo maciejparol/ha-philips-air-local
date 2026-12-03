@@ -43,7 +43,7 @@
           "request_status": "Bed en tavs enhed om dens status"
         },
         "data_description": {
-          "request_status": "Enheden sender kun sin status, når noget ændrer sig. Kommer der ingen kort efter, at Home Assistant har forbundet, bedes der om den. Det kan kun gøres ved at få enheden til at søge efter ny firmware på Philips' servere; en opdatering er aldrig set installere sig selv."
+          "request_status": "Enheden sender kun sin status, når noget ændrer sig. Kommer der ingen kort efter, at Home Assistant har forbundet, eller i 10 minutter senere, bedes der om den. Det kan kun gøres ved at få enheden til at søge efter ny firmware på Philips' servere; en opdatering er aldrig set installere sig selv."
         }
       }
     }

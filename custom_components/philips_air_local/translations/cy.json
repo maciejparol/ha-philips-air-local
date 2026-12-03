@@ -43,7 +43,7 @@
           "request_status": "Gofyn i ddyfais dawel am ei statws"
         },
         "data_description": {
-          "request_status": "Dim ond pan fydd rhywbeth yn newid y mae'r ddyfais yn anfon ei statws. Os na fydd un yn cyrraedd yn fuan ar ôl i Home Assistant gysylltu, gofynnir amdano. Yr unig ffordd o ofyn yw gwneud i'r ddyfais chwilio am gadarnwedd newydd ar weinyddion Philips; ni welwyd erioed ddiweddariad yn gosod ei hun."
+          "request_status": "Dim ond pan fydd rhywbeth yn newid y mae'r ddyfais yn anfon ei statws. Os na fydd un yn cyrraedd yn fuan ar ôl i Home Assistant gysylltu, neu am 10 munud yn nes ymlaen, gofynnir amdano. Yr unig ffordd o ofyn yw gwneud i'r ddyfais chwilio am gadarnwedd newydd ar weinyddion Philips; ni welwyd erioed ddiweddariad yn gosod ei hun."
         }
       }
     }

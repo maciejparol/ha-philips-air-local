@@ -199,6 +199,74 @@ async def test_a_status_kept_from_us_is_told_until_it_comes(
     assert told[-2:] == [True, False]
 
 
+async def test_a_device_that_falls_silent_is_asked_again(
+    purifier: FakeDevice, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(device_module, "SILENCE_LIMIT", 0.5)
+    device = watched(purifier)
+    told: list[bool] = []
+    device.add_listener(lambda: told.append(device.status_overdue))
+    await device.async_start()
+    await until(lambda: device.status is not None)
+    asked = len(purifier.commands)
+
+    # Nothing changes: once silent for long, it is asked, and answers.
+    purifier.status["D03221"] = 7
+    await until(
+        lambda: device.status is not None and device.status.int_value("D03221") == 7,
+        seconds=3,
+    )
+    await device.async_stop()
+
+    assert len(purifier.commands) > asked
+    assert purifier.commands[asked:][0] == {}  # otacheck, popped by the fake
+    assert True not in told
+
+
+async def test_a_device_that_stays_silent_though_asked_is_told(
+    purifier: FakeDevice, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(device_module, "SILENCE_LIMIT", 0.4)
+    monkeypatch.setattr(device_module, "STATUS_OVERDUE_AFTER", 0.4)
+    device = watched(purifier)
+    await device.async_start()
+    await until(lambda: device.status is not None)
+
+    # It stops pushing to anyone, as an AC4220 once did for 83 minutes.
+    purifier.ignore_registrations = 1_000
+    purifier.observers.clear()
+    await until(lambda: device.status_overdue, seconds=3)
+    assert device.available
+    assert device.status is not None  # the last one, no longer known to be true
+
+    purifier.ignore_registrations = 0
+    await until(lambda: purifier.observers)
+    purifier.change(D03221=9)
+    await until(lambda: not device.status_overdue)
+    await device.async_stop()
+
+    assert device.status is not None
+    assert device.status.int_value("D03221") == 9
+
+
+async def test_a_device_not_asked_may_fall_silent(
+    purifier: FakeDevice, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(device_module, "SILENCE_LIMIT", 0.2)
+    monkeypatch.setattr(device_module, "STATUS_OVERDUE_AFTER", 0.2)
+    device = watched(purifier, request_status=False)
+    await device.async_start()
+    await until(lambda: purifier.observers)
+    purifier.change(D03221=9)
+    await until(lambda: device.status is not None)
+
+    await asyncio.sleep(1.0)
+    await device.async_stop()
+
+    assert purifier.commands == []
+    assert not device.status_overdue
+
+
 async def test_a_device_not_asked_may_stay_silent(
     humidifier: FakeDevice, monkeypatch: pytest.MonkeyPatch
 ) -> None:

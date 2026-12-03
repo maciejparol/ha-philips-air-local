@@ -43,7 +43,7 @@
           "request_status": "Prasīt statusu klusai ierīcei"
         },
         "data_description": {
-          "request_status": "Ierīce sūta savu statusu tikai tad, kad kaut kas mainās. Ja neilgi pēc Home Assistant pieslēgšanās neviens nepienāk, tas tiek pieprasīts. Vienīgais veids, kā to pieprasīt, ir likt ierīcei meklēt jaunu programmaparatūru Philips serveros; nekad nav novērots, ka atjauninājums instalētos pats."
+          "request_status": "Ierīce sūta savu statusu tikai tad, kad kaut kas mainās. Ja neilgi pēc Home Assistant pieslēgšanās vai vēlāk 10 minūšu laikā neviens nepienāk, tas tiek pieprasīts. Vienīgais veids, kā to pieprasīt, ir likt ierīcei meklēt jaunu programmaparatūru Philips serveros; nekad nav novērots, ka atjauninājums instalētos pats."
         }
       }
     }

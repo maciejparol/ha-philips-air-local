@@ -43,7 +43,7 @@
           "request_status": "Cere starea unui dispozitiv tăcut"
         },
         "data_description": {
-          "request_status": "Dispozitivul își trimite starea doar când se schimbă ceva. Dacă nu sosește niciuna la scurt timp după conectarea Home Assistant, aceasta este cerută. Singura modalitate de a o cere este ca dispozitivul să caute firmware nou pe serverele Philips; nu s-a văzut niciodată o actualizare instalându-se singură."
+          "request_status": "Dispozitivul își trimite starea doar când se schimbă ceva. Dacă nu sosește niciuna la scurt timp după conectarea Home Assistant sau, mai târziu, timp de 10 minute, aceasta este cerută. Singura modalitate de a o cere este ca dispozitivul să caute firmware nou pe serverele Philips; nu s-a văzut niciodată o actualizare instalându-se singură."
         }
       }
     }

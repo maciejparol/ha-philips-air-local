@@ -43,7 +43,7 @@
           "request_status": "Sessiz bir cihazdan durumunu iste"
         },
         "data_description": {
-          "request_status": "Cihaz durumunu yalnızca bir şey değiştiğinde gönderir. Home Assistant bağlandıktan kısa süre sonra hiçbiri gelmezse istenir. İstemenin tek yolu, cihazın Philips sunucularında yeni bellenim aramasını sağlamaktır; bir güncellemenin kendi kendine yüklendiği hiç görülmedi."
+          "request_status": "Cihaz durumunu yalnızca bir şey değiştiğinde gönderir. Home Assistant bağlandıktan kısa süre sonra ya da daha sonra 10 dakika boyunca hiçbiri gelmezse istenir. İstemenin tek yolu, cihazın Philips sunucularında yeni bellenim aramasını sağlamaktır; bir güncellemenin kendi kendine yüklendiği hiç görülmedi."
         }
       }
     }

@@ -127,6 +127,42 @@ async def test_a_status_kept_from_us_is_a_repair_until_it_comes(
     assert hass.states.get("fan.test") is not None
 
 
+async def test_a_device_that_falls_silent_is_unavailable_until_it_speaks(
+    hass: HomeAssistant,
+    purifier: FakeDevice,
+    unload_all: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(device_module, "SILENCE_LIMIT", 0.4)
+    monkeypatch.setattr(device_module, "STATUS_OVERDUE_AFTER", 0.4)
+    entry = entry_for(PURIFIER_HOST, PURIFIER_ID)
+    issue_id = f"no_status_{entry.entry_id}"
+    issues = ir.async_get(hass)
+    await set_up(hass, entry)
+
+    def fan() -> str | None:
+        state = hass.states.get("fan.test")
+        return None if state is None else state.state
+
+    await until(lambda: fan() == "on")
+
+    # It stops pushing to anyone and stays silent though asked.
+    purifier.ignore_registrations = 1_000
+    purifier.observers.clear()
+    await until(lambda: fan() == "unavailable", seconds=3)
+    assert issues.async_get_issue(DOMAIN, issue_id) is not None
+    # The way to ask by hand stays.
+    button = hass.states.get("button.test_request_status")
+    assert button is not None
+    assert button.state != "unavailable"
+
+    purifier.ignore_registrations = 0
+    await until(lambda: purifier.observers)
+    purifier.change(D03221=9)
+    await until(lambda: fan() == "on")
+    assert issues.async_get_issue(DOMAIN, issue_id) is None
+
+
 async def test_unloading_takes_the_repair_away(
     hass: HomeAssistant,
     purifier: FakeDevice,

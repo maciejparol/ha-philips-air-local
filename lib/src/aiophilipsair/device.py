@@ -29,6 +29,15 @@ STATUS_REQUEST_DELAYS: Final = (20.0, 180.0, 600.0)
 STATUS_OVERDUE_AFTER: Final = 240.0
 # Waits between attempts to reach a device that stopped answering.
 RECONNECT_DELAYS: Final = (5.0, 15.0, 30.0, 60.0)
+# How long a device that has sent its status may then stay silent before it
+# is asked for it again, as after connecting. In Home Assistant's history
+# of an AC4220 and an HU5710, 99 % of the gaps between changes were under 5
+# minutes. Yet that AC4220 (Wi-Fi firmware AWS_Philips_AIR_Combo@86) once
+# stopped pushing for 83 minutes, to a new observer too, while it answered
+# every request, and pushed again 10 seconds after being asked. Owners of
+# an AC2210 and an AC0950 with that firmware report such silences too
+# (issues 172 and 218 of tinkerologie/ha-philips-airpurifier).
+SILENCE_LIMIT: Final = 600.0
 
 type Listener = Callable[[], None]
 
@@ -57,7 +66,9 @@ class PhilipsAirDevice:
             host: Its address.
             port: Its CoAP port.
             request_status: Ask the device for its status while none has
-                arrived, by asking it to check for firmware updates.
+                arrived, and when it falls silent for SILENCE_LIMIT, by
+                asking it to check for firmware updates. A device not asked
+                is taken to have nothing new however long it is silent.
             client: The client to use, mainly for tests.
         """
         self.host = host
@@ -68,8 +79,10 @@ class PhilipsAirDevice:
         self._status_event = asyncio.Event()
         self.info: DeviceInfo | None = None
         self.status: DeviceStatus | None = None
+        self._status_at = 0.0  # loop time of the last status
         self.available = False
-        # It answers but has sent no status since (re)connecting, though asked.
+        # It answers but sends no status, though asked: none since
+        # (re)connecting, or none since it fell silent.
         self.status_overdue = False
 
     @property
@@ -105,6 +118,7 @@ class PhilipsAirDevice:
 
     def _on_status(self, status: DeviceStatus) -> None:
         self.status = status
+        self._status_at = asyncio.get_running_loop().time()
         self._status_event.set()
         self.available = True
         self.status_overdue = False
@@ -216,6 +230,16 @@ class PhilipsAirDevice:
                 _LOGGER.info("%s: reachable again", self.host)
                 failures = 0
             self._set_available(available=True)
+            if self._fell_silent():
+                _LOGGER.info(
+                    "%s: no status for %.0f s, asking for it",
+                    self.host,
+                    loop.time() - self._status_at,
+                )
+                # As after connecting: ask, then tell if it stays away.
+                connected_at = loop.time()
+                requests_made = 0
+                self._status_event.clear()
             self._set_overdue(
                 overdue=self._request_status
                 and not self._status_event.is_set()
@@ -231,6 +255,14 @@ class PhilipsAirDevice:
         ):
             return now + EAGER_RENEWAL_INTERVAL
         return now + HEARTBEAT_INTERVAL
+
+    def _fell_silent(self) -> bool:
+        """Whether a device that sent its status has said nothing for long."""
+        return (
+            self._request_status
+            and self._status_event.is_set()
+            and asyncio.get_running_loop().time() - self._status_at >= SILENCE_LIMIT
+        )
 
     def _wants_status(self, requests_made: int) -> bool:
         return (

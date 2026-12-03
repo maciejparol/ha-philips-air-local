@@ -137,6 +137,12 @@ Naprawy**; zamknij wtedy inne integracje, aplikacje lub instancje Home
 Assistant, które łączą się z nim w sieci lokalnej, na przykład starszą
 integrację Philipsa.
 
+Urządzenie, które wysłało status, a potem milczy przez 10 minut, jest
+o niego proszone ponownie: AC4220 raz przestał go wysyłać na ponad
+godzinę, dopóki go o to nie poproszono. Jeśli nadal milczy, jego encje
+stają się niedostępne, zamiast pokazywać wartości, których nie da się już
+uznać za aktualne, i mówią o tym też Naprawy.
+
 ## Znaki towarowe
 
 Philips jest znakiem towarowym Koninklijke Philips N.V. Projekt nie jest

@@ -43,7 +43,7 @@
           "request_status": "E stillen Apparat no sengem Status froen"
         },
         "data_description": {
-          "request_status": "Den Apparat schéckt säi Status nëmmen, wann sech eppes ännert. Kënnt kuerz nodeems Home Assistant sech verbonnen huet keen, gëtt en ugefrot. Dat geet nëmmen, andeems den Apparat op de Servere vu Philips no neier Firmware sicht; datt en Update sech selwer installéiert, gouf nach ni gesinn."
+          "request_status": "Den Apparat schéckt säi Status nëmmen, wann sech eppes ännert. Kënnt kuerz nodeems Home Assistant sech verbonnen huet, oder méi spéit 10 Minutte laang, keen, gëtt en ugefrot. Dat geet nëmmen, andeems den Apparat op de Servere vu Philips no neier Firmware sicht; datt en Update sech selwer installéiert, gouf nach ni gesinn."
         }
       }
     }

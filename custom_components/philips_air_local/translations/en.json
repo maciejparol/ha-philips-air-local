@@ -43,7 +43,7 @@
           "request_status": "Ask a silent device for its status"
         },
         "data_description": {
-          "request_status": "The device sends its status only when something changes. If none arrives shortly after Home Assistant connects, ask for it. The only way to ask is to have the device check Philips' servers for new firmware; no update has been seen to install itself."
+          "request_status": "The device sends its status only when something changes. If none arrives shortly after Home Assistant connects, or for 10 minutes later on, ask for it. The only way to ask is to have the device check Philips' servers for new firmware; no update has been seen to install itself."
         }
       }
     }
