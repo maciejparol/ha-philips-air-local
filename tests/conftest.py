@@ -10,7 +10,7 @@ import socket
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from aiophilipsair import PhilipsAirClient, PhilipsAirDevice, device as device_module
 from custom_components import philips_air_local as integration
@@ -23,11 +23,6 @@ PURIFIER_HOST = "192.0.2.5"
 HUMIDIFIER_HOST = "192.0.2.6"
 PURIFIER_ID = "f" * 32
 HUMIDIFIER_ID = "e" * 32
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Let Home Assistant load the integration from custom_components."""
 
 
 @pytest.fixture(autouse=True)

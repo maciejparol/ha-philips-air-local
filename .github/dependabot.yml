@@ -29,7 +29,7 @@ updates:
     groups:
       # The test harness pins Home Assistant: they move together.
       home-assistant:
-        patterns: ["homeassistant", "pytest-homeassistant-custom-component"]
+        patterns: ["homeassistant", "pytest-homeassistant"]
       python-tools:
         patterns: ["*"]
     ignore:

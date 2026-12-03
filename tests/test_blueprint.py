@@ -8,7 +8,7 @@ from homeassistant.components.blueprint.models import DomainBlueprints
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.setup import async_setup_component
 import pytest
-from pytest_homeassistant_custom_component.common import async_mock_service
+from pytest_homeassistant.common import async_mock_service
 
 from lib.tests.fake_device import FakeDevice
 from lib.tests.helpers import until
