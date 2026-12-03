@@ -379,8 +379,13 @@ async def test_humidifier_ambient_light_reads_off_before_one_is_chosen(
 async def test_humidifier_commands(
     hass: HomeAssistant, humidifier_entry: FakeDevice
 ) -> None:
+    # Home Assistant offers only the targets the device takes.
+    assert attribute(hass, "humidifier.humidifier", "target_humidity_step") == 5
+
     await call(hass, "humidifier", "set_mode", "humidifier.humidifier", mode="high")
     await call(hass, "humidifier", "set_humidity", "humidifier.humidifier", humidity=57)
+    await until(lambda: attribute(hass, "humidifier.humidifier", "mode") == "auto")
+    await call(hass, "humidifier", "set_humidity", "humidifier.humidifier", humidity=62)
     await call(hass, "humidifier", "turn_off", "humidifier.humidifier")
     await call(hass, "humidifier", "turn_on", "humidifier.humidifier")
     await call(
@@ -403,6 +408,7 @@ async def test_humidifier_commands(
     assert sent == [
         {"D0310C": 65},
         {"D03128": 55, "D0310C": 0},  # a target belongs to auto
+        {"D03128": 60},  # in auto already
         {"D03102": 0},
         {"D03102": 1},
         {"D03137": 2},

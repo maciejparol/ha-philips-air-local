@@ -71,6 +71,7 @@ class PhilipsAirHumidifier(PhilipsAirEntity, HumidifierEntity):
             profile.humidity_range if profile else None
         ) or DEFAULT_RANGE
         self._attr_min_humidity, self._attr_max_humidity = low, high
+        self._attr_target_humidity_step = self._step
         if self._modes:
             self._attr_supported_features = HumidifierEntityFeature.MODES
             self._attr_available_modes = list(self._modes)
@@ -125,11 +126,13 @@ class PhilipsAirHumidifier(PhilipsAirEntity, HumidifierEntity):
 
         Only one mode keeps a target, and the device switches to it when a
         target is set in another; asking for that mode too shows it at once.
+        In that mode already, the target goes alone.
         """
         stepped = round(humidity / self._step) * self._step
         target = max(self.min_humidity, min(self.max_humidity, stepped))
         values: dict[str, ControlValue] = {Key.TARGET_HUMIDITY: int(target)}
         profile = self.profile
-        if profile and profile.target_humidity_mode in self._modes:
-            values[Key.MODE] = self._modes[profile.target_humidity_mode]
+        target_mode = profile.target_humidity_mode if profile else None
+        if target_mode in self._modes and self.mode != target_mode:
+            values[Key.MODE] = self._modes[target_mode]
         await device_command(self.coordinator, values)
