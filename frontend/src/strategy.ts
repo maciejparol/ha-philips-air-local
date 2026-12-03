@@ -52,10 +52,9 @@ export interface Device {
 
 type Section = "controls" | "air" | "filters" | "settings" | "diagnostics";
 
-/** Each filter: its percent left, hours left, problem sensor and reset button. */
+/** Each filter countdown: its percent left, hours left, problem sensor and reset button. */
 const FILTERS = [
   ["filter_life", "filter_hours_left", "filter", "reset_filter"],
-  ["prefilter_cleaning", "prefilter_hours_left", "prefilter", "reset_prefilter"],
   [
     "filter_cleaning",
     "filter_cleaning_hours_left",
@@ -63,6 +62,11 @@ const FILTERS = [
     "reset_filter_cleaning",
   ],
 ] as const;
+/** What each reset asks first: which countdown starts over, and when to do it. */
+const RESET_CONFIRMATIONS = new Map<string, Key>([
+  ["reset_filter", "reset_replacement_confirmation"],
+  ["reset_filter_cleaning", "reset_cleaning_confirmation"],
+]);
 const FILTER_KEYS = new Set<string>(FILTERS.flat());
 const FILTER_PERCENT = new Set<string>(FILTERS.map(([percent]) => percent));
 const FILTER_RESETS = new Set<string>(FILTERS.map((filter) => filter[3]));
@@ -350,7 +354,8 @@ export const cardFor = (entity: Entity, t: Localize): LovelaceCardConfig => {
     case "switch":
       return tile({ features: [{ type: "toggle" }], ...columns(6) });
     case "button": {
-      if (!FILTER_RESETS.has(entity.key)) {
+      const confirmation = RESET_CONFIRMATIONS.get(entity.key);
+      if (confirmation === undefined) {
         return tile({ features: [{ type: "button" }], ...columns(6) });
       }
       // The count it replaces is gone for good, so it asks first; the
@@ -359,7 +364,7 @@ export const cardFor = (entity: Entity, t: Localize): LovelaceCardConfig => {
         action: "perform-action",
         perform_action: "button.press",
         target: { entity_id: entity.id },
-        confirmation: { text: t("reset_confirmation") },
+        confirmation: { text: t(confirmation) },
       };
       return tile({
         hide_state: true,

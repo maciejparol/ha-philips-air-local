@@ -78,13 +78,6 @@
           "on": "Byt"
         }
       },
-      "prefilter": {
-        "name": "Förfilter",
-        "state": {
-          "off": "OK",
-          "on": "Rengör"
-        }
-      },
       "filter_cleaning": {
         "name": "Rengöring av filter",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Begär status"
       },
       "reset_filter": {
-        "name": "Återställ filter"
-      },
-      "reset_prefilter": {
-        "name": "Återställ förfilter"
+        "name": "Återställ filterbyte"
       },
       "reset_filter_cleaning": {
         "name": "Återställ rengöring av filter"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filtrets livslängd"
-      },
-      "prefilter_hours_left": {
-        "name": "Rengöring av förfilter om"
-      },
-      "prefilter_cleaning": {
-        "name": "Rengöring av förfilter"
       },
       "filter_cleaning_hours_left": {
         "name": "Rengöring av filter om"

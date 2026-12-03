@@ -78,13 +78,6 @@
           "on": "Angen ei newid"
         }
       },
-      "prefilter": {
-        "name": "Rhag-hidlydd",
-        "state": {
-          "off": "Iawn",
-          "on": "Angen ei lanhau"
-        }
-      },
       "filter_cleaning": {
         "name": "Glanhau'r hidlydd",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Gofyn am statws"
       },
       "reset_filter": {
-        "name": "Ailosod yr hidlydd"
-      },
-      "reset_prefilter": {
-        "name": "Ailosod y rhag-hidlydd"
+        "name": "Ailosod newid yr hidlydd"
       },
       "reset_filter_cleaning": {
         "name": "Ailosod glanhau'r hidlydd"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Oes yr hidlydd"
-      },
-      "prefilter_hours_left": {
-        "name": "Glanhau'r rhag-hidlydd ymhen"
-      },
-      "prefilter_cleaning": {
-        "name": "Glanhau'r rhag-hidlydd"
       },
       "filter_cleaning_hours_left": {
         "name": "Glanhau'r hidlydd ymhen"

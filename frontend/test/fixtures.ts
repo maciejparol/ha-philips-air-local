@@ -39,14 +39,14 @@ const SPECS: Record<string, Spec> = {
     tk: "filter_hours_left",
     measured: true,
   },
-  "sensor.purifier_pre_filter_cleaning": {
+  "sensor.purifier_filter_cleaning": {
     device: "p1",
-    tk: "prefilter_cleaning",
+    tk: "filter_cleaning",
     measured: true,
   },
-  "sensor.purifier_pre_filter_cleaning_in": {
+  "sensor.purifier_filter_cleaning_in": {
     device: "p1",
-    tk: "prefilter_hours_left",
+    tk: "filter_cleaning_hours_left",
     measured: true,
   },
   "binary_sensor.purifier_filter": {
@@ -54,9 +54,9 @@ const SPECS: Record<string, Spec> = {
     tk: "filter",
     deviceClass: "problem",
   },
-  "binary_sensor.purifier_pre_filter": {
+  "binary_sensor.purifier_filter_cleaning": {
     device: "p1",
-    tk: "prefilter",
+    tk: "filter_cleaning",
     deviceClass: "problem",
   },
   "select.purifier_timer": { device: "p1", tk: "timer", category: "config" },
@@ -73,12 +73,12 @@ const SPECS: Record<string, Spec> = {
   },
   "switch.purifier_beep": { device: "p1", tk: "beep", category: "config" },
   "switch.purifier_child_lock": { device: "p1", tk: "child_lock", category: "config" },
-  "button.purifier_reset_pre_filter": {
+  "button.purifier_reset_filter_cleaning": {
     device: "p1",
-    tk: "reset_prefilter",
+    tk: "reset_filter_cleaning",
     category: "config",
   },
-  "button.purifier_reset_filter": {
+  "button.purifier_reset_filter_replacement": {
     device: "p1",
     tk: "reset_filter",
     category: "config",

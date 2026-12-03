@@ -36,6 +36,8 @@ class PhilipsAirConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add a Philips air purifier or humidifier."""
 
     VERSION = 1
+    # 2: a purifier's filter cleaning is no longer named a pre-filter's.
+    MINOR_VERSION = 2
 
     def __init__(self) -> None:
         """Start with nothing found."""

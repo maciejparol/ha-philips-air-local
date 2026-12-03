@@ -46,12 +46,12 @@ class ErrorFlag(IntFlag):
 
     A filter that falls due sets a bit of its own, which goes once its
     countdown is started over. A purifier and a humidifier use different
-    bits: with its counters set to 0, an AC4220 sent 0xC001 for its
-    pre-filter and 0xC004 for its filter, and kept running; an HU5710 with
+    bits: with its counters set to 0, an AC4220 sent 0xC001 for
+    cleaning and 0xC004 for replacement, and kept running; an HU5710 with
     an empty tank sent 0xC120 for cleaning and 0xC180 for replacement.
     """
 
-    PURIFIER_CLEANING_DUE = 1 << 0  # the pre-filter's
+    PURIFIER_CLEANING_DUE = 1 << 0
     PURIFIER_REPLACEMENT_DUE = 1 << 2
     HUMIDIFIER_CLEANING_DUE = 1 << 5
     HUMIDIFIER_REPLACEMENT_DUE = 1 << 7
@@ -87,9 +87,8 @@ class AirQuality(StrEnum):
 class FilterCounter(StrEnum):
     """What a device counts the hours down to.
 
-    A purifier counts down to cleaning its pre-filter and to replacing its
-    filter; a humidifier counts down to cleaning and to replacing its one
-    filter. The Air+ app shows the same two counters.
+    A device counts down to cleaning its filter and to replacing it. The
+    Air+ app shows the same two counters.
     """
 
     CLEANING = "cleaning"
@@ -132,9 +131,10 @@ class FilterStatus:
         """The setting that starts this countdown over, all its hours left.
 
         A device takes any number of hours left, so a countdown started over
-        by mistake can be set back to what it was. On an HU5710 set the
-        replacement back first: any hours left given for replacement start
-        its cleaning countdown over too.
+        by mistake can be set back to what it was. Set the replacement back
+        first: on an HU5710 any hours left given for replacement start its
+        cleaning countdown over too, and on an AC4220 starting the
+        replacement over did.
         """
         return {_FILTER_KEYS[self.counter][0]: self.hours_total}
 

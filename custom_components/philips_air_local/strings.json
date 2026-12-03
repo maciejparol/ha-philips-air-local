@@ -78,13 +78,6 @@
           "on": "Replace"
         }
       },
-      "prefilter": {
-        "name": "Pre-filter",
-        "state": {
-          "off": "OK",
-          "on": "Needs cleaning"
-        }
-      },
       "filter_cleaning": {
         "name": "Filter cleaning",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Request status"
       },
       "reset_filter": {
-        "name": "Reset filter"
-      },
-      "reset_prefilter": {
-        "name": "Reset pre-filter"
+        "name": "Reset filter replacement"
       },
       "reset_filter_cleaning": {
         "name": "Reset filter cleaning"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filter life"
-      },
-      "prefilter_hours_left": {
-        "name": "Pre-filter cleaning in"
-      },
-      "prefilter_cleaning": {
-        "name": "Pre-filter cleaning"
       },
       "filter_cleaning_hours_left": {
         "name": "Filter cleaning in"

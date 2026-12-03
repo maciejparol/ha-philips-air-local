@@ -58,9 +58,8 @@ class Key(StrEnum):
     TEMPERATURE_TENTHS = "D03224"
     ERROR_CODE = "D03240"
 
-    # Filters: hours left until cleaning (on a purifier: of its pre-filter)
-    # and until replacement, and the hours each lasts. A humidifier's one
-    # filter has both counters.
+    # Filters: hours left until cleaning and until replacement, and the
+    # hours each lasts. An AC4220's and an HU5710's one filter has both.
     CLEANING_HOURS_LEFT = "D0520D"
     CLEANING_HOURS_TOTAL = "D05207"
     REPLACEMENT_HOURS_LEFT = "D0540E"

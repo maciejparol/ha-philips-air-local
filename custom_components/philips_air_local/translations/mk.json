@@ -78,13 +78,6 @@
           "on": "За замена"
         }
       },
-      "prefilter": {
-        "name": "Предфилтер",
-        "state": {
-          "off": "Во ред",
-          "on": "За чистење"
-        }
-      },
       "filter_cleaning": {
         "name": "Чистење на филтерот",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Побарај статус"
       },
       "reset_filter": {
-        "name": "Ресетирај филтер"
-      },
-      "reset_prefilter": {
-        "name": "Ресетирај предфилтер"
+        "name": "Ресетирај замена на филтерот"
       },
       "reset_filter_cleaning": {
         "name": "Ресетирај чистење на филтерот"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Век на филтерот"
-      },
-      "prefilter_hours_left": {
-        "name": "Чистење на предфилтерот за"
-      },
-      "prefilter_cleaning": {
-        "name": "Чистење на предфилтерот"
       },
       "filter_cleaning_hours_left": {
         "name": "Чистење на филтерот за"

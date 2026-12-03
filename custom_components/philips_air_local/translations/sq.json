@@ -78,13 +78,6 @@
           "on": "Për t'u ndërruar"
         }
       },
-      "prefilter": {
-        "name": "Parafiltri",
-        "state": {
-          "off": "Në rregull",
-          "on": "Për t'u pastruar"
-        }
-      },
       "filter_cleaning": {
         "name": "Pastrimi i filtrit",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Kërko gjendjen"
       },
       "reset_filter": {
-        "name": "Rivendos filtrin"
-      },
-      "reset_prefilter": {
-        "name": "Rivendos parafiltrin"
+        "name": "Rivendos ndërrimin e filtrit"
       },
       "reset_filter_cleaning": {
         "name": "Rivendos pastrimin e filtrit"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Jetëgjatësia e filtrit"
-      },
-      "prefilter_hours_left": {
-        "name": "Pastrimi i parafiltrit pas"
-      },
-      "prefilter_cleaning": {
-        "name": "Pastrimi i parafiltrit"
       },
       "filter_cleaning_hours_left": {
         "name": "Pastrimi i filtrit pas"

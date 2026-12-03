@@ -78,13 +78,6 @@
           "on": "Değiştirilmeli"
         }
       },
-      "prefilter": {
-        "name": "Ön filtre",
-        "state": {
-          "off": "Tamam",
-          "on": "Temizlenmeli"
-        }
-      },
       "filter_cleaning": {
         "name": "Filtre temizliği",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Durum iste"
       },
       "reset_filter": {
-        "name": "Filtreyi sıfırla"
-      },
-      "reset_prefilter": {
-        "name": "Ön filtreyi sıfırla"
+        "name": "Filtre değişimini sıfırla"
       },
       "reset_filter_cleaning": {
         "name": "Filtre temizliğini sıfırla"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filtre ömrü"
-      },
-      "prefilter_hours_left": {
-        "name": "Ön filtre temizliğine kalan"
-      },
-      "prefilter_cleaning": {
-        "name": "Ön filtre temizliği"
       },
       "filter_cleaning_hours_left": {
         "name": "Filtre temizliğine kalan"

@@ -3,7 +3,11 @@
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_MAC
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr, issue_registry as ir
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -71,6 +75,66 @@ async def test_a_device_found_on_the_network_has_its_mac_address(
     )
     assert device is not None
     assert device.identifiers == {(DOMAIN, PURIFIER_ID)}
+
+
+async def test_a_purifiers_pre_filter_becomes_its_filter_cleaning(
+    hass: HomeAssistant,
+    purifier: FakeDevice,
+    entity_registry: er.EntityRegistry,
+    unload_all: None,
+) -> None:
+    entry = entry_for(PURIFIER_HOST, PURIFIER_ID)
+    assert entry.minor_version == 1
+    entry.add_to_hass(hass)
+    # As an earlier version registered them.
+    before = {
+        "sensor": ["prefilter_cleaning", "prefilter_hours_left"],
+        "binary_sensor": ["prefilter"],
+        "button": ["reset_prefilter", "reset_filter"],
+    }
+    for domain, keys in before.items():
+        for key in keys:
+            entity_registry.async_get_or_create(
+                domain,
+                DOMAIN,
+                f"{PURIFIER_ID}-{key}",
+                config_entry=entry,
+                suggested_object_id=f"kept_{key}",
+            )
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await until(lambda: hass.states.get("fan.test") is not None)
+
+    assert entry.minor_version == 2
+    for entity_id, key in (
+        ("sensor.kept_prefilter_cleaning", "filter_cleaning"),
+        ("sensor.kept_prefilter_hours_left", "filter_cleaning_hours_left"),
+        ("binary_sensor.kept_prefilter", "filter_cleaning"),
+        ("button.kept_reset_prefilter", "reset_filter_cleaning"),
+        ("button.kept_reset_filter", "reset_filter"),
+    ):
+        registered = entity_registry.async_get(entity_id)
+        assert registered is not None, entity_id
+        assert registered.unique_id == f"{PURIFIER_ID}-{key}"
+    # Its history goes on, under the name a humidifier's has.
+    kept = hass.states.get("sensor.kept_prefilter_cleaning")
+    assert kept is not None
+    assert kept.state == "87"
+    assert kept.name == "Test Filter cleaning"
+    assert hass.states.get("sensor.test_filter_cleaning") is None  # not made twice
+
+
+async def test_an_entry_from_a_later_version_is_not_set_up(
+    hass: HomeAssistant, purifier: FakeDevice
+) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=PURIFIER_ID, version=2, data={CONF_HOST: PURIFIER_HOST}
+    )
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+
+    assert entry.state is ConfigEntryState.MIGRATION_ERROR
 
 
 async def test_a_silent_address_is_retried(

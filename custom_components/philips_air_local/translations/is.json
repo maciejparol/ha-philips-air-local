@@ -78,13 +78,6 @@
           "on": "Skipta um"
         }
       },
-      "prefilter": {
-        "name": "Forsía",
-        "state": {
-          "off": "Í lagi",
-          "on": "Hreinsa"
-        }
-      },
       "filter_cleaning": {
         "name": "Hreinsun síu",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Biðja um stöðu"
       },
       "reset_filter": {
-        "name": "Endurstilla síu"
-      },
-      "reset_prefilter": {
-        "name": "Endurstilla forsíu"
+        "name": "Endurstilla síuskipti"
       },
       "reset_filter_cleaning": {
         "name": "Endurstilla hreinsun síu"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Endingartími síu"
-      },
-      "prefilter_hours_left": {
-        "name": "Forsía hreinsuð eftir"
-      },
-      "prefilter_cleaning": {
-        "name": "Hreinsun forsíu"
       },
       "filter_cleaning_hours_left": {
         "name": "Sía hreinsuð eftir"
