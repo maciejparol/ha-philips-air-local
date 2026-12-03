@@ -43,7 +43,7 @@
           "request_status": "Demana l'estat a un dispositiu silenciós"
         },
         "data_description": {
-          "request_status": "El dispositiu només envia el seu estat quan alguna cosa canvia. Si no n'arriba cap poc després que Home Assistant s'hi connecti, se li demana. L'única manera de demanar-lo és fer que el dispositiu busqui microprogramari nou als servidors de Philips; no s'ha vist mai cap actualització instal·lar-se sola."
+          "request_status": "El dispositiu només envia el seu estat quan alguna cosa canvia. Si no n'arriba cap poc després que Home Assistant s'hi connecti, o durant 10 minuts més endavant, se li demana. L'única manera de demanar-lo és fer que el dispositiu busqui microprogramari nou als servidors de Philips; no s'ha vist mai cap actualització instal·lar-se sola."
         }
       }
     }

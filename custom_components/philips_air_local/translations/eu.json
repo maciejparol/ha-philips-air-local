@@ -43,7 +43,7 @@
           "request_status": "Eskatu egoera gailu isil bati"
         },
         "data_description": {
-          "request_status": "Gailuak zerbait aldatzen denean bakarrik bidaltzen du bere egoera. Home Assistant konektatu eta laster bat ere iristen ez bada, eskatu egiten zaio. Eskatzeko modu bakarra gailuari Philipsen zerbitzarietan firmware berria bilatzeko eskatzea da; ez da inoiz ikusi eguneratzerik bere kabuz instalatzen."
+          "request_status": "Gailuak zerbait aldatzen denean bakarrik bidaltzen du bere egoera. Home Assistant konektatu eta laster, edo geroago 10 minutuz, bat ere iristen ez bada, eskatu egiten zaio. Eskatzeko modu bakarra gailuari Philipsen zerbitzarietan firmware berria bilatzeko eskatzea da; ez da inoiz ikusi eguneratzerik bere kabuz instalatzen."
         }
       }
     }

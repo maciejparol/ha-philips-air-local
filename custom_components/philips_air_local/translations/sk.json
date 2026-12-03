@@ -43,7 +43,7 @@
           "request_status": "Žiadať tiché zariadenie o stav"
         },
         "data_description": {
-          "request_status": "Zariadenie posiela svoj stav, len keď sa niečo zmení. Ak žiadny nepríde krátko po pripojení Home Assistantu, vyžiada sa. Jediný spôsob, ako oň požiadať, je nechať zariadenie vyhľadať nový firmvér na serveroch Philips; nikdy sa nepozorovalo, že by sa aktualizácia nainštalovala sama."
+          "request_status": "Zariadenie posiela svoj stav, len keď sa niečo zmení. Ak žiadny nepríde krátko po pripojení Home Assistantu alebo neskôr počas 10 minút, vyžiada sa. Jediný spôsob, ako oň požiadať, je nechať zariadenie vyhľadať nový firmvér na serveroch Philips; nikdy sa nepozorovalo, že by sa aktualizácia nainštalovala sama."
         }
       }
     }

@@ -43,7 +43,7 @@
           "request_status": "Zahtevaj stanje od tihe naprave"
         },
         "data_description": {
-          "request_status": "Naprava pošlje svoje stanje le, ko se kaj spremeni. Če kmalu po povezavi Home Assistanta ne prispe nobeno, se ga zahteva. Edini način za to je, da naprava na strežnikih Philips poišče novo vdelano programsko opremo; še nikoli ni bilo opaziti, da bi se posodobitev namestila sama."
+          "request_status": "Naprava pošlje svoje stanje le, ko se kaj spremeni. Če kmalu po povezavi Home Assistanta ali pozneje 10 minut ne prispe nobeno, se ga zahteva. Edini način za to je, da naprava na strežnikih Philips poišče novo vdelano programsko opremo; še nikoli ni bilo opaziti, da bi se posodobitev namestila sama."
         }
       }
     }

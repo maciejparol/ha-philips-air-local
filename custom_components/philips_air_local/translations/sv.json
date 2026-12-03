@@ -43,7 +43,7 @@
           "request_status": "Be en tyst enhet om dess status"
         },
         "data_description": {
-          "request_status": "Enheten skickar sin status bara när något ändras. Om ingen kommer strax efter att Home Assistant anslutit begärs den. Det enda sättet att be om den är att låta enheten söka efter ny firmware på Philips servrar; ingen uppdatering har någonsin setts installera sig själv."
+          "request_status": "Enheten skickar sin status bara när något ändras. Om ingen kommer strax efter att Home Assistant anslutit, eller senare under 10 minuter, begärs den. Det enda sättet att be om den är att låta enheten söka efter ny firmware på Philips servrar; ingen uppdatering har någonsin setts installera sig själv."
         }
       }
     }

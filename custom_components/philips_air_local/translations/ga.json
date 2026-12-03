@@ -43,7 +43,7 @@
           "request_status": "Iarr a stádas ar ghléas ciúin"
         },
         "data_description": {
-          "request_status": "Ní sheolann an gléas a stádas ach nuair a athraíonn rud éigin. Mura dtagann aon cheann go gairid tar éis do Home Assistant ceangal, iarrtar é. Is é an t-aon bhealach lena iarraidh ná a chur ar an ngléas bogearraí daingnithe nua a lorg ar fhreastalaithe Philips; ní fhacthas riamh nuashonrú á shuiteáil féin."
+          "request_status": "Ní sheolann an gléas a stádas ach nuair a athraíonn rud éigin. Mura dtagann aon cheann go gairid tar éis do Home Assistant ceangal, nó ar feadh 10 nóiméad níos déanaí, iarrtar é. Is é an t-aon bhealach lena iarraidh ná a chur ar an ngléas bogearraí daingnithe nua a lorg ar fhreastalaithe Philips; ní fhacthas riamh nuashonrú á shuiteáil féin."
         }
       }
     }

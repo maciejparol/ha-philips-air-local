@@ -1,7 +1,7 @@
 """Adding a device, changing its address and its options."""
 
 from homeassistant.config_entries import SOURCE_DHCP, SOURCE_USER
-from homeassistant.const import CONF_HOST
+from homeassistant.const import CONF_HOST, CONF_MAC
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
@@ -90,7 +90,7 @@ async def test_dhcp_discovery_asks_to_confirm(
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["data"] == {CONF_HOST: PURIFIER_HOST}
+    assert result["data"] == {CONF_HOST: PURIFIER_HOST, CONF_MAC: "aa:bb:cc:dd:ee:ff"}
     await hass.async_block_till_done()
 
 
@@ -106,6 +106,8 @@ async def test_dhcp_discovery_follows_a_device_to_a_new_address(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
     assert entry.data[CONF_HOST] == PURIFIER_HOST
+    # Added by its address, it learns its MAC address from the network.
+    assert entry.data[CONF_MAC] == "aa:bb:cc:dd:ee:ff"
 
 
 async def test_dhcp_discovery_of_something_else_aborts(

@@ -43,7 +43,7 @@
           "request_status": "Küsi vaikivalt seadmelt olekut"
         },
         "data_description": {
-          "request_status": "Seade saadab oma oleku ainult siis, kui midagi muutub. Kui varsti pärast Home Assistanti ühendumist ühtegi ei saabu, küsitakse seda. Ainus viis küsida on lasta seadmel otsida Philipsi serveritest uut püsivara; kunagi pole nähtud, et värskendus ise paigalduks."
+          "request_status": "Seade saadab oma oleku ainult siis, kui midagi muutub. Kui varsti pärast Home Assistanti ühendumist või hiljem 10 minuti jooksul ühtegi ei saabu, küsitakse seda. Ainus viis küsida on lasta seadmel otsida Philipsi serveritest uut püsivara; kunagi pole nähtud, et värskendus ise paigalduks."
         }
       }
     }

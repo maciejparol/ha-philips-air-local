@@ -43,7 +43,7 @@
           "request_status": "Een stil apparaat om zijn status vragen"
         },
         "data_description": {
-          "request_status": "Het apparaat stuurt zijn status alleen als er iets verandert. Komt er kort nadat Home Assistant verbinding maakt geen binnen, dan wordt erom gevraagd. Dat kan alleen door het apparaat op de servers van Philips naar nieuwe firmware te laten zoeken; een update die zichzelf installeerde is nooit gezien."
+          "request_status": "Het apparaat stuurt zijn status alleen als er iets verandert. Komt er kort nadat Home Assistant verbinding maakt, of later 10 minuten lang, geen binnen, dan wordt erom gevraagd. Dat kan alleen door het apparaat op de servers van Philips naar nieuwe firmware te laten zoeken; een update die zichzelf installeerde is nooit gezien."
         }
       }
     }

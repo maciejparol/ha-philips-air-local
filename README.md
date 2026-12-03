@@ -99,9 +99,28 @@ Tested on real hardware:
 | AC4220/12 | air purifier | 0.2.3 |
 | HU5710/00 | humidifier | 0.4.7 |
 
-Home Assistant finds these on your network by the MAC prefix of their
-Wi-Fi module (C8:93:46 and D0:BA:E4, both MXCHIP) and asks before adding
-them; any other device is added by its address.
+Described from the statuses their owners shared in issues of
+[kongo09/philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap)
+and [tinkerologie/ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier),
+and for the HU1509 from what [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus)
+writes to it; [models.py](lib/src/aiophilipsair/models.py) names each issue. Not tested here: their
+diagnostics say `"verified": false`, and word that one works, or does not,
+is welcome:
+
+| Model | Kind | Firmware | Same as |
+| --- | --- | --- | --- |
+| AC0950/80, AC0951/13 | air purifier | 0.3.3 | |
+| AC2210/10, AC2220/10, AC2221/13 | air purifier | 0.2.1, 0.2.3 | |
+| AC3220/10 | air purifier | 0.1.9 | AC4220, without gas sensor |
+| AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 |
+| HU1509/00, HU1510 | humidifier | 0.3.9 | |
+| HU4209/00 | humidifier | 0.7.1, 0.7.7 | |
+
+Home Assistant finds these devices on your network by their Wi-Fi
+module, made by MXCHIP (by any of its MAC prefixes, or a host name starting
+with `mxchip`), and asks before adding them; any other device is added by
+its address. Once it has seen a device on the network, it finds it again by
+its MAC address at a new IP address, however the device was added.
 
 Other devices of the same generation (their Wi-Fi version starts with
 `AWS_Philips_AIR`, and their status uses keys such as `D03102`) are added
@@ -112,6 +131,11 @@ and a place frees itself only minutes after a connection ends. When one
 answers but sends no status, **Settings → Repairs** says so; close the
 other integrations, apps or Home Assistant instances that reach it on the
 local network, such as an older Philips integration.
+
+A device that sent its status and then says nothing for 10 minutes is
+asked for it again: an AC4220 once stopped sending it for over an hour
+until asked. If it stays silent, its entities become unavailable rather
+than show values no longer known to be true, and Repairs says so too.
 
 ## Repository
 

@@ -102,12 +102,12 @@ class PhilipsAirFan(PhilipsAirEntity, FanEntity):
         **kwargs: Any,
     ) -> None:
         """Start, optionally at a speed or with a preset."""
-        values: dict[str, ControlValue] = {Key.POWER: 1}
         if preset_mode is not None:
-            values[Key.MODE] = self._modes[preset_mode]
+            await self._run(self._modes[preset_mode])
         elif percentage is not None and percentage > 0 and self._speeds:
-            values[Key.MODE] = self._speed_for(percentage)
-        await device_command(self.coordinator, values)
+            await self._run(self._speed_for(percentage))
+        else:
+            await device_command(self.coordinator, {Key.POWER: 1})
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Stop."""
@@ -118,15 +118,23 @@ class PhilipsAirFan(PhilipsAirEntity, FanEntity):
         if percentage == 0:
             await self.async_turn_off()
             return
-        await device_command(
-            self.coordinator, {Key.POWER: 1, Key.MODE: self._speed_for(percentage)}
-        )
+        await self._run(self._speed_for(percentage))
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         """Run with a preset."""
-        await device_command(
-            self.coordinator, {Key.POWER: 1, Key.MODE: self._modes[preset_mode]}
-        )
+        await self._run(self._modes[preset_mode])
+
+    async def _run(self, mode: int) -> None:
+        """Run in a preset or at a speed, switching the purifier on if off.
+
+        The power goes along only then: an AC4220 beeps for every command
+        that carries it, even when on already, and for none that changes
+        only its preset or speed.
+        """
+        values: dict[str, ControlValue] = {Key.MODE: mode}
+        if not self.is_on:
+            values = {Key.POWER: 1, **values}
+        await device_command(self.coordinator, values)
 
     def _speed_for(self, percentage: int) -> int:
         step = round(percentage_to_ranged_value((1, len(self._speeds)), percentage))

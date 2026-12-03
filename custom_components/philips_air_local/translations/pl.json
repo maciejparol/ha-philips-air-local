@@ -43,7 +43,7 @@
           "request_status": "Proś milczące urządzenie o status"
         },
         "data_description": {
-          "request_status": "Urządzenie wysyła status tylko wtedy, gdy coś się zmieni. Jeśli krótko po połączeniu z Home Assistant żaden nie nadejdzie, poproś o niego. Jedyny sposób to polecić urządzeniu sprawdzenie nowego oprogramowania na serwerach Philips; nie zaobserwowano, by aktualizacja instalowała się sama."
+          "request_status": "Urządzenie wysyła status tylko wtedy, gdy coś się zmieni. Jeśli krótko po połączeniu z Home Assistant albo później przez 10 minut żaden nie nadejdzie, poproś o niego. Jedyny sposób to polecić urządzeniu sprawdzenie nowego oprogramowania na serwerach Philips; nie zaobserwowano, by aktualizacja instalowała się sama."
         }
       }
     }

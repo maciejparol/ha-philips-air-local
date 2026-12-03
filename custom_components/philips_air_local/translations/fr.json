@@ -43,7 +43,7 @@
           "request_status": "Demander son état à un appareil silencieux"
         },
         "data_description": {
-          "request_status": "L'appareil n'envoie son état que lorsque quelque chose change. Si aucun n'arrive peu après la connexion de Home Assistant, il est demandé. La seule façon de le demander est de faire rechercher à l'appareil un nouveau micrologiciel sur les serveurs de Philips ; on n'a jamais vu de mise à jour s'installer d'elle-même."
+          "request_status": "L'appareil n'envoie son état que lorsque quelque chose change. Si aucun n'arrive peu après la connexion de Home Assistant, ou pendant 10 minutes par la suite, il est demandé. La seule façon de le demander est de faire rechercher à l'appareil un nouveau micrologiciel sur les serveurs de Philips ; on n'a jamais vu de mise à jour s'installer d'elle-même."
         }
       }
     }

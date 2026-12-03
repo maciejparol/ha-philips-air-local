@@ -43,7 +43,7 @@
           "request_status": "Prašyti tylaus įrenginio būsenos"
         },
         "data_description": {
-          "request_status": "Įrenginys siunčia savo būseną tik tada, kai kas nors pasikeičia. Jei netrukus po Home Assistant prisijungimo jos negaunama, jos paprašoma. Vienintelis būdas paprašyti – liepti įrenginiui ieškoti naujos programinės aparatinės įrangos Philips serveriuose; niekada nepastebėta, kad naujinys įsidiegtų pats."
+          "request_status": "Įrenginys siunčia savo būseną tik tada, kai kas nors pasikeičia. Jei netrukus po Home Assistant prisijungimo arba vėliau 10 minučių jos negaunama, jos paprašoma. Vienintelis būdas paprašyti – liepti įrenginiui ieškoti naujos programinės aparatinės įrangos Philips serveriuose; niekada nepastebėta, kad naujinys įsidiegtų pats."
         }
       }
     }

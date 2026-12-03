@@ -1,9 +1,11 @@
 """Setting up and unloading an entry."""
 
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import CONF_HOST, CONF_MAC
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, issue_registry as ir
 import pytest
+from pytest_homeassistant.common import MockConfigEntry
 
 from aiophilipsair import device as device_module
 from custom_components.philips_air_local.const import CONF_REQUEST_STATUS, DOMAIN
@@ -36,6 +38,7 @@ async def test_set_up_and_unload(
     assert device.model_id == "AC4220/12"
     assert device.sw_version == "0.2.3"
     assert device.hw_version == "AWS_Philips_AIR_Combo@86"
+    assert device.connections == set()  # added by its address
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
@@ -45,6 +48,29 @@ async def test_set_up_and_unload(
     fan = hass.states.get("fan.test")
     assert fan is not None
     assert fan.state == "unavailable"
+
+
+async def test_a_device_found_on_the_network_has_its_mac_address(
+    hass: HomeAssistant,
+    purifier: FakeDevice,
+    device_registry: dr.DeviceRegistry,
+    unload_all: None,
+) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=PURIFIER_ID,
+        title="Device",
+        data={CONF_HOST: PURIFIER_HOST, CONF_MAC: "c8:93:46:aa:bb:cc"},
+    )
+    await set_up(hass, entry)
+    await until(lambda: hass.states.get("fan.test") is not None)
+
+    # Home Assistant's DHCP watcher finds it by this at a new address.
+    device = device_registry.async_get_device_by_connection(
+        (dr.CONNECTION_NETWORK_MAC, "c8:93:46:aa:bb:cc"), entry.entry_id
+    )
+    assert device is not None
+    assert device.identifiers == {(DOMAIN, PURIFIER_ID)}
 
 
 async def test_a_silent_address_is_retried(
@@ -99,6 +125,42 @@ async def test_a_status_kept_from_us_is_a_repair_until_it_comes(
     purifier.change(D03221=9)
     await until(lambda: issues.async_get_issue(DOMAIN, issue_id) is None)
     assert hass.states.get("fan.test") is not None
+
+
+async def test_a_device_that_falls_silent_is_unavailable_until_it_speaks(
+    hass: HomeAssistant,
+    purifier: FakeDevice,
+    unload_all: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(device_module, "SILENCE_LIMIT", 0.4)
+    monkeypatch.setattr(device_module, "STATUS_OVERDUE_AFTER", 0.4)
+    entry = entry_for(PURIFIER_HOST, PURIFIER_ID)
+    issue_id = f"no_status_{entry.entry_id}"
+    issues = ir.async_get(hass)
+    await set_up(hass, entry)
+
+    def fan() -> str | None:
+        state = hass.states.get("fan.test")
+        return None if state is None else state.state
+
+    await until(lambda: fan() == "on")
+
+    # It stops pushing to anyone and stays silent though asked.
+    purifier.ignore_registrations = 1_000
+    purifier.observers.clear()
+    await until(lambda: fan() == "unavailable", seconds=3)
+    assert issues.async_get_issue(DOMAIN, issue_id) is not None
+    # The way to ask by hand stays.
+    button = hass.states.get("button.test_request_status")
+    assert button is not None
+    assert button.state != "unavailable"
+
+    purifier.ignore_registrations = 0
+    await until(lambda: purifier.observers)
+    purifier.change(D03221=9)
+    await until(lambda: fan() == "on")
+    assert issues.async_get_issue(DOMAIN, issue_id) is None
 
 
 async def test_unloading_takes_the_repair_away(

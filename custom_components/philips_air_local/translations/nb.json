@@ -43,7 +43,7 @@
           "request_status": "Be en taus enhet om statusen"
         },
         "data_description": {
-          "request_status": "Enheten sender statusen sin bare når noe endres. Kommer ingen kort tid etter at Home Assistant har koblet til, blir den etterspurt. Den eneste måten å be om den på er å få enheten til å se etter ny fastvare på Philips' servere; ingen oppdatering er noen gang sett å installere seg selv."
+          "request_status": "Enheten sender statusen sin bare når noe endres. Kommer ingen kort tid etter at Home Assistant har koblet til, eller senere på 10 minutter, blir den etterspurt. Den eneste måten å be om den på er å få enheten til å se etter ny fastvare på Philips' servere; ingen oppdatering er noen gang sett å installere seg selv."
         }
       }
     }

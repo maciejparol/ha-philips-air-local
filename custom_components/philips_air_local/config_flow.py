@@ -8,8 +8,9 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     OptionsFlowWithReload,
 )
-from homeassistant.const import CONF_HOST
+from homeassistant.const import CONF_HOST, CONF_MAC
 from homeassistant.core import callback
+from homeassistant.helpers.device_registry import format_mac
 from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 import probatio
 
@@ -39,6 +40,7 @@ class PhilipsAirConfigFlow(ConfigFlow, domain=DOMAIN):
     def __init__(self) -> None:
         """Start with nothing found."""
         self._host: str | None = None
+        self._mac: str | None = None
         self._info: DeviceInfo | None = None
 
     @staticmethod
@@ -73,15 +75,20 @@ class PhilipsAirConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_dhcp(
         self, discovery_info: DhcpServiceInfo
     ) -> ConfigFlowResult:
-        """Check a device found on the network, then offer to add it."""
-        host = discovery_info.ip
+        """Check a device found on the network, then offer to add it.
+
+        Its MAC address is kept, a device added by its address included: on
+        the device page it lets Home Assistant find the device again at any
+        new address, whatever names or prefixes the manifest matches.
+        """
+        host, mac = discovery_info.ip, format_mac(discovery_info.macaddress)
         try:
             info = await identify(host)
         except PhilipsAirError:
             return self.async_abort(reason="not_philips_air")
         await self.async_set_unique_id(info.device_id)
-        self._abort_if_unique_id_configured(updates={CONF_HOST: host})
-        self._host, self._info = host, info
+        self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_MAC: mac})
+        self._host, self._mac, self._info = host, mac, info
         self.context["title_placeholders"] = {"name": title_for(info)}
         return await self.async_step_confirm()
 
@@ -93,7 +100,8 @@ class PhilipsAirConfigFlow(ConfigFlow, domain=DOMAIN):
         assert self._info is not None  # noqa: S101
         if user_input is not None:
             return self.async_create_entry(
-                title=title_for(self._info), data={CONF_HOST: self._host}
+                title=title_for(self._info),
+                data={CONF_HOST: self._host, CONF_MAC: self._mac},
             )
         self._set_confirm_only()
         return self.async_show_form(

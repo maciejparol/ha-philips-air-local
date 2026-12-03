@@ -43,7 +43,7 @@
           "request_status": "Kërkoji gjendjen një pajisjeje të heshtur"
         },
         "data_description": {
-          "request_status": "Pajisja e dërgon gjendjen vetëm kur ndryshon diçka. Nëse nuk vjen asnjë pak pas lidhjes së Home Assistant, ajo kërkohet. Mënyra e vetme për ta kërkuar është që pajisja të kërkojë firmware të ri në serverët e Philips; asnjëherë nuk është parë që një përditësim të instalohet vetë."
+          "request_status": "Pajisja e dërgon gjendjen vetëm kur ndryshon diçka. Nëse nuk vjen asnjë pak pas lidhjes së Home Assistant, ose më vonë për 10 minuta, ajo kërkohet. Mënyra e vetme për ta kërkuar është që pajisja të kërkojë firmware të ri në serverët e Philips; asnjëherë nuk është parë që një përditësim të instalohet vetë."
         }
       }
     }

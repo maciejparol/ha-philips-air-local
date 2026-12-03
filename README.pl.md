@@ -103,9 +103,28 @@ Sprawdzone na prawdziwym sprzęcie:
 | AC4220/12 | oczyszczacz | 0.2.3 |
 | HU5710/00 | nawilżacz | 0.4.7 |
 
-Home Assistant sam znajduje je w sieci po prefiksie MAC modułu Wi-Fi
-(C8:93:46 i D0:BA:E4, oba MXCHIP) i pyta, czy je dodać; każde inne
-urządzenie dodasz po adresie.
+Opisane na podstawie statusów, które ich właściciele udostępnili
+w zgłoszeniach [kongo09/philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap)
+i [tinkerologie/ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier),
+a HU1509 także na podstawie tego, co zapisuje do niego [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus);
+[models.py](lib/src/aiophilipsair/models.py) wskazuje każde zgłoszenie. Niesprawdzone tutaj: ich
+diagnostyka mówi `"verified": false`, a każda wiadomość, że działają albo
+nie działają, się przyda:
+
+| Model | Rodzaj | Firmware | Taki sam jak |
+| --- | --- | --- | --- |
+| AC0950/80, AC0951/13 | oczyszczacz | 0.3.3 | |
+| AC2210/10, AC2220/10, AC2221/13 | oczyszczacz | 0.2.1, 0.2.3 | |
+| AC3220/10 | oczyszczacz | 0.1.9 | AC4220, bez czujnika gazu |
+| AC4221/11 | oczyszczacz | 0.1.9, 0.2.3 | AC4220 |
+| HU1509/00, HU1510 | nawilżacz | 0.3.9 | |
+| HU4209/00 | nawilżacz | 0.7.1, 0.7.7 | |
+
+Home Assistant sam znajduje te urządzenia w sieci po ich module Wi-Fi
+firmy MXCHIP (po dowolnym z jej prefiksów MAC albo nazwie hosta
+zaczynającej się od `mxchip`) i pyta, czy je dodać; każde inne urządzenie
+dodasz po adresie. Gdy raz zobaczy urządzenie w sieci, rozpozna je po
+adresie MAC także pod nowym IP, niezależnie od tego, jak zostało dodane.
 
 Inne urządzenia tej generacji (wersja Wi-Fi zaczyna się od
 `AWS_Philips_AIR`, a status ma klucze w rodzaju `D03102`) dodajemy na
@@ -117,6 +136,12 @@ urządzenie odpowiada, ale nie przysyła statusu, mówią o tym **Ustawienia →
 Naprawy**; zamknij wtedy inne integracje, aplikacje lub instancje Home
 Assistant, które łączą się z nim w sieci lokalnej, na przykład starszą
 integrację Philipsa.
+
+Urządzenie, które wysłało status, a potem milczy przez 10 minut, jest
+o niego proszone ponownie: AC4220 raz przestał go wysyłać na ponad
+godzinę, dopóki go o to nie poproszono. Jeśli nadal milczy, jego encje
+stają się niedostępne, zamiast pokazywać wartości, których nie da się już
+uznać za aktualne, i mówią o tym też Naprawy.
 
 ## Znaki towarowe
 
