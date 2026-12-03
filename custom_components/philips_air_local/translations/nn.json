@@ -64,6 +64,13 @@
           "on": "Ufullstendig"
         }
       },
+      "water_shutdown": {
+        "name": "Avslåing ved vassmangel",
+        "state": {
+          "off": "OK",
+          "on": "Aktiv"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

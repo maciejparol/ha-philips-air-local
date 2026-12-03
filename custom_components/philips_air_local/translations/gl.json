@@ -64,6 +64,13 @@
           "on": "Incompleta"
         }
       },
+      "water_shutdown": {
+        "name": "Apagado por falta de auga",
+        "state": {
+          "off": "OK",
+          "on": "Activo"
+        }
+      },
       "filter": {
         "name": "Filtro",
         "state": {

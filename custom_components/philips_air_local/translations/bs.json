@@ -64,6 +64,13 @@
           "on": "Nepotpuno"
         }
       },
+      "water_shutdown": {
+        "name": "Isključivanje zbog nedostatka vode",
+        "state": {
+          "off": "U redu",
+          "on": "Aktivno"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

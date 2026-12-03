@@ -64,6 +64,13 @@
           "on": "Incomplete"
         }
       },
+      "water_shutdown": {
+        "name": "No-water shutdown",
+        "state": {
+          "off": "OK",
+          "on": "Active"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

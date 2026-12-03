@@ -40,11 +40,15 @@ class ErrorFlag(IntFlag):
 
     Measured on an HU5710: an empty water tank set 0xC100 and a removed
     cover 0xC400; each went back to 0 once fixed, and the fan stood still
-    while it lasted.
+    while it lasted. Left without water long enough, it switched itself off
+    and added bit 11 (0xC900). That bit stayed after the tank was filled
+    (0xC800) and went only when the device was switched on again.
     """
 
     WATER_TANK_EMPTY = 1 << 8
     NOT_ASSEMBLED = 1 << 10  # the Air+ app: "not fully assembled"
+    # The Air+ app: "turned off to save energy because of lack of water".
+    OFF_FOR_LACK_OF_WATER = 1 << 11
     # Bits 14 and 15 came and went together with every fault seen so far;
     # what each says on its own is not known.
     FAULT_BIT_14 = 1 << 14

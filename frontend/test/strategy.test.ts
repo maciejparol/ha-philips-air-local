@@ -247,6 +247,7 @@ describe("humidifier page", () => {
       "sensor.humidifier_fan_speed",
       "binary_sensor.humidifier_water_tank",
       "binary_sensor.humidifier_assembly",
+      "binary_sensor.humidifier_water_shutdown",
     ]);
   });
 
@@ -387,6 +388,7 @@ describe("overview", () => {
         badges: [
           "binary_sensor.humidifier_water_tank",
           "binary_sensor.humidifier_assembly",
+          "binary_sensor.humidifier_water_shutdown",
           "binary_sensor.humidifier_filter_cleaning",
         ].map((entity) => ({
           type: "entity",

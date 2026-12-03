@@ -64,6 +64,13 @@
           "on": "Puutteellinen"
         }
       },
+      "water_shutdown": {
+        "name": "Sammutus vedenpuutteen vuoksi",
+        "state": {
+          "off": "OK",
+          "on": "Aktiivinen"
+        }
+      },
       "filter": {
         "name": "Suodatin",
         "state": {

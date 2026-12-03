@@ -64,6 +64,13 @@
           "on": "Neužbaigtas"
         }
       },
+      "water_shutdown": {
+        "name": "Išjungimas dėl vandens trūkumo",
+        "state": {
+          "off": "Gerai",
+          "on": "Aktyvus"
+        }
+      },
       "filter": {
         "name": "Filtras",
         "state": {

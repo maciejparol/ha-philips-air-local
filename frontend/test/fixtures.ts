@@ -124,6 +124,11 @@ const SPECS: Record<string, Spec> = {
     tk: "assembly",
     deviceClass: "problem",
   },
+  "binary_sensor.humidifier_water_shutdown": {
+    device: "h1",
+    tk: "water_shutdown",
+    deviceClass: "problem",
+  },
   "sensor.humidifier_filter_cleaning": {
     device: "h1",
     tk: "filter_cleaning",

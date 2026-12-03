@@ -64,6 +64,13 @@
           "on": "Unvollständig"
         }
       },
+      "water_shutdown": {
+        "name": "Abschaltung bei Wassermangel",
+        "state": {
+          "off": "OK",
+          "on": "Aktiv"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

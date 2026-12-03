@@ -68,6 +68,14 @@ BINARY_SENSORS: tuple[PhilipsAirBinarySensorDescription, ...] = (
         is_on_fn=_error_flag(ErrorFlag.NOT_ASSEMBLED),
     ),
     PhilipsAirBinarySensorDescription(
+        # It stays switched off after the tank is filled, until switched on.
+        key="water_shutdown",
+        translation_key="water_shutdown",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        exists_fn=_humidifier_errors,
+        is_on_fn=_error_flag(ErrorFlag.OFF_FOR_LACK_OF_WATER),
+    ),
+    PhilipsAirBinarySensorDescription(
         key="filter",
         translation_key="filter",
         device_class=BinarySensorDeviceClass.PROBLEM,

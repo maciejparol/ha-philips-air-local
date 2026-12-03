@@ -64,6 +64,13 @@
           "on": "Osatu gabea"
         }
       },
+      "water_shutdown": {
+        "name": "Ur faltagatiko itzaltzea",
+        "state": {
+          "off": "Ondo",
+          "on": "Aktibo"
+        }
+      },
       "filter": {
         "name": "Iragazkia",
         "state": {

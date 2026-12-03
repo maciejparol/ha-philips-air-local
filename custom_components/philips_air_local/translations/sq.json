@@ -64,6 +64,13 @@
           "on": "I paplotë"
         }
       },
+      "water_shutdown": {
+        "name": "Fikje për mungesë uji",
+        "state": {
+          "off": "Në rregull",
+          "on": "Aktive"
+        }
+      },
       "filter": {
         "name": "Filtri",
         "state": {

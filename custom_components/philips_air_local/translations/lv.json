@@ -64,6 +64,13 @@
           "on": "Nepilnīga"
         }
       },
+      "water_shutdown": {
+        "name": "Izslēgšana ūdens trūkuma dēļ",
+        "state": {
+          "off": "Kārtībā",
+          "on": "Aktīva"
+        }
+      },
       "filter": {
         "name": "Filtrs",
         "state": {

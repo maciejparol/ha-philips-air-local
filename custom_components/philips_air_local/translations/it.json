@@ -64,6 +64,13 @@
           "on": "Incompleto"
         }
       },
+      "water_shutdown": {
+        "name": "Spegnimento per mancanza d'acqua",
+        "state": {
+          "off": "OK",
+          "on": "Attivo"
+        }
+      },
       "filter": {
         "name": "Filtro",
         "state": {

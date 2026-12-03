@@ -56,6 +56,7 @@ async def test_purifier_sensors(
     assert state(hass, "binary_sensor.test_filter") == "off"
     assert state(hass, "binary_sensor.test_pre_filter") == "off"
     assert hass.states.get("binary_sensor.test_water_tank") is None
+    assert hass.states.get("binary_sensor.test_no_water_shutdown") is None
     assert hass.states.get("sensor.test_filter_cleaning") is None
     assert hass.states.get("binary_sensor.test_filter_cleaning") is None
 
@@ -269,6 +270,34 @@ async def test_humidifier_stops_when_not_assembled(
 
     humidifier_entry.change(D03240=0)
     await until(lambda: state(hass, "binary_sensor.humidifier_assembly") == "off")
+    assert attribute(hass, "humidifier.humidifier", "action") == "humidifying"
+
+
+async def test_humidifier_stays_off_after_running_dry(
+    hass: HomeAssistant, humidifier_entry: FakeDevice
+) -> None:
+    shutdown = "binary_sensor.humidifier_no_water_shutdown"
+    assert state(hass, shutdown) == "off"
+
+    # What the HU5710 sent once it had switched itself off without water.
+    humidifier_entry.change(D03240=-14080, D03102=0)
+    await until(lambda: state(hass, shutdown) == "on")
+    assert state(hass, "binary_sensor.humidifier_water_tank") == "on"
+    assert state(hass, "binary_sensor.humidifier_unknown_error") == "off"
+    assert attribute(hass, "humidifier.humidifier", "action") == "off"
+
+    # Its tank lifted out and filled, then put back: water, but still off.
+    humidifier_entry.change(D03240=-13312)
+    await until(lambda: state(hass, "binary_sensor.humidifier_assembly") == "on")
+    assert state(hass, "binary_sensor.humidifier_water_tank") == "off"
+    assert state(hass, shutdown) == "on"
+    humidifier_entry.change(D03240=-14336)
+    await until(lambda: state(hass, "binary_sensor.humidifier_assembly") == "off")
+    assert state(hass, shutdown) == "on"
+
+    # Switched on again.
+    humidifier_entry.change(D03240=0, D03102=1)
+    await until(lambda: state(hass, shutdown) == "off")
     assert attribute(hass, "humidifier.humidifier", "action") == "humidifying"
 
 

@@ -64,6 +64,13 @@
           "on": "Neamhiomlán"
         }
       },
+      "water_shutdown": {
+        "name": "Múchadh de bharr easpa uisce",
+        "state": {
+          "off": "Ceart go leor",
+          "on": "Gníomhach"
+        }
+      },
       "filter": {
         "name": "Scagaire",
         "state": {

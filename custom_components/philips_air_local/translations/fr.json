@@ -64,6 +64,13 @@
           "on": "Incomplet"
         }
       },
+      "water_shutdown": {
+        "name": "Arrêt par manque d'eau",
+        "state": {
+          "off": "OK",
+          "on": "Actif"
+        }
+      },
       "filter": {
         "name": "Filtre",
         "state": {
