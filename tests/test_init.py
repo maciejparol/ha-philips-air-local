@@ -1,9 +1,11 @@
 """Setting up and unloading an entry."""
 
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.const import CONF_HOST, CONF_MAC
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, issue_registry as ir
 import pytest
+from pytest_homeassistant.common import MockConfigEntry
 
 from aiophilipsair import device as device_module
 from custom_components.philips_air_local.const import CONF_REQUEST_STATUS, DOMAIN
@@ -36,6 +38,7 @@ async def test_set_up_and_unload(
     assert device.model_id == "AC4220/12"
     assert device.sw_version == "0.2.3"
     assert device.hw_version == "AWS_Philips_AIR_Combo@86"
+    assert device.connections == set()  # added by its address
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
@@ -45,6 +48,29 @@ async def test_set_up_and_unload(
     fan = hass.states.get("fan.test")
     assert fan is not None
     assert fan.state == "unavailable"
+
+
+async def test_a_device_found_on_the_network_has_its_mac_address(
+    hass: HomeAssistant,
+    purifier: FakeDevice,
+    device_registry: dr.DeviceRegistry,
+    unload_all: None,
+) -> None:
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=PURIFIER_ID,
+        title="Device",
+        data={CONF_HOST: PURIFIER_HOST, CONF_MAC: "c8:93:46:aa:bb:cc"},
+    )
+    await set_up(hass, entry)
+    await until(lambda: hass.states.get("fan.test") is not None)
+
+    # Home Assistant's DHCP watcher finds it by this at a new address.
+    device = device_registry.async_get_device_by_connection(
+        (dr.CONNECTION_NETWORK_MAC, "c8:93:46:aa:bb:cc"), entry.entry_id
+    )
+    assert device is not None
+    assert device.identifiers == {(DOMAIN, PURIFIER_ID)}
 
 
 async def test_a_silent_address_is_retried(

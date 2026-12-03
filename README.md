@@ -99,10 +99,6 @@ Tested on real hardware:
 | AC4220/12 | air purifier | 0.2.3 |
 | HU5710/00 | humidifier | 0.4.7 |
 
-Home Assistant finds these on your network by the MAC prefix of their
-Wi-Fi module (C8:93:46 and D0:BA:E4, both MXCHIP) and asks before adding
-them; any other device is added by its address.
-
 Described from the statuses their owners shared, not tested here; their
 diagnostics say `"verified": false`, and word that one works, or does not,
 is welcome:
@@ -115,6 +111,12 @@ is welcome:
 | AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
 | HU1509/00, HU1510 | humidifier | 0.3.9 | | kongo09/philips-airpurifier-coap [#200](https://github.com/kongo09/philips-airpurifier-coap/issues/200), [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus) |
 | HU4209/00 | humidifier | 0.7.1, 0.7.7 | | kongo09/philips-airpurifier-coap [#353](https://github.com/kongo09/philips-airpurifier-coap/issues/353), tinkerologie/ha-philips-airpurifier [#62](https://github.com/tinkerologie/ha-philips-airpurifier/issues/62) |
+
+Home Assistant finds these devices on your network by their Wi-Fi
+module, made by MXCHIP (by any of its MAC prefixes, or a host name starting
+with `mxchip`), and asks before adding them; any other device is added by
+its address. Once it has seen a device on the network, it finds it again by
+its MAC address at a new IP address, however the device was added.
 
 Other devices of the same generation (their Wi-Fi version starts with
 `AWS_Philips_AIR`, and their status uses keys such as `D03102`) are added

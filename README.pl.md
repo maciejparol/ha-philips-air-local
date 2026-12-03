@@ -103,10 +103,6 @@ Sprawdzone na prawdziwym sprzęcie:
 | AC4220/12 | oczyszczacz | 0.2.3 |
 | HU5710/00 | nawilżacz | 0.4.7 |
 
-Home Assistant sam znajduje je w sieci po prefiksie MAC modułu Wi-Fi
-(C8:93:46 i D0:BA:E4, oba MXCHIP) i pyta, czy je dodać; każde inne
-urządzenie dodasz po adresie.
-
 Opisane na podstawie statusów udostępnionych przez ich właścicieli, ale
 niesprawdzone tutaj; ich diagnostyka mówi `"verified": false`, a każda
 wiadomość, że działają albo nie działają, się przyda:
@@ -119,6 +115,12 @@ wiadomość, że działają albo nie działają, się przyda:
 | AC4221/11 | oczyszczacz | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
 | HU1509/00, HU1510 | nawilżacz | 0.3.9 | | kongo09/philips-airpurifier-coap [#200](https://github.com/kongo09/philips-airpurifier-coap/issues/200), [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus) |
 | HU4209/00 | nawilżacz | 0.7.1, 0.7.7 | | kongo09/philips-airpurifier-coap [#353](https://github.com/kongo09/philips-airpurifier-coap/issues/353), tinkerologie/ha-philips-airpurifier [#62](https://github.com/tinkerologie/ha-philips-airpurifier/issues/62) |
+
+Home Assistant sam znajduje te urządzenia w sieci po ich module Wi-Fi
+firmy MXCHIP (po dowolnym z jej prefiksów MAC albo nazwie hosta
+zaczynającej się od `mxchip`) i pyta, czy je dodać; każde inne urządzenie
+dodasz po adresie. Gdy raz zobaczy urządzenie w sieci, rozpozna je po
+adresie MAC także pod nowym IP, niezależnie od tego, jak zostało dodane.
 
 Inne urządzenia tej generacji (wersja Wi-Fi zaczyna się od
 `AWS_Philips_AIR`, a status ma klucze w rodzaju `D03102`) dodajemy na

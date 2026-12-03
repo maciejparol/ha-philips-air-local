@@ -3,8 +3,9 @@
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
+from homeassistant.const import CONF_MAC
 from homeassistant.core import callback
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.entity import Entity, EntityDescription
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -30,8 +31,10 @@ class PhilipsAirEntity(CoordinatorEntity[PhilipsAirCoordinator]):
         assert info is not None  # noqa: S101 - the device is started before any entity
         self._attr_unique_id = f"{info.device_id}-{description.key}"
         status = coordinator.data
+        mac = coordinator.config_entry.data.get(CONF_MAC)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, info.device_id)},
+            connections={(CONNECTION_NETWORK_MAC, mac)} if mac else set(),
             manufacturer=MANUFACTURER,
             model=info.model.split("/", 1)[0] or None,
             model_id=info.model or None,

@@ -13,10 +13,34 @@
   ],
   "dhcp": [
     {
+      "macaddress": "047863*"
+    },
+    {
+      "macaddress": "6879C4*"
+    },
+    {
+      "macaddress": "80A036*"
+    },
+    {
+      "macaddress": "849DC2*"
+    },
+    {
+      "macaddress": "88A68D*"
+    },
+    {
+      "macaddress": "B0F893*"
+    },
+    {
       "macaddress": "C89346*"
     },
     {
       "macaddress": "D0BAE4*"
+    },
+    {
+      "hostname": "mxchip*"
+    },
+    {
+      "registered_devices": true
     }
   ],
   "documentation": "https://github.com/maciejparol/ha-philips-air-local",
