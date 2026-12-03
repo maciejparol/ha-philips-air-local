@@ -15,6 +15,12 @@ from aiophilipsair.models import TIMER_HOURS
         ("ac4220/10", DeviceKind.PURIFIER),
         ("AC4220", DeviceKind.PURIFIER),
         ("AC4221/11", DeviceKind.PURIFIER),
+        ("AC0950/80", DeviceKind.PURIFIER),
+        ("AC0951/13", DeviceKind.PURIFIER),
+        ("AC2210/10", DeviceKind.PURIFIER),
+        ("AC2220/10", DeviceKind.PURIFIER),
+        ("AC2221/13", DeviceKind.PURIFIER),
+        ("AC3220/10", DeviceKind.PURIFIER),
         ("HU5710/00", DeviceKind.HUMIDIFIER),
         ("HU1509/00", DeviceKind.HUMIDIFIER),
         ("HU1510/00", DeviceKind.HUMIDIFIER),
@@ -42,6 +48,9 @@ def test_unknown_models(model: str | None) -> None:
         ("AC4221", False),
         ("HU1509", False),
         ("HU4209", False),
+        ("AC0950", False),
+        ("AC2210", False),
+        ("AC3220", False),
     ],
 )
 def test_verified_models(model: str, verified: bool) -> None:
@@ -86,6 +95,9 @@ def test_timer_hours() -> None:
         ("HU5710", 3, 3),
         ("HU5710", 18, None),
         ("HU4209", 3, 3),
+        ("AC2210", 18, 5),  # speed 5 and turbo
+        ("AC0950", 18, 3),  # turbo, its third and fastest
+        ("AC0950", 3, None),
         ("HU1509", 1, None),  # which step each mode reports is not known
     ],
 )

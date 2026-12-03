@@ -94,6 +94,46 @@ AC4220 = ModelProfile(
 # github.com/kongo09/philips-airpurifier-coap/issues/160 and /issues/416.
 AC4221 = replace(AC4220, verified=False)
 
+# From an owner's status (kongo09/philips-airpurifier-coap issue 181: an
+# AC3220/10, firmware 0.1.9), who calls it a smaller AC4220 without the
+# gas sensor: its codename (Unicorn), keys and filter hours are the
+# AC4220's. With no gas level to switch to, what its preferred index
+# takes is not known, so it is not offered.
+AC3220 = replace(AC4220, preferred_indices=_frozen({}), verified=False)
+
+# From owners' statuses (kongo09/philips-airpurifier-coap issues 288, 306,
+# 307 and 345, tinkerologie/ha-philips-airpurifier issues 26 and 58: an
+# AC2210/10, an AC2220/10 and AC2221/13s, firmware 0.2.1 and 0.2.3), those
+# of issue 306 each taken after changing one setting in the Air+ app. Its
+# codename is Cobra. Its modes, speeds, fan steps, brightness and lamp are
+# the AC4220's; it adds the ambient light's four scenes, has no gas sensor,
+# and its filter lasts 19,200 h. Its preferred index read 1 throughout, so
+# what else it takes is not known and it is not offered.
+AC2210 = replace(
+    AC4220,
+    ambient_light_modes=_frozen({"warm": 1, "dawn": 2, "calm": 3, "breath": 4}),
+    preferred_indices=_frozen({}),
+    verified=False,
+)
+
+# From owners' statuses (kongo09/philips-airpurifier-coap issues 158, 163
+# and 230: an AC0950/80 and an AC0951/13, firmware 0.3.3), most taken after
+# changing one setting in the Air+ app. Its codename (Unicorn) and filter
+# hours are the AC4220's, but it has no manual speeds, lamp, automatic
+# brightness or Auto+. Its preferred index read 0 whichever index the app
+# showed, so it is not offered.
+AC0950 = ModelProfile(
+    kind=DeviceKind.PURIFIER,
+    modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "turbo": 18}),
+    # Sleep reported 1, medium 2 and turbo 18; auto 1 or 2.
+    fan_steps=MappingProxyType({0: 0, 1: 1, 2: 2, 18: 3}),
+    backlight=_frozen({"off": 0, "dim": 115, "bright": 123}),
+    switches=MappingProxyType(
+        {Key.CHILD_LOCK: 1, Key.BEEP: 100, Key.STANDBY_SENSORS: 1}
+    ),
+    verified=False,
+)
+
 HU5710 = ModelProfile(
     kind=DeviceKind.HUMIDIFIER,
     modes=_frozen({"auto": 0, "sleep": 17, "medium": 19, "high": 65}),
@@ -166,6 +206,12 @@ HU4209 = ModelProfile(
 # By model, without the regional suffix after the slash.
 PROFILES: Mapping[str, ModelProfile] = MappingProxyType(
     {
+        "AC0950": AC0950,
+        "AC0951": AC0950,
+        "AC2210": AC2210,
+        "AC2220": AC2210,
+        "AC2221": AC2210,
+        "AC3220": AC3220,
         "AC4220": AC4220,
         "AC4221": AC4221,
         "HU1509": HU1509,

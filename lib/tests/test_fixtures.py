@@ -11,6 +11,9 @@ FIXTURES = Path(__file__).parent / "fixtures" / "status"
 @pytest.mark.parametrize(
     ("fixture", "model"),
     [
+        ("ac0951_13.json", "AC0951/13"),
+        ("ac2210_10.json", "AC2210/10"),
+        ("ac3220_10.json", "AC3220/10"),
         ("ac4220_12.json", "AC4220/12"),
         ("ac4221_11.json", "AC4221/11"),
         ("hu1509_00.json", "HU1509/00"),

@@ -15,6 +15,8 @@ from lib.tests.helpers import load_status, until
 from .conftest import (
     HUMIDIFIER_HOST,
     HUMIDIFIER_ID,
+    PURIFIER_HOST,
+    PURIFIER_ID,
     entry_for,
     set_up,
 )
@@ -506,3 +508,75 @@ async def test_hu1509_from_an_owners_status(
         "switch.test_quickdry",
     ):
         assert hass.states.get(entity_id) is None, entity_id
+
+
+async def _purifier_from(
+    hass: HomeAssistant, network: dict[str, FakeDevice], fixture: str
+) -> FakeDevice:
+    """A purifier described from someone else's report, set up."""
+    status = load_status(fixture)
+    fake = await FakeDevice.start(
+        status,
+        info={
+            "product_id": status["ProductId"],
+            "device_id": PURIFIER_ID,
+            "name": "Test",
+            "type": status["D01S04"],
+            "modelid": status["D01S05"],
+            "swversion": "0.0.0",
+            "option": "119",
+        },
+    )
+    network[PURIFIER_HOST] = fake
+    await set_up(hass, entry_for(PURIFIER_HOST, PURIFIER_ID))
+    await until(lambda: hass.states.get("fan.test") is not None)
+    return fake
+
+
+async def test_ac2210_from_its_owners_statuses(
+    hass: HomeAssistant, network: dict[str, FakeDevice], unload_all: None
+) -> None:
+    fake = await _purifier_from(hass, network, "ac2210_10.json")
+
+    assert attribute(hass, "fan.test", "percentage_step") == 20
+    assert state(hass, "select.test_ambient_light") == "calm"
+    # 18,487 of 19,200 h and 29 of 720 h: its owner's Air+ app showed 97 and 5 %.
+    assert state(hass, "sensor.test_filter_life") == "97"
+    assert state(hass, "sensor.test_pre_filter_cleaning") == "5"
+    assert hass.states.get("select.test_display_shows") is None
+
+    await call(
+        hass, "select", "select_option", "select.test_ambient_light", option="breath"
+    )
+
+    assert _settings(fake) == [{"D03137": 4}]
+
+
+async def test_ac0950_from_its_owners_statuses(
+    hass: HomeAssistant, network: dict[str, FakeDevice], unload_all: None
+) -> None:
+    fake = await _purifier_from(hass, network, "ac0951_13.json")
+
+    assert attribute(hass, "fan.test", "preset_modes") == [
+        "auto",
+        "sleep",
+        "medium",
+        "turbo",
+    ]
+    assert attribute(hass, "fan.test", "percentage_step") is None  # no speeds
+    assert state(hass, "sensor.test_fan_speed") == "2"
+    assert attribute(hass, "select.test_display_brightness", "options") == [
+        "off",
+        "dim",
+        "bright",
+    ]
+    for entity_id in (
+        "select.test_light",
+        "select.test_display_shows",
+        "switch.test_auto_plus",
+    ):
+        assert hass.states.get(entity_id) is None, entity_id
+
+    await call(hass, "switch", "turn_off", "switch.test_beep")
+
+    assert _settings(fake) == [{"D03130": 0}]
