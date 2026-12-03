@@ -64,6 +64,13 @@
           "on": "Incompletă"
         }
       },
+      "water_shutdown": {
+        "name": "Oprire din lipsă de apă",
+        "state": {
+          "off": "OK",
+          "on": "Activă"
+        }
+      },
       "filter": {
         "name": "Filtru",
         "state": {

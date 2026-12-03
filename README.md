@@ -28,7 +28,8 @@ not only its modes, but its filters, its errors and its firmware.
   Resetting a filter resets its cleaning counter too, as a new filter is
   clean; the devices do so themselves.
 - **Errors:** every error bit as its own sensor (water tank empty, device
-  not fully assembled, …), not one opaque code.
+  not fully assembled, switched off for lack of water, …), not one opaque
+  code.
 - **Firmware:** the installed version as an update entity.
 - **Notifications:** a blueprint that tells you, in Home Assistant and on
   your phone, when a filter, the water or an error needs attention.
@@ -82,8 +83,9 @@ strategy:
 
 The [problems blueprint](blueprints/automation/philips_air_local/problems.yaml)
 tells you when a filter needs cleaning or replacing, the water tank is
-empty, the device is not fully assembled or it reports an error not known
-yet. Each problem waits among Home Assistant's notifications until it is
+empty, the device is not fully assembled, a humidifier switched itself off
+for lack of water and waits to be switched on again, or the device reports
+an error not known yet. Each problem waits among Home Assistant's notifications until it is
 solved; add actions of your own to hear about it on your phone too. The
 message is the sensor's name and state in your Home Assistant's language,
 such as "Water tank: Empty".

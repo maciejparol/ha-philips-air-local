@@ -64,6 +64,13 @@
           "on": "Ófullgerð"
         }
       },
+      "water_shutdown": {
+        "name": "Slokknun vegna vatnsskorts",
+        "state": {
+          "off": "Í lagi",
+          "on": "Virk"
+        }
+      },
       "filter": {
         "name": "Sía",
         "state": {

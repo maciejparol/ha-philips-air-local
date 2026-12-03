@@ -64,6 +64,15 @@ def test_empty_water_tank_and_the_bits_that_come_with_it() -> None:
     [
         (-15360, ErrorFlag.NOT_ASSEMBLED | FAULT, []),  # cover off, as sent
         (0xC400, ErrorFlag.NOT_ASSEMBLED | FAULT, []),
+        # An HU5710 that switched itself off without water, as sent while
+        # the tank was filled: empty, lifted out, back in, switched on.
+        (
+            -14080,
+            ErrorFlag.WATER_TANK_EMPTY | ErrorFlag.OFF_FOR_LACK_OF_WATER | FAULT,
+            [],
+        ),
+        (-13312, ErrorFlag.NOT_ASSEMBLED | ErrorFlag.OFF_FOR_LACK_OF_WATER | FAULT, []),
+        (-14336, ErrorFlag.OFF_FOR_LACK_OF_WATER | FAULT, []),
         (0x0001, ErrorFlag(0), [0]),
         (0x0000, ErrorFlag(0), []),
     ],

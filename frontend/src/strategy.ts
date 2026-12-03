@@ -74,6 +74,7 @@ const CONTROL_KEYS = new Set([
   "timer_remaining",
   "water_tank",
   "assembly",
+  "water_shutdown",
 ]);
 
 /** Shown on top of a device's page: what tells the state of the air at a glance. */
@@ -89,6 +90,7 @@ const ORDER = [
   "timer_remaining",
   "water_tank",
   "assembly",
+  "water_shutdown",
   // Air
   "air_quality",
   "pm25",

@@ -64,6 +64,13 @@
           "on": "Onvolledig"
         }
       },
+      "water_shutdown": {
+        "name": "Uitschakeling door watertekort",
+        "state": {
+          "off": "OK",
+          "on": "Actief"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

@@ -30,7 +30,8 @@ zgłasza: nie tylko tryby, ale też filtry, błędy i firmware.
   Wyzerowanie filtra zeruje też licznik jego czyszczenia, bo nowy filtr
   jest czysty; urządzenia robią to same.
 - **Błędy:** każdy bit błędu jako osobny czujnik (brak wody, urządzenie
-  niezmontowane do końca, …), a nie jeden nieczytelny kod.
+  niezmontowane do końca, wyłączenie z braku wody, …), a nie jeden
+  nieczytelny kod.
 - **Firmware:** zainstalowana wersja jako encja aktualizacji.
 - **Powiadomienia:** blueprint, który da znać w Home Assistant i na
   telefonie, gdy filtr, woda albo błąd wymaga uwagi.
@@ -85,7 +86,9 @@ strategy:
 
 [Blueprint problemów](blueprints/automation/philips_air_local/problems.yaml)
 daje znać, gdy filtr trzeba wyczyścić lub wymienić, zbiornik jest pusty,
-urządzenie nie jest w pełni zmontowane albo zgłasza nieznany jeszcze błąd.
+urządzenie nie jest w pełni zmontowane, nawilżacz sam wyłączył się z braku
+wody i czeka na ponowne włączenie albo urządzenie zgłasza nieznany jeszcze
+błąd.
 Każdy problem czeka wśród powiadomień Home Assistanta, aż zniknie; własne
 akcje dodasz, żeby dowiedzieć się o nim także na telefonie. Treścią jest
 nazwa czujnika i jego stan w języku Twojego Home Assistanta, np.

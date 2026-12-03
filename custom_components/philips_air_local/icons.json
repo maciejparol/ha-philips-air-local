@@ -6,6 +6,7 @@
       "prefilter": { "default": "mdi:dots-grid", "state": { "on": "mdi:spray-bottle" } },
       "filter_cleaning": { "default": "mdi:air-filter", "state": { "on": "mdi:spray-bottle" } },
       "assembly": { "default": "mdi:puzzle-check-outline", "state": { "on": "mdi:puzzle-remove-outline" } },
+      "water_shutdown": { "default": "mdi:power", "state": { "on": "mdi:power-sleep" } },
       "unknown_error": { "default": "mdi:alert-outline" }
     },
     "button": {

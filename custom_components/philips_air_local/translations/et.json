@@ -64,6 +64,13 @@
           "on": "Puudulik"
         }
       },
+      "water_shutdown": {
+        "name": "Väljalülitus veepuuduse tõttu",
+        "state": {
+          "off": "Korras",
+          "on": "Aktiivne"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

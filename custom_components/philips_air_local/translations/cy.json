@@ -64,6 +64,13 @@
           "on": "Anghyflawn"
         }
       },
+      "water_shutdown": {
+        "name": "Diffodd oherwydd diffyg dŵr",
+        "state": {
+          "off": "Iawn",
+          "on": "Gweithredol"
+        }
+      },
       "filter": {
         "name": "Hidlydd",
         "state": {

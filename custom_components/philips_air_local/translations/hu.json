@@ -64,6 +64,13 @@
           "on": "Hiányos"
         }
       },
+      "water_shutdown": {
+        "name": "Kikapcsolás vízhiány miatt",
+        "state": {
+          "off": "OK",
+          "on": "Aktív"
+        }
+      },
       "filter": {
         "name": "Szűrő",
         "state": {

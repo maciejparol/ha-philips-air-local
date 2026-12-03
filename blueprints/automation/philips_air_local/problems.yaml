@@ -4,9 +4,10 @@ blueprint:
   description: >-
     Tells you when a Philips air purifier or humidifier needs you: a filter
     to clean or replace, an empty water tank, a device not fully assembled,
-    or an error the integration does not know yet. Each message is the
-    problem sensor's own name and state, so it comes in the language of
-    your Home Assistant, for example "Water tank: Empty".
+    a humidifier that switched itself off for lack of water and stays off
+    until switched on again, or an error the integration does not know yet.
+    Each message is the problem sensor's own name and state, so it comes in
+    the language of your Home Assistant, for example "Water tank: Empty".
 
 
     A problem stays among Home Assistant's notifications until it is

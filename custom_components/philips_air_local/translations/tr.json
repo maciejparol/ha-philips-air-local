@@ -64,6 +64,13 @@
           "on": "Eksik"
         }
       },
+      "water_shutdown": {
+        "name": "Susuzluk nedeniyle kapanma",
+        "state": {
+          "off": "Tamam",
+          "on": "Etkin"
+        }
+      },
       "filter": {
         "name": "Filtre",
         "state": {

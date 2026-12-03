@@ -64,6 +64,13 @@
           "on": "Neúplné"
         }
       },
+      "water_shutdown": {
+        "name": "Vypnutí kvůli nedostatku vody",
+        "state": {
+          "off": "OK",
+          "on": "Aktivní"
+        }
+      },
       "filter": {
         "name": "Filtr",
         "state": {

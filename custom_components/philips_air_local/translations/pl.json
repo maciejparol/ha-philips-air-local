@@ -64,6 +64,13 @@
           "on": "Niepełny"
         }
       },
+      "water_shutdown": {
+        "name": "Wyłączenie z braku wody",
+        "state": {
+          "off": "OK",
+          "on": "Aktywne"
+        }
+      },
       "filter": {
         "name": "Filtr",
         "state": {

@@ -64,6 +64,13 @@
           "on": "Onvollstänneg"
         }
       },
+      "water_shutdown": {
+        "name": "Ausschalten wéinst Waassermangel",
+        "state": {
+          "off": "OK",
+          "on": "Aktiv"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

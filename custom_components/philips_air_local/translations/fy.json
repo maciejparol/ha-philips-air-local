@@ -64,6 +64,13 @@
           "on": "Net folslein"
         }
       },
+      "water_shutdown": {
+        "name": "Útskeakeljen troch wettertekoart",
+        "state": {
+          "off": "OK",
+          "on": "Aktyf"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

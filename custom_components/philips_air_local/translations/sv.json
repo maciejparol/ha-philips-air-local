@@ -64,6 +64,13 @@
           "on": "Ofullständig"
         }
       },
+      "water_shutdown": {
+        "name": "Avstängning vid vattenbrist",
+        "state": {
+          "off": "OK",
+          "on": "Aktiv"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {

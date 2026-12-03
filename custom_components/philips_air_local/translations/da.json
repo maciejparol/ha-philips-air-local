@@ -64,6 +64,13 @@
           "on": "Ufuldstændig"
         }
       },
+      "water_shutdown": {
+        "name": "Slukning ved vandmangel",
+        "state": {
+          "off": "OK",
+          "on": "Aktiv"
+        }
+      },
       "filter": {
         "name": "Filter",
         "state": {
