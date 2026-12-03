@@ -99,18 +99,22 @@ Tested on real hardware:
 | AC4220/12 | air purifier | 0.2.3 |
 | HU5710/00 | humidifier | 0.4.7 |
 
-Described from the statuses their owners shared, not tested here; their
+Described from the statuses their owners shared in issues of
+[kongo09/philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap)
+and [tinkerologie/ha-philips-airpurifier](https://github.com/tinkerologie/ha-philips-airpurifier),
+and for the HU1509 from what [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus)
+writes to it; [models.py](lib/src/aiophilipsair/models.py) names each issue. Not tested here: their
 diagnostics say `"verified": false`, and word that one works, or does not,
 is welcome:
 
-| Model | Kind | Firmware | Same as | Source |
-| --- | --- | --- | --- | --- |
-| AC0950/80, AC0951/13 | air purifier | 0.3.3 | | kongo09/philips-airpurifier-coap [#158](https://github.com/kongo09/philips-airpurifier-coap/issues/158), [#163](https://github.com/kongo09/philips-airpurifier-coap/issues/163), [#230](https://github.com/kongo09/philips-airpurifier-coap/issues/230) |
-| AC2210/10, AC2220/10, AC2221/13 | air purifier | 0.2.1, 0.2.3 | | kongo09/philips-airpurifier-coap [#288](https://github.com/kongo09/philips-airpurifier-coap/issues/288), [#306](https://github.com/kongo09/philips-airpurifier-coap/issues/306), [#307](https://github.com/kongo09/philips-airpurifier-coap/issues/307), [#345](https://github.com/kongo09/philips-airpurifier-coap/issues/345), tinkerologie/ha-philips-airpurifier [#26](https://github.com/tinkerologie/ha-philips-airpurifier/issues/26), [#58](https://github.com/tinkerologie/ha-philips-airpurifier/issues/58) |
-| AC3220/10 | air purifier | 0.1.9 | AC4220, without gas sensor | kongo09/philips-airpurifier-coap [#181](https://github.com/kongo09/philips-airpurifier-coap/issues/181) |
-| AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 | kongo09/philips-airpurifier-coap [#160](https://github.com/kongo09/philips-airpurifier-coap/issues/160), [#416](https://github.com/kongo09/philips-airpurifier-coap/issues/416) |
-| HU1509/00, HU1510 | humidifier | 0.3.9 | | kongo09/philips-airpurifier-coap [#200](https://github.com/kongo09/philips-airpurifier-coap/issues/200), [homebridge-philips-airplus](https://github.com/kerdofficial/homebridge-philips-airplus) |
-| HU4209/00 | humidifier | 0.7.1, 0.7.7 | | kongo09/philips-airpurifier-coap [#353](https://github.com/kongo09/philips-airpurifier-coap/issues/353), tinkerologie/ha-philips-airpurifier [#62](https://github.com/tinkerologie/ha-philips-airpurifier/issues/62) |
+| Model | Kind | Firmware | Same as |
+| --- | --- | --- | --- |
+| AC0950/80, AC0951/13 | air purifier | 0.3.3 | |
+| AC2210/10, AC2220/10, AC2221/13 | air purifier | 0.2.1, 0.2.3 | |
+| AC3220/10 | air purifier | 0.1.9 | AC4220, without gas sensor |
+| AC4221/11 | air purifier | 0.1.9, 0.2.3 | AC4220 |
+| HU1509/00, HU1510 | humidifier | 0.3.9 | |
+| HU4209/00 | humidifier | 0.7.1, 0.7.7 | |
 
 Home Assistant finds these devices on your network by their Wi-Fi
 module, made by MXCHIP (by any of its MAC prefixes, or a host name starting
