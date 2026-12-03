@@ -21,6 +21,11 @@ How the devices behave, as measured on an AC4220 and an HU5710:
 * The only known way to make a device push its status without changing a
   setting is to ask it to check for firmware (``otacheck``). It answers
   within a second or two, though not when asked again within a few minutes.
+* Commands are best sent one at a time. Sent two at once from one socket,
+  an AC4220 confirmed every one, yet left 3 of 46 undone; of 34 sent one
+  after the other, none. It keeps one command counter for all its clients:
+  a command from another one, such as the Air+ app, leaves ours behind, so
+  the next is refused and goes again after a new key exchange.
 """
 
 import asyncio
@@ -88,6 +93,7 @@ class PhilipsAirClient:
         self._key: str | None = None
         self._observe_token: bytes | None = None
         self._on_status: Callable[[DeviceStatus], None] | None = None
+        self._commands = asyncio.Lock()  # one at a time, see the module
 
     async def __aenter__(self) -> Self:
         """Open the socket."""
@@ -260,6 +266,8 @@ class PhilipsAirClient:
     async def async_set(self, values: Mapping[str, ControlValue]) -> None:
         """Change settings, as {key: value}, for example {"D03102": 1}.
 
+        Commands wait for the one before them to be answered.
+
         Raises:
             CommandRejectedError: the device refused, even after a new key
                 exchange.
@@ -277,18 +285,21 @@ class PhilipsAirClient:
             },
             separators=(",", ":"),
         )
-        for fresh_key in (False, True):
-            key = await self._sync() if fresh_key or self._key is None else self._key
-            self._key = key = encryption.next_key(key)
-            payload = encryption.encrypt(document, key).encode()
-            message = await self._request(Code.POST, CONTROL_PATH, payload=payload)
-            if _command_succeeded(message):
-                return
-            _LOGGER.debug(
-                "%s: command refused (%r), exchanging keys again",
-                self.host,
-                message.payload,
-            )
+        async with self._commands:
+            for fresh_key in (False, True):
+                key = (
+                    await self._sync() if fresh_key or self._key is None else self._key
+                )
+                self._key = key = encryption.next_key(key)
+                payload = encryption.encrypt(document, key).encode()
+                message = await self._request(Code.POST, CONTROL_PATH, payload=payload)
+                if _command_succeeded(message):
+                    return
+                _LOGGER.debug(
+                    "%s: command refused (%r), exchanging keys again",
+                    self.host,
+                    message.payload,
+                )
         raise CommandRejectedError(f"The device refused {sorted(values)}")
 
 

@@ -179,6 +179,34 @@ async def test_command_changes_the_device(purifier: FakeDevice) -> None:
     assert statuses[-1]["StatusType"] == "control"
 
 
+async def test_commands_go_one_at_a_time(
+    purifier: FakeDevice, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    in_flight = most = 0
+    async with client(purifier) as philips:
+        request = philips._request
+
+        async def counted(code: Code, path: str, *, payload: bytes = b"") -> Message:
+            nonlocal in_flight, most
+            in_flight += 1
+            most = max(most, in_flight)
+            try:
+                await asyncio.sleep(0.01)
+                return await request(code, path, payload=payload)
+            finally:
+                in_flight -= 1
+
+        monkeypatch.setattr(philips, "_request", counted)
+        await asyncio.gather(
+            philips.async_set({"D03103": 1}),
+            philips.async_set({"D03130": 0}),
+            philips.async_set({"D03103": 0}),
+        )
+
+    assert most == 1
+    assert purifier.commands == [{"D03103": 1}, {"D03130": 0}, {"D03103": 0}]
+
+
 async def test_command_after_the_device_restarted_exchanges_keys_again(
     purifier: FakeDevice,
 ) -> None:
