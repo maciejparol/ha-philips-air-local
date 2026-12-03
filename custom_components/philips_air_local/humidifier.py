@@ -124,15 +124,22 @@ class PhilipsAirHumidifier(PhilipsAirEntity, HumidifierEntity):
     async def async_set_humidity(self, humidity: int) -> None:
         """Aim for a humidity, rounded to the steps the device takes.
 
-        Only one mode keeps a target, and the device switches to it when a
-        target is set in another; asking for that mode too shows it at once.
-        In that mode already, the target goes alone.
+        Only one mode keeps a target. A device seen to switch to it when a
+        target is set in another gets the target alone, as each setting a
+        command carries may cost a beep; any other gets that mode too, unless
+        in it already.
         """
         stepped = round(humidity / self._step) * self._step
         target = max(self.min_humidity, min(self.max_humidity, stepped))
         values: dict[str, ControlValue] = {Key.TARGET_HUMIDITY: int(target)}
         profile = self.profile
         target_mode = profile.target_humidity_mode if profile else None
-        if target_mode in self._modes and self.mode != target_mode:
+        if (
+            profile is not None
+            and not profile.target_sets_mode
+            and target_mode is not None
+            and target_mode in self._modes
+            and self.mode != target_mode
+        ):
             values[Key.MODE] = self._modes[target_mode]
         await device_command(self.coordinator, values)

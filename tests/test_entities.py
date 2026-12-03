@@ -109,6 +109,8 @@ async def test_purifier_commands(
     await call(hass, "fan", "turn_on", "fan.test", preset_mode="sleep")
     await call(hass, "fan", "set_percentage", "fan.test", percentage=0)
     await call(hass, "fan", "turn_off", "fan.test")
+    await until(lambda: state(hass, "fan.test") == "off")
+    await call(hass, "fan", "set_preset_mode", "fan.test", preset_mode="auto")
     await call(hass, "switch", "turn_on", "switch.test_child_lock")
     await call(hass, "switch", "turn_off", "switch.test_beep")
     await call(hass, "switch", "turn_on", "switch.test_beep")
@@ -129,12 +131,14 @@ async def test_purifier_commands(
         if "otacheck" not in command and command
     ]
     assert sent == [
-        {"D03102": 1, "D0310C": 18},
-        {"D03102": 1, "D0310C": 1},
-        {"D03102": 1, "D0310C": 5},
-        {"D03102": 1, "D0310C": 17},
+        # On already: the power would only cost a beep.
+        {"D0310C": 18},
+        {"D0310C": 1},
+        {"D0310C": 5},
+        {"D0310C": 17},
         {"D03102": 0},
         {"D03102": 0},
+        {"D03102": 1, "D0310C": 0},  # off: switched on with the preset
         {"D03103": 1},
         {"D03130": 0},
         {"D03130": 100},
@@ -384,8 +388,6 @@ async def test_humidifier_commands(
 
     await call(hass, "humidifier", "set_mode", "humidifier.humidifier", mode="high")
     await call(hass, "humidifier", "set_humidity", "humidifier.humidifier", humidity=57)
-    await until(lambda: attribute(hass, "humidifier.humidifier", "mode") == "auto")
-    await call(hass, "humidifier", "set_humidity", "humidifier.humidifier", humidity=62)
     await call(hass, "humidifier", "turn_off", "humidifier.humidifier")
     await call(hass, "humidifier", "turn_on", "humidifier.humidifier")
     await call(
@@ -407,8 +409,7 @@ async def test_humidifier_commands(
     ]
     assert sent == [
         {"D0310C": 65},
-        {"D03128": 55, "D0310C": 0},  # a target belongs to auto
-        {"D03128": 60},  # in auto already
+        {"D03128": 55},  # it switches to auto by itself
         {"D03102": 0},
         {"D03102": 1},
         {"D03137": 2},
@@ -490,8 +491,14 @@ async def test_hu4209_from_its_owners_statuses(
 
     await call(hass, "switch", "turn_on", "switch.test_beep")
     await call(hass, "humidifier", "set_humidity", "humidifier.test", humidity=64)
+    await until(lambda: attribute(hass, "humidifier.test", "mode") == "auto")
+    await call(hass, "humidifier", "set_humidity", "humidifier.test", humidity=47)
 
-    assert _settings(fake) == [{"D03130": 100}, {"D03128": 60, "D0310C": 0}]
+    assert _settings(fake) == [
+        {"D03130": 100},
+        {"D03128": 60, "D0310C": 0},  # not seen to switch to auto by itself
+        {"D03128": 50},  # in auto already
+    ]
 
 
 async def test_hu1509_from_an_owners_status(

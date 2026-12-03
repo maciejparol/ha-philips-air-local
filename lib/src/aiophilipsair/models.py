@@ -57,6 +57,9 @@ class ModelProfile:
     # The mode that keeps a target humidity of its own: setting a target
     # switches the device to it.
     target_humidity_mode: str | None = None
+    # Whether the device was seen to switch to that mode by itself when a
+    # target is set, so that the target can go alone.
+    target_sets_mode: bool = False
     verified: bool = True
 
     def fan_speed(self, step: int | None) -> int | None:
@@ -161,6 +164,9 @@ HU5710 = ModelProfile(
     # sleep, medium or high switches the device to auto. Those three report
     # 70 %, the most it humidifies to, whatever auto's target is.
     target_humidity_mode="auto",
+    # So the target goes alone: it beeps once for every setting a command
+    # carries, changed or not, and twice for a target sent with auto.
+    target_sets_mode=True,
 )
 
 # From an owner's status (kongo09/philips-airpurifier-coap issue 200,
