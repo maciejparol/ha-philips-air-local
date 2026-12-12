@@ -19,7 +19,7 @@ services:
 
   tests:
     profiles: [test]
-    image: ghcr.io/astral-sh/uv:0.13.12-python3.14-trixie-slim
+    image: ghcr.io/astral-sh/uv:0.13.13-python3.14-trixie-slim
     working_dir: /src
     environment:
       UV_PROJECT_ENVIRONMENT: /venv
