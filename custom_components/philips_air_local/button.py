@@ -36,8 +36,6 @@ class PhilipsAirResetDescription(PhilipsAirEntityDescription, ButtonEntityDescri
     counter: FilterCounter
 
 
-# Named as the filter sensors are: a purifier cleans its pre-filter, a
-# humidifier its one filter.
 RESETS = (
     PhilipsAirResetDescription(
         key="reset_filter",
@@ -47,17 +45,10 @@ RESETS = (
         counter=FilterCounter.REPLACEMENT,
     ),
     PhilipsAirResetDescription(
-        key="reset_prefilter",
-        translation_key="reset_prefilter",
-        entity_category=EntityCategory.CONFIG,
-        exists_fn=counts(FilterCounter.CLEANING, on_humidifier=False),
-        counter=FilterCounter.CLEANING,
-    ),
-    PhilipsAirResetDescription(
         key="reset_filter_cleaning",
         translation_key="reset_filter_cleaning",
         entity_category=EntityCategory.CONFIG,
-        exists_fn=counts(FilterCounter.CLEANING, on_humidifier=True),
+        exists_fn=counts(FilterCounter.CLEANING),
         counter=FilterCounter.CLEANING,
     ),
 )

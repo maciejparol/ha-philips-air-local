@@ -83,17 +83,10 @@ BINARY_SENSORS: tuple[PhilipsAirBinarySensorDescription, ...] = (
         is_on_fn=_due(FilterCounter.REPLACEMENT),
     ),
     PhilipsAirBinarySensorDescription(
-        key="prefilter",
-        translation_key="prefilter",
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        exists_fn=counts(FilterCounter.CLEANING, on_humidifier=False),
-        is_on_fn=_due(FilterCounter.CLEANING),
-    ),
-    PhilipsAirBinarySensorDescription(
         key="filter_cleaning",
         translation_key="filter_cleaning",
         device_class=BinarySensorDeviceClass.PROBLEM,
-        exists_fn=counts(FilterCounter.CLEANING, on_humidifier=True),
+        exists_fn=counts(FilterCounter.CLEANING),
         is_on_fn=_due(FilterCounter.CLEANING),
     ),
     PhilipsAirBinarySensorDescription(

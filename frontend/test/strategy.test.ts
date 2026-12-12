@@ -145,38 +145,46 @@ describe("purifier page", () => {
     const heading = view?.sections[2]?.cards[0];
     expect(heading?.badges).toEqual([
       { type: "entity", entity: "binary_sensor.purifier_filter" },
-      { type: "entity", entity: "binary_sensor.purifier_pre_filter" },
+      { type: "entity", entity: "binary_sensor.purifier_filter_cleaning" },
     ]);
     expect(entities(by.Filtry)).toEqual([
       "sensor.purifier_filter_life",
       "sensor.purifier_filter_replacement_in",
-      "sensor.purifier_pre_filter_cleaning",
-      "sensor.purifier_pre_filter_cleaning_in",
-      "button.purifier_reset_filter",
-      "button.purifier_reset_pre_filter",
+      "sensor.purifier_filter_cleaning",
+      "sensor.purifier_filter_cleaning_in",
+      "button.purifier_reset_filter_replacement",
+      "button.purifier_reset_filter_cleaning",
     ]);
     expect(by.Filtry?.[0]?.features).toEqual([{ type: "bar-gauge", min: 0, max: 100 }]);
   });
 
-  it("asks before a filter's countdown starts over", () => {
-    const press = {
+  it("asks before a filter's countdown starts over, naming which", () => {
+    const press = (entity_id: string, text: string) => ({
       action: "perform-action",
       perform_action: "button.press",
-      target: { entity_id: "button.purifier_reset_filter" },
-      confirmation: {
-        text: "Zacząć odliczanie od nowa? Zrób to po wyczyszczeniu lub wymianie filtra.",
-      },
-    };
+      target: { entity_id },
+      confirmation: { text },
+    });
+    const replacement = press(
+      "button.purifier_reset_filter_replacement",
+      "Zacząć od nowa odliczanie do wymiany filtra? Zrób to dopiero po założeniu nowego filtra. Odliczanie do czyszczenia też zacznie się od nowa.",
+    );
     expect(by.Filtry?.[4]).toEqual({
       type: "tile",
-      entity: "button.purifier_reset_filter",
+      entity: "button.purifier_reset_filter_replacement",
       name: { type: "entity" },
       hide_state: true,
-      tap_action: press,
-      icon_tap_action: press,
+      tap_action: replacement,
+      icon_tap_action: replacement,
       grid_options: { columns: 6 },
     });
     expect(by.Filtry?.[4]?.features).toBeUndefined();
+    expect(by.Filtry?.[5]?.tap_action).toEqual(
+      press(
+        "button.purifier_reset_filter_cleaning",
+        "Zacząć od nowa odliczanie do czyszczenia filtra? Zrób to po wyczyszczeniu filtra.",
+      ),
+    );
   });
 
   it("puts the settings together: choices in full, switches in halves", () => {
@@ -221,7 +229,7 @@ describe("purifier page", () => {
     ]);
     expect(view?.badges?.slice(4).map((badge) => badge.entity)).toEqual([
       "binary_sensor.purifier_filter",
-      "binary_sensor.purifier_pre_filter",
+      "binary_sensor.purifier_filter_cleaning",
       "binary_sensor.purifier_unknown_error",
     ]);
     expect(view?.badges?.[4]?.visibility).toEqual([
@@ -421,7 +429,7 @@ describe("overview", () => {
       "sensor.purifier_humidity",
       "sensor.purifier_temperature",
       "sensor.purifier_filter_life",
-      "sensor.purifier_pre_filter_cleaning",
+      "sensor.purifier_filter_cleaning",
     ]);
     expect(purifier?.cards[4]).toEqual({
       type: "tile",

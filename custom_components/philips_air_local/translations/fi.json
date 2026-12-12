@@ -78,13 +78,6 @@
           "on": "Vaihda"
         }
       },
-      "prefilter": {
-        "name": "Esisuodatin",
-        "state": {
-          "off": "OK",
-          "on": "Puhdista"
-        }
-      },
       "filter_cleaning": {
         "name": "Suodattimen puhdistus",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Pyydä tila"
       },
       "reset_filter": {
-        "name": "Nollaa suodatin"
-      },
-      "reset_prefilter": {
-        "name": "Nollaa esisuodatin"
+        "name": "Nollaa suodattimen vaihto"
       },
       "reset_filter_cleaning": {
         "name": "Nollaa suodattimen puhdistus"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Suodattimen käyttöikä"
-      },
-      "prefilter_hours_left": {
-        "name": "Esisuodattimen puhdistukseen"
-      },
-      "prefilter_cleaning": {
-        "name": "Esisuodattimen puhdistus"
       },
       "filter_cleaning_hours_left": {
         "name": "Suodattimen puhdistukseen"

@@ -78,13 +78,6 @@
           "on": "Jānomaina"
         }
       },
-      "prefilter": {
-        "name": "Priekšfiltrs",
-        "state": {
-          "off": "Kārtībā",
-          "on": "Jātīra"
-        }
-      },
       "filter_cleaning": {
         "name": "Filtra tīrīšana",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Pieprasīt statusu"
       },
       "reset_filter": {
-        "name": "Atiestatīt filtru"
-      },
-      "reset_prefilter": {
-        "name": "Atiestatīt priekšfiltru"
+        "name": "Atiestatīt filtra maiņu"
       },
       "reset_filter_cleaning": {
         "name": "Atiestatīt filtra tīrīšanu"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filtra kalpošanas laiks"
-      },
-      "prefilter_hours_left": {
-        "name": "Priekšfiltra tīrīšana pēc"
-      },
-      "prefilter_cleaning": {
-        "name": "Priekšfiltra tīrīšana"
       },
       "filter_cleaning_hours_left": {
         "name": "Filtra tīrīšana pēc"

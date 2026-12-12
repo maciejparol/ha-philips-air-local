@@ -78,13 +78,6 @@
           "on": "Do wymiany"
         }
       },
-      "prefilter": {
-        "name": "Filtr wstępny",
-        "state": {
-          "off": "OK",
-          "on": "Do czyszczenia"
-        }
-      },
       "filter_cleaning": {
         "name": "Czyszczenie filtra",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Poproś o status"
       },
       "reset_filter": {
-        "name": "Resetuj filtr"
-      },
-      "reset_prefilter": {
-        "name": "Resetuj filtr wstępny"
+        "name": "Resetuj wymianę filtra"
       },
       "reset_filter_cleaning": {
         "name": "Resetuj czyszczenie filtra"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Żywotność filtra"
-      },
-      "prefilter_hours_left": {
-        "name": "Czyszczenie filtra wstępnego za"
-      },
-      "prefilter_cleaning": {
-        "name": "Czyszczenie filtra wstępnego"
       },
       "filter_cleaning_hours_left": {
         "name": "Czyszczenie filtra za"

@@ -83,17 +83,11 @@ def is_humidifier(status: DeviceStatus, profile: ModelProfile | None) -> bool:
     return Key.TARGET_HUMIDITY in status
 
 
-def counts(counter: FilterCounter, *, on_humidifier: bool | None = None) -> ExistsFn:
-    """The device has the entity when it counts down to this filter care.
-
-    A purifier cleans its pre-filter and a humidifier its one filter, so
-    ``on_humidifier`` keeps an entity named for one of them to that kind.
-    """
+def counts(counter: FilterCounter) -> ExistsFn:
+    """The device has the entity when it counts down to this filter care."""
 
     def exists(status: DeviceStatus, profile: ModelProfile | None) -> bool:
-        if counter not in status.filters:
-            return False
-        return on_humidifier is None or is_humidifier(status, profile) == on_humidifier
+        return counter in status.filters
 
     return exists
 

@@ -11,7 +11,8 @@
     "wifi": "Wi-Fi module",
     "empty": "No Philips air device is added yet.",
     "add": "Add a device",
-    "reset_confirmation": "Start the countdown over? Do it after cleaning or replacing the filter.",
+    "reset_replacement_confirmation": "Start the filter replacement countdown over? Do it only after fitting a new filter. Its cleaning countdown starts over too.",
+    "reset_cleaning_confirmation": "Start the filter cleaning countdown over? Do it after cleaning the filter.",
     "overview": "Overview"
   },
   "bg": {
@@ -26,7 +27,8 @@
     "wifi": "Wi-Fi модул",
     "empty": "Все още няма добавено въздушно устройство Philips.",
     "add": "Добавяне на устройство",
-    "reset_confirmation": "Да започне ли обратното броене отначало? Направете го след почистване или смяна на филтъра.",
+    "reset_replacement_confirmation": "Да започне ли отначало обратното броене до смяна на филтъра? Направете го само след поставяне на нов филтър. Броенето до почистване също започва отначало.",
+    "reset_cleaning_confirmation": "Да започне ли отначало обратното броене до почистване на филтъра? Направете го след почистване на филтъра.",
     "overview": "Преглед"
   },
   "bs": {
@@ -41,7 +43,8 @@
     "wifi": "Wi-Fi modul",
     "empty": "Još nije dodan nijedan Philipsov uređaj za zrak.",
     "add": "Dodaj uređaj",
-    "reset_confirmation": "Ponovo pokrenuti odbrojavanje? Uradite to nakon čišćenja ili zamjene filtera.",
+    "reset_replacement_confirmation": "Ponovo pokrenuti odbrojavanje do zamjene filtera? Uradite to tek nakon stavljanja novog filtera. Odbrojavanje do čišćenja također počinje ispočetka.",
+    "reset_cleaning_confirmation": "Ponovo pokrenuti odbrojavanje do čišćenja filtera? Uradite to nakon čišćenja filtera.",
     "overview": "Pregled"
   },
   "ca": {
@@ -56,7 +59,8 @@
     "wifi": "Mòdul Wi-Fi",
     "empty": "Encara no s'ha afegit cap dispositiu d'aire Philips.",
     "add": "Afegeix un dispositiu",
-    "reset_confirmation": "Vols tornar a començar el compte enrere? Fes-ho després de netejar o canviar el filtre.",
+    "reset_replacement_confirmation": "Vols tornar a començar el compte enrere fins al canvi del filtre? Fes-ho només després de posar un filtre nou. El compte enrere fins a la neteja també torna a començar.",
+    "reset_cleaning_confirmation": "Vols tornar a començar el compte enrere fins a la neteja del filtre? Fes-ho després de netejar el filtre.",
     "overview": "Resum"
   },
   "cs": {
@@ -71,7 +75,8 @@
     "wifi": "Modul Wi-Fi",
     "empty": "Zatím nebylo přidáno žádné vzduchové zařízení Philips.",
     "add": "Přidat zařízení",
-    "reset_confirmation": "Začít odpočet znovu? Udělejte to po vyčištění nebo výměně filtru.",
+    "reset_replacement_confirmation": "Začít znovu odpočet do výměny filtru? Udělejte to až po vložení nového filtru. Odpočet do čištění také začne znovu.",
+    "reset_cleaning_confirmation": "Začít znovu odpočet do čištění filtru? Udělejte to po vyčištění filtru.",
     "overview": "Přehled"
   },
   "cy": {
@@ -86,7 +91,8 @@
     "wifi": "Modiwl Wi-Fi",
     "empty": "Does dim dyfais aer Philips wedi'i hychwanegu eto.",
     "add": "Ychwanegu dyfais",
-    "reset_confirmation": "Dechrau'r cyfrif i lawr eto? Gwnewch hyn ar ôl glanhau neu newid yr hidlydd.",
+    "reset_replacement_confirmation": "Dechrau'r cyfrif i lawr at newid yr hidlydd eto? Gwnewch hyn dim ond ar ôl gosod hidlydd newydd. Mae'r cyfrif i lawr at lanhau yn dechrau eto hefyd.",
+    "reset_cleaning_confirmation": "Dechrau'r cyfrif i lawr at lanhau'r hidlydd eto? Gwnewch hyn ar ôl glanhau'r hidlydd.",
     "overview": "Trosolwg"
   },
   "da": {
@@ -101,7 +107,8 @@
     "wifi": "Wi-Fi-modul",
     "empty": "Der er endnu ikke tilføjet nogen Philips-luftenhed.",
     "add": "Tilføj en enhed",
-    "reset_confirmation": "Start nedtællingen forfra? Gør det efter rengøring eller udskiftning af filteret.",
+    "reset_replacement_confirmation": "Start nedtællingen til filterskift forfra? Gør det først, når et nyt filter er sat i. Nedtællingen til rengøring starter også forfra.",
+    "reset_cleaning_confirmation": "Start nedtællingen til rengøring af filteret forfra? Gør det efter rengøring af filteret.",
     "overview": "Oversigt"
   },
   "de": {
@@ -116,7 +123,8 @@
     "wifi": "WLAN-Modul",
     "empty": "Noch kein Philips-Luftgerät hinzugefügt.",
     "add": "Gerät hinzufügen",
-    "reset_confirmation": "Countdown neu starten? Nur nach dem Reinigen oder Wechseln des Filters.",
+    "reset_replacement_confirmation": "Countdown bis zum Filterwechsel neu starten? Nur nach dem Einsetzen eines neuen Filters. Der Countdown bis zur Reinigung startet dabei auch neu.",
+    "reset_cleaning_confirmation": "Countdown bis zur Filterreinigung neu starten? Nur nach dem Reinigen des Filters.",
     "overview": "Übersicht"
   },
   "el": {
@@ -131,7 +139,8 @@
     "wifi": "Μονάδα Wi-Fi",
     "empty": "Δεν έχει προστεθεί ακόμη καμία συσκευή αέρα Philips.",
     "add": "Προσθήκη συσκευής",
-    "reset_confirmation": "Να ξεκινήσει ξανά η αντίστροφη μέτρηση; Κάντε το αφού καθαρίσετε ή αντικαταστήσετε το φίλτρο.",
+    "reset_replacement_confirmation": "Να ξεκινήσει ξανά η αντίστροφη μέτρηση έως την αντικατάσταση του φίλτρου; Κάντε το μόνο αφού τοποθετήσετε νέο φίλτρο. Ξεκινά ξανά και η μέτρηση έως τον καθαρισμό.",
+    "reset_cleaning_confirmation": "Να ξεκινήσει ξανά η αντίστροφη μέτρηση έως τον καθαρισμό του φίλτρου; Κάντε το αφού καθαρίσετε το φίλτρο.",
     "overview": "Επισκόπηση"
   },
   "es": {
@@ -146,7 +155,8 @@
     "wifi": "Módulo wifi",
     "empty": "Todavía no se ha añadido ningún dispositivo de aire Philips.",
     "add": "Añadir un dispositivo",
-    "reset_confirmation": "¿Reiniciar la cuenta atrás? Hazlo después de limpiar o cambiar el filtro.",
+    "reset_replacement_confirmation": "¿Reiniciar la cuenta atrás hasta el cambio de filtro? Hazlo solo después de poner un filtro nuevo. La cuenta atrás hasta la limpieza también se reinicia.",
+    "reset_cleaning_confirmation": "¿Reiniciar la cuenta atrás hasta la limpieza del filtro? Hazlo después de limpiar el filtro.",
     "overview": "Resumen"
   },
   "et": {
@@ -161,7 +171,8 @@
     "wifi": "Wi-Fi moodul",
     "empty": "Ühtegi Philipsi õhuseadet pole veel lisatud.",
     "add": "Lisa seade",
-    "reset_confirmation": "Kas alustada loendust uuesti? Tee seda pärast filtri puhastamist või vahetamist.",
+    "reset_replacement_confirmation": "Kas alustada filtri vahetuseni loendust uuesti? Tee seda alles pärast uue filtri paigaldamist. Ka puhastuseni loendus algab uuesti.",
+    "reset_cleaning_confirmation": "Kas alustada filtri puhastuseni loendust uuesti? Tee seda pärast filtri puhastamist.",
     "overview": "Ülevaade"
   },
   "eu": {
@@ -176,7 +187,8 @@
     "wifi": "Wi-Fi modulua",
     "empty": "Oraindik ez da Philips aire-gailurik gehitu.",
     "add": "Gehitu gailu bat",
-    "reset_confirmation": "Atzerako kontaketa berriro hasi? Egin iragazkia garbitu edo aldatu ondoren.",
+    "reset_replacement_confirmation": "Iragazkia ordezteko atzerako kontaketa berriro hasi? Egin iragazki berria jarri ondoren soilik. Garbitzeko kontaketa ere berriro hasten da.",
+    "reset_cleaning_confirmation": "Iragazkia garbitzeko atzerako kontaketa berriro hasi? Egin iragazkia garbitu ondoren.",
     "overview": "Ikuspegi orokorra"
   },
   "fi": {
@@ -191,7 +203,8 @@
     "wifi": "Wi-Fi-moduuli",
     "empty": "Yhtään Philips-ilmalaitetta ei ole vielä lisätty.",
     "add": "Lisää laite",
-    "reset_confirmation": "Aloitetaanko laskenta alusta? Tee se, kun suodatin on puhdistettu tai vaihdettu.",
+    "reset_replacement_confirmation": "Aloitetaanko suodattimen vaihtoon jäljellä oleva laskenta alusta? Tee se vasta, kun uusi suodatin on paikallaan. Myös puhdistukseen jäljellä oleva laskenta alkaa alusta.",
+    "reset_cleaning_confirmation": "Aloitetaanko suodattimen puhdistukseen jäljellä oleva laskenta alusta? Tee se, kun suodatin on puhdistettu.",
     "overview": "Yleiskatsaus"
   },
   "fr": {
@@ -206,7 +219,8 @@
     "wifi": "Module Wi-Fi",
     "empty": "Aucun appareil d'air Philips n'a encore été ajouté.",
     "add": "Ajouter un appareil",
-    "reset_confirmation": "Recommencer le décompte ? À faire après avoir nettoyé ou remplacé le filtre.",
+    "reset_replacement_confirmation": "Recommencer le décompte jusqu'au remplacement du filtre ? À faire seulement après avoir mis un filtre neuf. Le décompte jusqu'au nettoyage recommence aussi.",
+    "reset_cleaning_confirmation": "Recommencer le décompte jusqu'au nettoyage du filtre ? À faire après avoir nettoyé le filtre.",
     "overview": "Vue d'ensemble"
   },
   "fy": {
@@ -221,7 +235,8 @@
     "wifi": "Wifi-module",
     "empty": "Der is noch gjin Philips-luchtapparaat tafoege.",
     "add": "Apparaat tafoegje",
-    "reset_confirmation": "Ôftellen opnij begjinne? Doch dit nei it skjinmeitsjen of ferfangen fan it filter.",
+    "reset_replacement_confirmation": "Ôftellen oant it ferfangen fan it filter opnij begjinne? Doch dit pas nei it pleatsen fan in nij filter. It ôftellen oant it skjinmeitsjen begjint ek opnij.",
+    "reset_cleaning_confirmation": "Ôftellen oant it skjinmeitsjen fan it filter opnij begjinne? Doch dit nei it skjinmeitsjen fan it filter.",
     "overview": "Oersjoch"
   },
   "ga": {
@@ -236,7 +251,8 @@
     "wifi": "Modúl Wi-Fi",
     "empty": "Níor cuireadh aon ghléas aeir Philips leis fós.",
     "add": "Cuir gléas leis",
-    "reset_confirmation": "An comhaireamh síos a thosú arís? Déan é tar éis an scagaire a ghlanadh nó a athsholáthar.",
+    "reset_replacement_confirmation": "An comhaireamh síos go hathsholáthar an scagaire a thosú arís? Déan é ach amháin tar éis scagaire nua a chur isteach. Tosaíonn an comhaireamh síos go glanadh arís freisin.",
+    "reset_cleaning_confirmation": "An comhaireamh síos go glanadh an scagaire a thosú arís? Déan é tar éis an scagaire a ghlanadh.",
     "overview": "Forbhreathnú"
   },
   "gl": {
@@ -251,7 +267,8 @@
     "wifi": "Módulo wifi",
     "empty": "Aínda non se engadiu ningún dispositivo de aire Philips.",
     "add": "Engadir un dispositivo",
-    "reset_confirmation": "Comezar de novo a conta atrás? Faino despois de limpar ou cambiar o filtro.",
+    "reset_replacement_confirmation": "Comezar de novo a conta atrás ata o cambio do filtro? Faino só despois de poñer un filtro novo. A conta atrás ata a limpeza tamén comeza de novo.",
+    "reset_cleaning_confirmation": "Comezar de novo a conta atrás ata a limpeza do filtro? Faino despois de limpar o filtro.",
     "overview": "Resumo"
   },
   "gsw": {
@@ -266,7 +283,8 @@
     "wifi": "WLAN-Modul",
     "empty": "Noch kein Philips-Luftgerät hinzugefügt.",
     "add": "Gerät hinzufügen",
-    "reset_confirmation": "Countdown neu starten? Nur nach dem Reinigen oder Wechseln des Filters.",
+    "reset_replacement_confirmation": "Countdown bis zum Filterwechsel neu starten? Nur nach dem Einsetzen eines neuen Filters. Der Countdown bis zur Reinigung startet dabei auch neu.",
+    "reset_cleaning_confirmation": "Countdown bis zur Filterreinigung neu starten? Nur nach dem Reinigen des Filters.",
     "overview": "Übersicht"
   },
   "hr": {
@@ -281,7 +299,8 @@
     "wifi": "Wi-Fi modul",
     "empty": "Još nije dodan nijedan Philipsov uređaj za zrak.",
     "add": "Dodaj uređaj",
-    "reset_confirmation": "Ponovno pokrenuti odbrojavanje? Učinite to nakon čišćenja ili zamjene filtra.",
+    "reset_replacement_confirmation": "Ponovno pokrenuti odbrojavanje do zamjene filtra? Učinite to tek nakon postavljanja novog filtra. Odbrojavanje do čišćenja također počinje ispočetka.",
+    "reset_cleaning_confirmation": "Ponovno pokrenuti odbrojavanje do čišćenja filtra? Učinite to nakon čišćenja filtra.",
     "overview": "Pregled"
   },
   "hu": {
@@ -296,7 +315,8 @@
     "wifi": "Wi-Fi-modul",
     "empty": "Még nincs hozzáadva Philips légtechnikai eszköz.",
     "add": "Eszköz hozzáadása",
-    "reset_confirmation": "Újraindítja a visszaszámlálást? A szűrő tisztítása vagy cseréje után tegye.",
+    "reset_replacement_confirmation": "Újraindítja a szűrőcseréig tartó visszaszámlálást? Csak új szűrő behelyezése után tegye. A tisztításig tartó visszaszámlálás is újraindul.",
+    "reset_cleaning_confirmation": "Újraindítja a szűrőtisztításig tartó visszaszámlálást? A szűrő tisztítása után tegye.",
     "overview": "Áttekintés"
   },
   "is": {
@@ -311,7 +331,8 @@
     "wifi": "Wi-Fi-eining",
     "empty": "Engu Philips-lofttæki hefur verið bætt við enn.",
     "add": "Bæta við tæki",
-    "reset_confirmation": "Hefja niðurtalningu upp á nýtt? Gerðu það eftir að sían hefur verið hreinsuð eða skipt um hana.",
+    "reset_replacement_confirmation": "Hefja niðurtalningu að síuskiptum upp á nýtt? Gerðu það aðeins eftir að ný sía hefur verið sett í. Niðurtalning að hreinsun hefst líka upp á nýtt.",
+    "reset_cleaning_confirmation": "Hefja niðurtalningu að hreinsun síu upp á nýtt? Gerðu það eftir að sían hefur verið hreinsuð.",
     "overview": "Yfirlit"
   },
   "it": {
@@ -326,7 +347,8 @@
     "wifi": "Modulo Wi-Fi",
     "empty": "Nessun dispositivo per l'aria Philips è stato ancora aggiunto.",
     "add": "Aggiungi un dispositivo",
-    "reset_confirmation": "Ricominciare il conto alla rovescia? Fallo dopo aver pulito o sostituito il filtro.",
+    "reset_replacement_confirmation": "Ricominciare il conto alla rovescia per la sostituzione del filtro? Fallo solo dopo aver montato un filtro nuovo. Ricomincia anche il conto alla rovescia per la pulizia.",
+    "reset_cleaning_confirmation": "Ricominciare il conto alla rovescia per la pulizia del filtro? Fallo dopo aver pulito il filtro.",
     "overview": "Panoramica"
   },
   "lb": {
@@ -341,7 +363,8 @@
     "wifi": "WLAN-Modul",
     "empty": "Nach keen Philips-Loftapparat derbäigesat.",
     "add": "Apparat derbäisetzen",
-    "reset_confirmation": "Countdown nei starten? Maach dat eréischt nom Botzen oder Wiesselen vum Filter.",
+    "reset_replacement_confirmation": "Countdown bis zum Filterwiessel nei starten? Maach dat eréischt, wann en neie Filter dran ass. De Countdown bis zum Botze start och nei.",
+    "reset_cleaning_confirmation": "Countdown bis zum Filterbotze nei starten? Maach dat nom Botze vum Filter.",
     "overview": "Iwwersiicht"
   },
   "lt": {
@@ -356,7 +379,8 @@
     "wifi": "Wi-Fi modulis",
     "empty": "Dar nepridėtas nė vienas Philips oro prietaisas.",
     "add": "Pridėti prietaisą",
-    "reset_confirmation": "Pradėti atgalinę atskaitą iš naujo? Darykite tai išvalę arba pakeitę filtrą.",
+    "reset_replacement_confirmation": "Pradėti atgalinę atskaitą iki filtro keitimo iš naujo? Darykite tai tik įdėję naują filtrą. Atskaita iki valymo taip pat prasideda iš naujo.",
+    "reset_cleaning_confirmation": "Pradėti atgalinę atskaitą iki filtro valymo iš naujo? Darykite tai išvalę filtrą.",
     "overview": "Apžvalga"
   },
   "lv": {
@@ -371,7 +395,8 @@
     "wifi": "Wi-Fi modulis",
     "empty": "Vēl nav pievienota neviena Philips gaisa ierīce.",
     "add": "Pievienot ierīci",
-    "reset_confirmation": "Sākt atskaiti no jauna? Dariet to pēc filtra iztīrīšanas vai nomaiņas.",
+    "reset_replacement_confirmation": "Sākt atskaiti līdz filtra maiņai no jauna? Dariet to tikai pēc jauna filtra ielikšanas. Arī atskaite līdz tīrīšanai sākas no jauna.",
+    "reset_cleaning_confirmation": "Sākt atskaiti līdz filtra tīrīšanai no jauna? Dariet to pēc filtra iztīrīšanas.",
     "overview": "Pārskats"
   },
   "mk": {
@@ -386,7 +411,8 @@
     "wifi": "Wi-Fi модул",
     "empty": "Сè уште не е додаден ниеден Philips уред за воздух.",
     "add": "Додај уред",
-    "reset_confirmation": "Да се започне одбројувањето одново? Направете го по чистењето или замената на филтерот.",
+    "reset_replacement_confirmation": "Да се започне одново одбројувањето до замена на филтерот? Направете го само откако ќе ставите нов филтер. Одбројувањето до чистење исто така започнува одново.",
+    "reset_cleaning_confirmation": "Да се започне одново одбројувањето до чистење на филтерот? Направете го по чистењето на филтерот.",
     "overview": "Преглед"
   },
   "nb": {
@@ -401,7 +427,8 @@
     "wifi": "Wi-Fi-modul",
     "empty": "Ingen Philips-luftenhet er lagt til ennå.",
     "add": "Legg til en enhet",
-    "reset_confirmation": "Starte nedtellingen på nytt? Gjør det etter rengjøring eller bytte av filteret.",
+    "reset_replacement_confirmation": "Starte nedtellingen til filterbytte på nytt? Gjør det først etter at et nytt filter er satt inn. Nedtellingen til rengjøring starter også på nytt.",
+    "reset_cleaning_confirmation": "Starte nedtellingen til rengjøring av filteret på nytt? Gjør det etter rengjøring av filteret.",
     "overview": "Oversikt"
   },
   "nl": {
@@ -416,7 +443,8 @@
     "wifi": "Wifi-module",
     "empty": "Er is nog geen Philips-luchtapparaat toegevoegd.",
     "add": "Apparaat toevoegen",
-    "reset_confirmation": "Aftellen opnieuw starten? Doe dit na het reinigen of vervangen van het filter.",
+    "reset_replacement_confirmation": "Aftellen tot het vervangen van het filter opnieuw starten? Doe dit pas nadat er een nieuw filter in zit. Het aftellen tot het reinigen begint ook opnieuw.",
+    "reset_cleaning_confirmation": "Aftellen tot het reinigen van het filter opnieuw starten? Doe dit na het reinigen van het filter.",
     "overview": "Overzicht"
   },
   "nn": {
@@ -431,7 +459,8 @@
     "wifi": "Wi-Fi-modul",
     "empty": "Ingen Philips-lufteining er lagd til enno.",
     "add": "Legg til ei eining",
-    "reset_confirmation": "Starte nedteljinga på nytt? Gjer det etter reingjering eller byte av filteret.",
+    "reset_replacement_confirmation": "Starte nedteljinga til filterbyte på nytt? Gjer det først etter at eit nytt filter er sett inn. Nedteljinga til reingjering startar òg på nytt.",
+    "reset_cleaning_confirmation": "Starte nedteljinga til reingjering av filteret på nytt? Gjer det etter reingjering av filteret.",
     "overview": "Oversyn"
   },
   "pl": {
@@ -446,7 +475,8 @@
     "wifi": "Moduł Wi-Fi",
     "empty": "Nie dodano jeszcze żadnego urządzenia Philips.",
     "add": "Dodaj urządzenie",
-    "reset_confirmation": "Zacząć odliczanie od nowa? Zrób to po wyczyszczeniu lub wymianie filtra.",
+    "reset_replacement_confirmation": "Zacząć od nowa odliczanie do wymiany filtra? Zrób to dopiero po założeniu nowego filtra. Odliczanie do czyszczenia też zacznie się od nowa.",
+    "reset_cleaning_confirmation": "Zacząć od nowa odliczanie do czyszczenia filtra? Zrób to po wyczyszczeniu filtra.",
     "overview": "Przegląd"
   },
   "pt": {
@@ -461,7 +491,8 @@
     "wifi": "Módulo Wi-Fi",
     "empty": "Ainda não foi adicionado nenhum dispositivo de ar Philips.",
     "add": "Adicionar um dispositivo",
-    "reset_confirmation": "Recomeçar a contagem? Faça-o depois de limpar ou substituir o filtro.",
+    "reset_replacement_confirmation": "Recomeçar a contagem até à substituição do filtro? Faça-o só depois de colocar um filtro novo. A contagem até à limpeza também recomeça.",
+    "reset_cleaning_confirmation": "Recomeçar a contagem até à limpeza do filtro? Faça-o depois de limpar o filtro.",
     "overview": "Visão geral"
   },
   "ro": {
@@ -476,7 +507,8 @@
     "wifi": "Modul Wi-Fi",
     "empty": "Nu a fost adăugat încă niciun dispozitiv de aer Philips.",
     "add": "Adaugă un dispozitiv",
-    "reset_confirmation": "Reîncepi numărătoarea inversă? Fă-o după ce cureți sau înlocuiești filtrul.",
+    "reset_replacement_confirmation": "Reîncepi numărătoarea inversă până la înlocuirea filtrului? Fă-o doar după ce pui un filtru nou. Și numărătoarea până la curățare reîncepe.",
+    "reset_cleaning_confirmation": "Reîncepi numărătoarea inversă până la curățarea filtrului? Fă-o după ce cureți filtrul.",
     "overview": "Prezentare generală"
   },
   "ru": {
@@ -491,7 +523,8 @@
     "wifi": "Модуль Wi-Fi",
     "empty": "Ни одно воздушное устройство Philips ещё не добавлено.",
     "add": "Добавить устройство",
-    "reset_confirmation": "Начать отсчёт заново? Сделайте это после очистки или замены фильтра.",
+    "reset_replacement_confirmation": "Начать заново отсчёт до замены фильтра? Делайте это только после установки нового фильтра. Отсчёт до очистки тоже начнётся заново.",
+    "reset_cleaning_confirmation": "Начать заново отсчёт до очистки фильтра? Сделайте это после очистки фильтра.",
     "overview": "Обзор"
   },
   "sk": {
@@ -506,7 +539,8 @@
     "wifi": "Modul Wi-Fi",
     "empty": "Zatiaľ nebolo pridané žiadne vzduchové zariadenie Philips.",
     "add": "Pridať zariadenie",
-    "reset_confirmation": "Začať odpočet odznova? Urobte to po vyčistení alebo výmene filtra.",
+    "reset_replacement_confirmation": "Začať odznova odpočet do výmeny filtra? Urobte to až po vložení nového filtra. Odpočet do čistenia tiež začne odznova.",
+    "reset_cleaning_confirmation": "Začať odznova odpočet do čistenia filtra? Urobte to po vyčistení filtra.",
     "overview": "Prehľad"
   },
   "sl": {
@@ -521,7 +555,8 @@
     "wifi": "Modul Wi-Fi",
     "empty": "Dodana ni še nobena Philipsova zračna naprava.",
     "add": "Dodaj napravo",
-    "reset_confirmation": "Začnem odštevanje znova? To storite po čiščenju ali menjavi filtra.",
+    "reset_replacement_confirmation": "Začnem odštevanje do menjave filtra znova? To storite šele po namestitvi novega filtra. Znova se začne tudi odštevanje do čiščenja.",
+    "reset_cleaning_confirmation": "Začnem odštevanje do čiščenja filtra znova? To storite po čiščenju filtra.",
     "overview": "Pregled"
   },
   "sq": {
@@ -536,7 +571,8 @@
     "wifi": "Moduli Wi-Fi",
     "empty": "Ende nuk është shtuar asnjë pajisje ajri Philips.",
     "add": "Shto një pajisje",
-    "reset_confirmation": "Të nisë numërimi mbrapsht nga e para? Bëjeni pasi ta keni pastruar ose zëvendësuar filtrin.",
+    "reset_replacement_confirmation": "Të nisë nga e para numërimi mbrapsht deri te ndërrimi i filtrit? Bëjeni vetëm pasi të keni vendosur një filtër të ri. Nis nga e para edhe numërimi deri te pastrimi.",
+    "reset_cleaning_confirmation": "Të nisë nga e para numërimi mbrapsht deri te pastrimi i filtrit? Bëjeni pasi ta keni pastruar filtrin.",
     "overview": "Përmbledhje"
   },
   "sr": {
@@ -551,7 +587,8 @@
     "wifi": "Wi-Fi модул",
     "empty": "Још није додат ниједан Philips уређај за ваздух.",
     "add": "Додај уређај",
-    "reset_confirmation": "Поново покренути одбројавање? Урадите то после чишћења или замене филтера.",
+    "reset_replacement_confirmation": "Поново покренути одбројавање до замене филтера? Урадите то тек после постављања новог филтера. Одбројавање до чишћења такође почиње испочетка.",
+    "reset_cleaning_confirmation": "Поново покренути одбројавање до чишћења филтера? Урадите то после чишћења филтера.",
     "overview": "Преглед"
   },
   "sr-Latn": {
@@ -566,7 +603,8 @@
     "wifi": "Wi-Fi modul",
     "empty": "Još nije dodat nijedan Philips uređaj za vazduh.",
     "add": "Dodaj uređaj",
-    "reset_confirmation": "Ponovo pokrenuti odbrojavanje? Uradite to posle čišćenja ili zamene filtera.",
+    "reset_replacement_confirmation": "Ponovo pokrenuti odbrojavanje do zamene filtera? Uradite to tek posle postavljanja novog filtera. Odbrojavanje do čišćenja takođe počinje ispočetka.",
+    "reset_cleaning_confirmation": "Ponovo pokrenuti odbrojavanje do čišćenja filtera? Uradite to posle čišćenja filtera.",
     "overview": "Pregled"
   },
   "sv": {
@@ -581,7 +619,8 @@
     "wifi": "Wi-Fi-modul",
     "empty": "Ingen Philips-luftenhet har lagts till än.",
     "add": "Lägg till en enhet",
-    "reset_confirmation": "Börja om nedräkningen? Gör det efter att filtret rengjorts eller bytts.",
+    "reset_replacement_confirmation": "Börja om nedräkningen till filterbyte? Gör det först när ett nytt filter har satts i. Nedräkningen till rengöring börjar också om.",
+    "reset_cleaning_confirmation": "Börja om nedräkningen till rengöring av filtret? Gör det efter att filtret rengjorts.",
     "overview": "Översikt"
   },
   "tr": {
@@ -596,7 +635,8 @@
     "wifi": "Wi-Fi modülü",
     "empty": "Henüz bir Philips hava cihazı eklenmedi.",
     "add": "Cihaz ekle",
-    "reset_confirmation": "Geri sayım baştan başlasın mı? Bunu filtreyi temizledikten ya da değiştirdikten sonra yapın.",
+    "reset_replacement_confirmation": "Filtre değişimine kalan geri sayım baştan başlasın mı? Bunu yalnızca yeni filtre taktıktan sonra yapın. Temizliğe kalan geri sayım da baştan başlar.",
+    "reset_cleaning_confirmation": "Filtre temizliğine kalan geri sayım baştan başlasın mı? Bunu filtreyi temizledikten sonra yapın.",
     "overview": "Genel bakış"
   },
   "uk": {
@@ -611,7 +651,8 @@
     "wifi": "Модуль Wi-Fi",
     "empty": "Жодного повітряного пристрою Philips ще не додано.",
     "add": "Додати пристрій",
-    "reset_confirmation": "Почати відлік заново? Зробіть це після очищення або заміни фільтра.",
+    "reset_replacement_confirmation": "Почати заново відлік до заміни фільтра? Робіть це лише після встановлення нового фільтра. Відлік до очищення теж почнеться заново.",
+    "reset_cleaning_confirmation": "Почати заново відлік до очищення фільтра? Зробіть це після очищення фільтра.",
     "overview": "Огляд"
   }
 }

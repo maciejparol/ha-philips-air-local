@@ -78,13 +78,6 @@
           "on": "Ordeztu"
         }
       },
-      "prefilter": {
-        "name": "Aurre-iragazkia",
-        "state": {
-          "off": "Ondo",
-          "on": "Garbitu"
-        }
-      },
       "filter_cleaning": {
         "name": "Iragazkiaren garbiketa",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Eskatu egoera"
       },
       "reset_filter": {
-        "name": "Berrezarri iragazkia"
-      },
-      "reset_prefilter": {
-        "name": "Berrezarri aurre-iragazkia"
+        "name": "Berrezarri iragazkiaren ordezkapena"
       },
       "reset_filter_cleaning": {
         "name": "Berrezarri iragazkiaren garbiketa"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Iragazkiaren bizitza"
-      },
-      "prefilter_hours_left": {
-        "name": "Aurre-iragazkia garbitzeko"
-      },
-      "prefilter_cleaning": {
-        "name": "Aurre-iragazkiaren garbiketa"
       },
       "filter_cleaning_hours_left": {
         "name": "Iragazkia garbitzeko"

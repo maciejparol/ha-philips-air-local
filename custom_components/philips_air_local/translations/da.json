@@ -78,13 +78,6 @@
           "on": "Udskift"
         }
       },
-      "prefilter": {
-        "name": "Forfilter",
-        "state": {
-          "off": "OK",
-          "on": "Rengør"
-        }
-      },
       "filter_cleaning": {
         "name": "Rengøring af filter",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Anmod om status"
       },
       "reset_filter": {
-        "name": "Nulstil filter"
-      },
-      "reset_prefilter": {
-        "name": "Nulstil forfilter"
+        "name": "Nulstil filterskift"
       },
       "reset_filter_cleaning": {
         "name": "Nulstil rengøring af filter"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filterets levetid"
-      },
-      "prefilter_hours_left": {
-        "name": "Rengøring af forfilter om"
-      },
-      "prefilter_cleaning": {
-        "name": "Rengøring af forfilter"
       },
       "filter_cleaning_hours_left": {
         "name": "Rengøring af filter om"

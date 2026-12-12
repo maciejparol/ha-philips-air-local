@@ -78,13 +78,6 @@
           "on": "Cal canviar-lo"
         }
       },
-      "prefilter": {
-        "name": "Prefiltre",
-        "state": {
-          "off": "OK",
-          "on": "Cal netejar-lo"
-        }
-      },
       "filter_cleaning": {
         "name": "Neteja del filtre",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Demana l'estat"
       },
       "reset_filter": {
-        "name": "Restableix el filtre"
-      },
-      "reset_prefilter": {
-        "name": "Restableix el prefiltre"
+        "name": "Restableix el canvi del filtre"
       },
       "reset_filter_cleaning": {
         "name": "Restableix la neteja del filtre"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Vida útil del filtre"
-      },
-      "prefilter_hours_left": {
-        "name": "Neteja del prefiltre d'aquí a"
-      },
-      "prefilter_cleaning": {
-        "name": "Neteja del prefiltre"
       },
       "filter_cleaning_hours_left": {
         "name": "Neteja del filtre d'aquí a"

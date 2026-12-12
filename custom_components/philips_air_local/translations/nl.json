@@ -78,13 +78,6 @@
           "on": "Vervangen"
         }
       },
-      "prefilter": {
-        "name": "Voorfilter",
-        "state": {
-          "off": "OK",
-          "on": "Reinigen"
-        }
-      },
       "filter_cleaning": {
         "name": "Filter reinigen",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Status opvragen"
       },
       "reset_filter": {
-        "name": "Filter resetten"
-      },
-      "reset_prefilter": {
-        "name": "Voorfilter resetten"
+        "name": "Filtervervanging resetten"
       },
       "reset_filter_cleaning": {
         "name": "Filterreiniging resetten"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Levensduur filter"
-      },
-      "prefilter_hours_left": {
-        "name": "Voorfilter reinigen over"
-      },
-      "prefilter_cleaning": {
-        "name": "Voorfilter reinigen"
       },
       "filter_cleaning_hours_left": {
         "name": "Filter reinigen over"

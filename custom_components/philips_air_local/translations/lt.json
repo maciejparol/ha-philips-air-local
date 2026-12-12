@@ -78,13 +78,6 @@
           "on": "Pakeisti"
         }
       },
-      "prefilter": {
-        "name": "Pirminis filtras",
-        "state": {
-          "off": "Gerai",
-          "on": "Išvalyti"
-        }
-      },
       "filter_cleaning": {
         "name": "Filtro valymas",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Prašyti būsenos"
       },
       "reset_filter": {
-        "name": "Atstatyti filtrą"
-      },
-      "reset_prefilter": {
-        "name": "Atstatyti pirminį filtrą"
+        "name": "Atstatyti filtro keitimą"
       },
       "reset_filter_cleaning": {
         "name": "Atstatyti filtro valymą"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filtro naudojimo laikas"
-      },
-      "prefilter_hours_left": {
-        "name": "Pirminio filtro valymas po"
-      },
-      "prefilter_cleaning": {
-        "name": "Pirminio filtro valymas"
       },
       "filter_cleaning_hours_left": {
         "name": "Filtro valymas po"

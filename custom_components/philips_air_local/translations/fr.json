@@ -78,13 +78,6 @@
           "on": "À remplacer"
         }
       },
-      "prefilter": {
-        "name": "Préfiltre",
-        "state": {
-          "off": "OK",
-          "on": "À nettoyer"
-        }
-      },
       "filter_cleaning": {
         "name": "Nettoyage du filtre",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Demander l'état"
       },
       "reset_filter": {
-        "name": "Réinitialiser le filtre"
-      },
-      "reset_prefilter": {
-        "name": "Réinitialiser le préfiltre"
+        "name": "Réinitialiser le remplacement du filtre"
       },
       "reset_filter_cleaning": {
         "name": "Réinitialiser le nettoyage du filtre"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Durée de vie du filtre"
-      },
-      "prefilter_hours_left": {
-        "name": "Nettoyage du préfiltre dans"
-      },
-      "prefilter_cleaning": {
-        "name": "Nettoyage du préfiltre"
       },
       "filter_cleaning_hours_left": {
         "name": "Nettoyage du filtre dans"

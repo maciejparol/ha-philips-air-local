@@ -78,13 +78,6 @@
           "on": "Ferfange"
         }
       },
-      "prefilter": {
-        "name": "Foarfilter",
-        "state": {
-          "off": "OK",
-          "on": "Skjinmeitsje"
-        }
-      },
       "filter_cleaning": {
         "name": "Filter skjinmeitsje",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Status opfreegje"
       },
       "reset_filter": {
-        "name": "Filter weromsette"
-      },
-      "reset_prefilter": {
-        "name": "Foarfilter weromsette"
+        "name": "Filter ferfangen weromsette"
       },
       "reset_filter_cleaning": {
         "name": "Filter skjinmeitsjen weromsette"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Libbensdoer filter"
-      },
-      "prefilter_hours_left": {
-        "name": "Foarfilter skjinmeitsje oer"
-      },
-      "prefilter_cleaning": {
-        "name": "Foarfilter skjinmeitsje"
       },
       "filter_cleaning_hours_left": {
         "name": "Filter skjinmeitsje oer"

@@ -78,13 +78,6 @@
           "on": "Vaheta"
         }
       },
-      "prefilter": {
-        "name": "Eelfilter",
-        "state": {
-          "off": "Korras",
-          "on": "Puhasta"
-        }
-      },
       "filter_cleaning": {
         "name": "Filtri puhastus",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Küsi olekut"
       },
       "reset_filter": {
-        "name": "Lähtesta filter"
-      },
-      "reset_prefilter": {
-        "name": "Lähtesta eelfilter"
+        "name": "Lähtesta filtri vahetus"
       },
       "reset_filter_cleaning": {
         "name": "Lähtesta filtri puhastus"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Filtri eluiga"
-      },
-      "prefilter_hours_left": {
-        "name": "Eelfiltri puhastuseni"
-      },
-      "prefilter_cleaning": {
-        "name": "Eelfiltri puhastus"
       },
       "filter_cleaning_hours_left": {
         "name": "Filtri puhastuseni"

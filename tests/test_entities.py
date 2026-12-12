@@ -54,13 +54,13 @@ async def test_purifier_sensors(
     assert state(hass, "sensor.test_humidity") == "23"
     assert state(hass, "sensor.test_filter_life") == "58"  # 5515 of 9600 h
     assert state(hass, "sensor.test_filter_replacement_in") == "5515"
-    assert state(hass, "sensor.test_pre_filter_cleaning") == "87"  # 622 of 720 h
+    # One filter with two counters, as a humidifier's: no pre-filter.
+    assert state(hass, "sensor.test_filter_cleaning") == "87"  # 622 of 720 h
+    assert state(hass, "sensor.test_filter_cleaning_in") == "622"
     assert state(hass, "binary_sensor.test_filter") == "off"
-    assert state(hass, "binary_sensor.test_pre_filter") == "off"
+    assert state(hass, "binary_sensor.test_filter_cleaning") == "off"
     assert hass.states.get("binary_sensor.test_water_tank") is None
     assert hass.states.get("binary_sensor.test_no_water_shutdown") is None
-    assert hass.states.get("sensor.test_filter_cleaning") is None
-    assert hass.states.get("binary_sensor.test_filter_cleaning") is None
 
 
 async def test_diagnostics_are_shown_from_the_start(
@@ -96,8 +96,8 @@ async def test_purifier_follows_the_device(
     assert attribute(hass, "fan.test", "preset_mode") is None
 
     purifier_entry.change(D05207=720, D0520D=0)
-    await until(lambda: state(hass, "binary_sensor.test_pre_filter") == "on")
-    assert state(hass, "sensor.test_pre_filter_cleaning") == "0"
+    await until(lambda: state(hass, "binary_sensor.test_filter_cleaning") == "on")
+    assert state(hass, "sensor.test_filter_cleaning") == "0"
 
 
 async def test_purifier_commands(
@@ -188,15 +188,14 @@ async def test_purifier_filters_start_over(
     hass: HomeAssistant, purifier_entry: FakeDevice, entity_registry: er.EntityRegistry
 ) -> None:
     purifier_entry.change(D0520D=0, D0540E=40)
-    await until(lambda: state(hass, "binary_sensor.test_pre_filter") == "on")
-    assert hass.states.get("button.test_reset_filter_cleaning") is None
-    entry = entity_registry.async_get("button.test_reset_filter")
+    await until(lambda: state(hass, "binary_sensor.test_filter_cleaning") == "on")
+    entry = entity_registry.async_get("button.test_reset_filter_replacement")
     assert entry is not None
     assert entry.entity_category is EntityCategory.CONFIG
 
-    await call(hass, "button", "press", "button.test_reset_pre_filter")
-    await until(lambda: state(hass, "binary_sensor.test_pre_filter") == "off")
-    await call(hass, "button", "press", "button.test_reset_filter")
+    await call(hass, "button", "press", "button.test_reset_filter_cleaning")
+    await until(lambda: state(hass, "binary_sensor.test_filter_cleaning") == "off")
+    await call(hass, "button", "press", "button.test_reset_filter_replacement")
     await until(lambda: state(hass, "sensor.test_filter_life") == "100")
 
     # Past the request for the status made on starting.
@@ -206,8 +205,7 @@ async def test_purifier_filters_start_over(
 async def test_humidifier_filter_cleaning_starts_over(
     hass: HomeAssistant, humidifier_entry: FakeDevice
 ) -> None:
-    assert hass.states.get("button.humidifier_reset_pre_filter") is None
-    assert state(hass, "button.humidifier_reset_filter") == "unknown"
+    assert state(hass, "button.humidifier_reset_filter_replacement") == "unknown"
 
     await call(hass, "button", "press", "button.humidifier_reset_filter_cleaning")
     await until(lambda: state(hass, "sensor.humidifier_filter_cleaning") == "100")
@@ -220,7 +218,7 @@ async def test_a_refused_reset_is_an_error(
 ) -> None:
     purifier_entry.silent = True
     with pytest.raises(HomeAssistantError, match="did not take the command"):
-        await call(hass, "button", "press", "button.test_reset_filter")
+        await call(hass, "button", "press", "button.test_reset_filter_replacement")
 
 
 async def test_humidifier_waits_for_water(
@@ -330,12 +328,6 @@ async def test_humidifier_filter_reads_like_the_app(
     assert state(hass, "sensor.humidifier_filter_replacement_in") == "207"
     assert state(hass, "binary_sensor.humidifier_filter_cleaning") == "off"
     assert state(hass, "binary_sensor.humidifier_filter") == "off"
-    for entity_id in (
-        "sensor.humidifier_pre_filter_cleaning",
-        "sensor.humidifier_pre_filter_cleaning_in",
-        "binary_sensor.humidifier_pre_filter",
-    ):
-        assert hass.states.get(entity_id) is None, entity_id
 
     humidifier_entry.change(D0520D=0)
     await until(lambda: state(hass, "binary_sensor.humidifier_filter_cleaning") == "on")
@@ -345,9 +337,9 @@ async def test_humidifier_filter_reads_like_the_app(
 async def test_a_due_filter_is_no_unknown_error(
     hass: HomeAssistant, purifier_entry: FakeDevice, humidifier_entry: FakeDevice
 ) -> None:
-    # What an AC4220 sent with its pre-filter's hours set to 0.
+    # What an AC4220 sent with its cleaning hours set to 0.
     purifier_entry.change(D03240=-16383, D0520D=0)
-    await until(lambda: state(hass, "binary_sensor.test_pre_filter") == "on")
+    await until(lambda: state(hass, "binary_sensor.test_filter_cleaning") == "on")
     assert state(hass, "binary_sensor.test_unknown_error") == "off"
 
     # What the HU5710 sent with an empty tank and its filter's replacement
@@ -555,7 +547,7 @@ async def test_ac2210_from_its_owners_statuses(
     assert state(hass, "select.test_ambient_light") == "calm"
     # 18,487 of 19,200 h and 29 of 720 h: its owner's Air+ app showed 97 and 5 %.
     assert state(hass, "sensor.test_filter_life") == "97"
-    assert state(hass, "sensor.test_pre_filter_cleaning") == "5"
+    assert state(hass, "sensor.test_filter_cleaning") == "5"
     assert hass.states.get("select.test_display_shows") is None
 
     await call(

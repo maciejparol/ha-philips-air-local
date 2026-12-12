@@ -78,13 +78,6 @@
           "on": "Wiesselen"
         }
       },
-      "prefilter": {
-        "name": "Virfilter",
-        "state": {
-          "off": "OK",
-          "on": "Botzen"
-        }
-      },
       "filter_cleaning": {
         "name": "Filter botzen",
         "state": {
@@ -109,10 +102,7 @@
         "name": "Status ufroen"
       },
       "reset_filter": {
-        "name": "Filter zrécksetzen"
-      },
-      "reset_prefilter": {
-        "name": "Virfilter zrécksetzen"
+        "name": "Filterwiessel zrécksetzen"
       },
       "reset_filter_cleaning": {
         "name": "Filter botzen zrécksetzen"
@@ -236,12 +226,6 @@
       },
       "filter_life": {
         "name": "Liewensdauer vum Filter"
-      },
-      "prefilter_hours_left": {
-        "name": "Virfilter botzen an"
-      },
-      "prefilter_cleaning": {
-        "name": "Virfilter botzen"
       },
       "filter_cleaning_hours_left": {
         "name": "Filter botzen an"
