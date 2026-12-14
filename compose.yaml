@@ -6,7 +6,7 @@ name: philips-air-local
 
 services:
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.12.0
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
     ports:
       - "${HA_PORT:-8123}:8123"
     environment:
@@ -19,7 +19,7 @@ services:
 
   tests:
     profiles: [test]
-    image: ghcr.io/astral-sh/uv:0.13.13-python3.14-trixie-slim
+    image: ghcr.io/astral-sh/uv:0.13.15-python3.14-trixie-slim
     working_dir: /src
     environment:
       UV_PROJECT_ENVIRONMENT: /venv
