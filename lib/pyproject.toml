@@ -26,5 +26,5 @@ Homepage = "https://github.com/maciejparol/ha-philips-air-local/tree/main/lib"
 Issues = "https://github.com/maciejparol/ha-philips-air-local/issues"
 
 [build-system]
-requires = ["uv_build>=0.13.12,<0.14"]
+requires = ["uv_build>=0.13.12,<0.15"]
 build-backend = "uv_build"
